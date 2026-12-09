@@ -1,0 +1,26 @@
+{
+    "name": "UIFramework.Samples",
+    "rootNamespace": "UIFramework.Samples",
+    "references": [
+        "UIFramework",
+        "UIFramework.InfiniteScroll",
+        "R3.Unity",
+        "UniTask",
+        "VContainer",
+        "Unity.InputSystem",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "R3.dll",
+        "Microsoft.Bcl.TimeProvider.dll",
+        "Microsoft.Bcl.AsyncInterfaces.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

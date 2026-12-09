@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6cf8df701c706e44bec0204d3ef7d14, type: 3}
+  m_Name: InventoryViewRegistry
+  m_EditorClassIdentifier: UIFramework::UIFramework.ViewRegistry
+  entries:
+  - prefab: {fileID: 5550716524247920876, guid: 4fe4ad070f898a342a408eccca48a7c4, type: 3}
+    pooled: 0
+    maxSize: 1
+  - prefab: {fileID: 4639668344051585729, guid: b236b603b5b75c74fa5f40cd6e208eb6, type: 3}
+    pooled: 0
+    maxSize: 1
+  - prefab: {fileID: 6937393950295868814, guid: 77c8cfd17438852488088668724947fd, type: 3}
+    pooled: 1
+    maxSize: 1
+  - prefab: {fileID: 4207251762245539593, guid: f4afb333a10c75a4e90b3732801cf83d, type: 3}
+    pooled: 0
+    maxSize: 1
