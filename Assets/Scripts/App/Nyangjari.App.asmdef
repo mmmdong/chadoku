@@ -1,0 +1,34 @@
+{
+    "name": "Nyangjari.App",
+    "rootNamespace": "Nyangjari.App",
+    "references": [
+        "Nyangjari.Core",
+        "UIFramework",
+        "UIFramework.InfiniteScroll",
+        "UniTask",
+        "VContainer",
+        "R3.Unity",
+        "Unity.InputSystem",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "UniTask.Addressables",
+        "Unity.Localization",
+        "Unity.ResourceManager",
+        "Unity.Notifications.Android",
+        "DOTween.Modules"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "R3.dll",
+        "Microsoft.Bcl.TimeProvider.dll",
+        "Microsoft.Bcl.AsyncInterfaces.dll",
+        "DOTween.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

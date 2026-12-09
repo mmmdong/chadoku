@@ -1,0 +1,418 @@
+using System;
+using System.Linq;
+using Cysharp.Threading.Tasks;
+using DG.Tweening;
+using Nyangjari.Core;
+using R3;
+using UIFramework;
+using UnityEngine;
+using UnityEngine.Localization.Settings;
+
+namespace Nyangjari.App
+{
+    public sealed class PuzzleScreenPresenter : GamePresenter
+    {
+        readonly IPuzzleScreenView view;
+        readonly Game game;
+        readonly Navigator navigator;
+        readonly IRewardGate gate;
+        const int TutorialLevels = 3;
+        Board board;
+        bool hard;
+        // First-run rule levels (main 1-3, until tutorialDone): the banner key that restates the rule; null otherwise.
+        string tutorialKey;
+        int playDate; // the day the level was loaded: an event level started before the weekly rollover still credits its own week
+        double started;
+
+        public PuzzleScreenPresenter(IPuzzleScreenView view, Game game, Navigator navigator, IRewardGate gate)
+        {
+            this.view = view;
+            this.game = game;
+            this.navigator = navigator;
+            this.gate = gate;
+        }
+
+        public override void Initialize()
+        {
+            Load();
+            OnClick(view.BackClicked, _ => navigator.PopAsync(Ct).Forget());
+            Disposables.Add(view.Board.Moved.Subscribe(OnMove));
+            OnClick(view.UndoClicked, _ =>
+            {
+                if (board.Status == BoardStatus.Playing) OnMove(board.Undo());
+            });
+            OnClick(view.XHintClicked, _ => XHintAsync().Forget());
+            OnClick(view.CatHintClicked, _ => CatHintAsync().Forget());
+            OnClick(view.ThinkClicked, _ => ThinkAsync().Forget());
+        }
+
+        // T6 only where the level allows it: two-cat levels and main level 151+.
+        bool AllowT6 => board.Grid.K == 2 || (game.Play.Mode == GameMode.Main && game.Play.Index >= 151);
+
+        void RefreshXBadge() =>
+            view.SetXHintBadge(FreeHints.Remaining(game.Save, Meta.ToInt(Game.Clock()), game.Config.tuning) + game.Save.xHintStock);
+
+        UniTask<MessageChoice> AskAsync(MessageArgs message) =>
+            navigator.ShowPopupAsync<IMessagePopupView, MessageArgs, MessageChoice>(message, Ct);
+
+        // Paid tool confirm: true once the reward gate passed or the coins were spent.
+        async UniTask<bool> PayAsync(string titleKey, string bodyKey, int cost)
+        {
+            var choice = await AskAsync(new MessageArgs
+            {
+                TitleKey = titleKey, BodyKey = bodyKey,
+                CoinCost = cost, CanAfford = game.Save.coins >= cost, ShowReward = true,
+            });
+            return choice == MessageChoice.Reward || choice == MessageChoice.Coins && Wallet.TrySpend(game.Save, cost);
+        }
+
+        // Order of X hint sources: today's free ones, shop stock, then the reward gate. Nothing provable = nothing consumed.
+        async UniTaskVoid XHintAsync()
+        {
+            if (board.Status != BoardStatus.Playing) return;
+            var cells = Hints.XHint(board, AllowT6, out var dropped);
+            if (dropped) Debug.LogError("X hint dropped a solution cell: solver bug");
+            if (cells.Count == 0)
+            {
+                await AskAsync(new MessageArgs { TitleKey = "msg_xnone_title", BodyKey = "msg_xnone_body" });
+                return;
+            }
+            if (!FreeHints.TryConsume(game.Save, Meta.ToInt(Game.Clock()), game.Config.tuning)
+                && !await gate.ShowAsync(RewardPlacement.Hint, Ct)) return;
+            OnMove(board.DragX(cells));
+            game.Commit();
+            RefreshXBadge();
+        }
+
+        async UniTaskVoid CatHintAsync()
+        {
+            if (board.Status != BoardStatus.Playing) return;
+            var cell = Hints.CatHint(board);
+            if (cell < 0 || !await PayAsync("msg_cat_title", "msg_cat_body", game.Config.tuning.catHintCost)) return;
+            OnMove(board.DoubleTap(cell));
+            game.Commit();
+        }
+
+        async UniTaskVoid ThinkAsync()
+        {
+            if (board.Status != BoardStatus.Playing) return;
+            var step = Hints.Think(board, AllowT6);
+            if (step == null)
+            {
+                await AskAsync(new MessageArgs { TitleKey = "msg_thinknone_title", BodyKey = "msg_thinknone_body" });
+                return;
+            }
+            if (!await PayAsync("msg_think_title", "msg_think_body", game.Config.tuning.thinkHintCost)) return;
+            view.Board.Highlight(step.Highlight);
+            view.SetThinkBanner(step.ReasonKey);
+            game.Commit();
+        }
+
+        /// <summary>Plays <c>game.Play</c> on this screen: on open, and in place for "Next".</summary>
+        void Load()
+        {
+            var play = game.Play;
+            playDate = Meta.ToInt(Game.Clock());
+            var level = play.Level ?? play.Mode switch
+            {
+                GameMode.Daily => game.DailyPack.levels[Daily.Index(play.Index)],
+                GameMode.Event => game.EventsPack.levels[WeeklyEvent.Index(playDate) * WeeklyEvent.LevelCount + play.Index - 1],
+                GameMode.TwoCat => game.TwoCatPack.levels[play.Index - 1],
+                _ => game.MainPack.levels[play.Index - 1],
+            };
+            board = new Board(level, game.Config.tuning.maxHearts) { AutoX = game.Save.autoX };
+            hard = level.tier == 2; // the main sawtooth's ×10 slots (G1); other packs are all tier 0
+            tutorialKey = !game.Save.tutorialDone && play.Mode == GameMode.Main && play.Index <= TutorialLevels ? "tut_banner_" + play.Index : null;
+
+            RenderBoard();
+            var (titleKey, titleArgs) = PlayTitle(play);
+            view.SetLevel(titleKey, titleArgs, hard);
+            view.SetSize(level.size, level.k);
+            RefreshXBadge();
+            RefreshHud();
+            if (tutorialKey != null)
+                AskAsync(new MessageArgs { TitleKey = $"tut{play.Index}_title", BodyKey = $"tut{play.Index}_body" }).Forget();
+        }
+
+        // Daily is titled by its date (yyyymmdd), the other modes by level number.
+        static (string, object[]) PlayTitle(PlayRequest play)
+        {
+            switch (play.Mode)
+            {
+                case GameMode.Daily: return ("puzzle_daily", new object[] { play.Index / 100 % 100, play.Index % 100 });
+                case GameMode.Event: return ("puzzle_event", new object[] { play.Index });
+                case GameMode.TwoCat: return ("puzzle_twocat", new object[] { play.Index });
+                default: return ("puzzle_level", new object[] { play.Index });
+            }
+        }
+
+        /// <summary>The level "다음" plays after <paramref name="play"/>, or null (Daily; the end of a list).</summary>
+        PlayRequest NextPlay(PlayRequest play)
+        {
+            switch (play.Mode)
+            {
+                case GameMode.Main:
+                    return play.Index < game.MainPack.levels.Count ? new PlayRequest(GameMode.Main, play.Index + 1) : null;
+                case GameMode.TwoCat:
+                    return play.Index < game.TwoCatPack.levels.Count ? new PlayRequest(GameMode.TwoCat, play.Index + 1) : null;
+                case GameMode.Event:
+                    // The lowest level not cleared yet (levels unlock in order).
+                    for (var n = 1; n <= WeeklyEvent.LevelCount; n++)
+                        if (!game.Save.eventCleared.Contains(n)) return new PlayRequest(GameMode.Event, n);
+                    return null;
+                default:
+                    return null;
+            }
+        }
+
+        void RenderBoard()
+        {
+            var config = game.Config;
+            view.Board.Render(board, game.Save.colorblind ? config.paletteCvd : config.paletteNormal, config.icons.xMark, config.catSprites[Math.Max(0, game.Save.selectedSkin)]);
+            view.SetThinkBanner(tutorialKey);
+            started = Time.realtimeSinceStartupAsDouble;
+        }
+
+        /// <summary>Every MoveResult lands here: board input, undo and hints.</summary>
+        void OnMove(MoveResult r)
+        {
+            view.Board.RefreshCells(r.Changed);
+            view.Board.ClearHighlight(); // a Think hint lasts until the next move
+            view.SetThinkBanner(tutorialKey);
+            var save = game.Save;
+            var config = game.Config;
+            if (r.HeartLost)
+            {
+                Haptics.Error(save.haptics);
+                Sfx.Play(config.sfxWrong, save.sound);
+                foreach (var cell in r.Changed)
+                    if (board.Marks[cell] == Mark.WrongX) view.Board.Flash(cell);
+            }
+            else if (r.Changed.Any(c => board.Marks[c] == Mark.Cat))
+            {
+                Haptics.Tick(save.haptics);
+                Sfx.Play(r.Solved ? config.sfxClear : config.sfxPlace, save.sound);
+            }
+            else if (r.Changed.Any(c => board.Marks[c] == Mark.X)) Sfx.Play(config.sfxX, save.sound); // tap, drag commit, hint, redo
+            RefreshHud();
+            // End states are the only popups that open without a tool tap (U1).
+            if (r.Solved) ClearAsync().Forget();
+            else if (r.Failed) FailAsync().Forget();
+        }
+
+        async UniTaskVoid ClearAsync()
+        {
+            var play = game.Play;
+            var save = game.Save;
+            var tuning = game.Config.tuning;
+            // Saved before the celebration: leaving during it keeps the progress. Daily (stamp) and event levels pay once;
+            // only main levels move nextLevel and earn boxes, and a replayed one earns no second box.
+            int coins;
+            var eventDone = false;
+            var eventCat = WeeklyEvent.FirstLimitedCat + WeeklyEvent.Index(playDate);
+            var eventCatNew = !save.ownedCats.Contains(eventCat);
+            switch (play.Mode)
+            {
+                case GameMode.Daily:
+                    coins = Daily.Complete(save, play.Index, tuning);
+                    break;
+                case GameMode.Event:
+                    var wasDone = save.eventCompleted && save.eventWeek == WeeklyEvent.WeekId(playDate);
+                    coins = WeeklyEvent.ClearLevel(save, playDate, play.Index, tuning);
+                    eventDone = !wasDone && save.eventCompleted;
+                    break;
+                default:
+                    coins = Rewards.ClearCoins(tuning, board.Level.size, hard, play.Mode == GameMode.TwoCat);
+                    Wallet.Add(save, coins);
+                    break;
+            }
+            // The last tutorial level ends the tutorial: no "다음 레벨", the Result's Lobby button leads out.
+            var lastTutorial = tutorialKey != null && play.Index >= TutorialLevels;
+            if (lastTutorial) save.tutorialDone = true;
+            var boxesBefore = save.boxesPending;
+            if (play.Mode == GameMode.Main && play.Index >= save.nextLevel)
+            {
+                save.nextLevel = play.Index + 1;
+                CatBox.Earn(save, play.Index, tuning);
+            }
+            var earnedBox = save.boxesPending > boxesBefore;
+            if (play.Mode == GameMode.TwoCat && play.Index >= save.twoCatNextLevel) save.twoCatNextLevel = play.Index + 1;
+            game.Commit();
+            var clear = new ClearResult
+            {
+                Mode = play.Mode,
+                TitleKey = play.Mode == GameMode.Main ? "result_title" : "result_" + play.Mode.ToString().ToLowerInvariant(),
+                TitleArgs = PlayTitle(play).Item2,
+                HasNext = !lastTutorial && NextPlay(play) != null,
+                Coins = coins,
+                Seconds = (int)(Time.realtimeSinceStartupAsDouble - started),
+                Mistakes = board.Mistakes,
+            };
+
+            // The sweep lasts clearDelay. Ct is cancelled when Back pops this screen (Navigator disposes the scope), so no Result over the Lobby.
+            var celebration = view.Board.Celebrate(game.Config.clearDelay);
+            await UniTask.WaitWhile(() => celebration.IsActive(), cancellationToken: Ct);
+            var choice = await navigator.ShowPopupAsync<IResultPopupView, ClearResult, ResultChoice>(clear, Ct);
+            // A box earned by this clear comes right after the Result, whatever was picked; "later" keeps it pending.
+            if (earnedBox) await navigator.ShowPopupAsync<IBoxPopupView, BoxChoice>(Ct);
+            if (eventDone) await RevealEventAsync(eventCat, eventCatNew);
+            var next = choice == ResultChoice.Next && clear.HasNext ? NextPlay(play) : null;
+            if (next != null)
+            {
+                game.Play = next;
+                Load();
+            }
+            else await navigator.PopAsync(Ct);
+        }
+
+        // The limited cat (or its coin value when already owned) for finishing the week.
+        async UniTask RevealEventAsync(int cat, bool isNew)
+        {
+            var coins = game.Config.tuning.eventCompleteCoins;
+            await AskAsync(new MessageArgs
+            {
+                TitleKey = "event_done_title",
+                BodyKey = isNew ? "event_done_cat" : "event_done_coins",
+                // The UI table is preloaded, so the cat's name resolves synchronously.
+                Args = isNew ? new object[] { LocalizationSettings.StringDatabase.GetLocalizedString("UI", $"cat_{cat:00}") } : new object[] { coins },
+                Icon = isNew ? game.Config.catSprites[cat] : game.Config.icons.coin,
+            });
+        }
+
+        async UniTaskVoid FailAsync()
+        {
+            if (await navigator.ShowPopupAsync<IFailPopupView, Board, FailChoice>(board, Ct) == FailChoice.Restart)
+            {
+                board.Restart();
+                RenderBoard();
+            }
+            else board.Revive();
+            RefreshHud();
+        }
+
+        void RefreshHud()
+        {
+            view.SetHearts(board.Hearts);
+            view.SetProgress(board.Marks.Count(m => m == Mark.Cat), board.Grid.N * board.Grid.K, board.Mistakes);
+        }
+    }
+
+    /// <summary>Coins, time, mistakes, box progress. The 2× bonus is granted here (gate, then commit); the popup stays open.</summary>
+    public sealed class ResultPopupPresenter : GamePresenter
+    {
+        readonly IResultPopupView view;
+        readonly ClearResult clear;
+        readonly PopupResult<ResultChoice> result;
+        readonly Game game;
+        readonly IRewardGate gate;
+
+        public ResultPopupPresenter(IResultPopupView view, ClearResult clear, PopupResult<ResultChoice> result, Game game, IRewardGate gate)
+        {
+            this.view = view;
+            this.clear = clear;
+            this.result = result;
+            this.game = game;
+            this.gate = gate;
+        }
+
+        public override void Initialize()
+        {
+            var every = game.Config.tuning.boxEveryLevels;
+            var left = every - (game.Save.nextLevel - 1) % every; // main levels cleared = nextLevel - 1
+            var main = clear.Mode == GameMode.Main;
+            view.SetTitle(clear.TitleKey, clear.TitleArgs);
+            view.SetMode(main, clear.HasNext, main ? null : "result_back_" + clear.Mode.ToString().ToLowerInvariant());
+            view.SetCat(game.Config.catSprites[Math.Max(0, game.Save.selectedSkin)]);
+            view.SetCoins(clear.Coins);
+            view.SetStats($"{clear.Seconds / 60:00}:{clear.Seconds % 60:00}", clear.Mistakes);
+            view.SetDoubleAvailable(true);
+            view.SetBox(left, 1f - (float)left / every);
+            OnClick(view.DoubleClicked, _ => DoubleAsync().Forget());
+            OnClick(view.NextClicked, _ => result.Complete(ResultChoice.Next));
+            OnClick(view.LobbyClicked, _ => result.Complete(ResultChoice.Lobby));
+        }
+
+        async UniTaskVoid DoubleAsync()
+        {
+            view.SetDoubleAvailable(false); // one bonus per clear
+            if (!await gate.ShowAsync(RewardPlacement.Double, Ct))
+            {
+                view.SetDoubleAvailable(true);
+                return;
+            }
+            var doubled = Rewards.Doubled(clear.Coins);
+            Wallet.Add(game.Save, doubled - clear.Coins);
+            game.Commit();
+            view.SetCoins(doubled);
+        }
+    }
+
+    /// <summary>Generic message: title + body, optional coin button (blue), reward ▶ (orange, gate here, then Reward), Cancel/OK.</summary>
+    public sealed class MessagePopupPresenter : GamePresenter
+    {
+        readonly IMessagePopupView view;
+        readonly MessageArgs message;
+        readonly PopupResult<MessageChoice> result;
+        readonly IRewardGate gate;
+
+        public MessagePopupPresenter(IMessagePopupView view, MessageArgs message, PopupResult<MessageChoice> result, IRewardGate gate)
+        {
+            this.view = view;
+            this.message = message;
+            this.result = result;
+            this.gate = gate;
+        }
+
+        public override void Initialize()
+        {
+            view.Show(message);
+            OnClick(view.CoinsClicked, _ => result.Complete(MessageChoice.Coins));
+            OnClick(view.RewardClicked, _ => RewardAsync().Forget());
+            OnClick(view.CancelClicked, _ => result.Complete(message.CoinCost > 0 || message.ShowReward ? MessageChoice.Cancel : MessageChoice.Ok));
+        }
+
+        async UniTaskVoid RewardAsync()
+        {
+            if (await gate.ShowAsync(RewardPlacement.Hint, Ct)) result.Complete(MessageChoice.Reward);
+        }
+    }
+
+    /// <summary>Revive (gate) or pay reviveCost coins to continue with 1 heart, or restart.</summary>
+    public sealed class FailPopupPresenter : GamePresenter
+    {
+        readonly IFailPopupView view;
+        readonly Board board;
+        readonly PopupResult<FailChoice> result;
+        readonly Game game;
+        readonly IRewardGate gate;
+
+        public FailPopupPresenter(IFailPopupView view, Board board, PopupResult<FailChoice> result, Game game, IRewardGate gate)
+        {
+            this.view = view;
+            this.board = board;
+            this.result = result;
+            this.game = game;
+            this.gate = gate;
+        }
+
+        public override void Initialize()
+        {
+            var cost = game.Config.tuning.reviveCost;
+            view.SetProgress(board.Marks.Count(m => m == Mark.Cat), board.Grid.N * board.Grid.K);
+            view.SetCoinContinue(cost, game.Save.coins >= cost);
+            OnClick(view.ReviveClicked, _ => ReviveAsync().Forget());
+            OnClick(view.CoinsClicked, _ =>
+            {
+                if (!Wallet.TrySpend(game.Save, cost)) return;
+                game.Commit();
+                result.Complete(FailChoice.Coins);
+            });
+            OnClick(view.RestartClicked, _ => result.Complete(FailChoice.Restart));
+        }
+
+        async UniTaskVoid ReviveAsync()
+        {
+            if (await gate.ShowAsync(RewardPlacement.Revive, Ct)) result.Complete(FailChoice.Revive);
+        }
+    }
+}
