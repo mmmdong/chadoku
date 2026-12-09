@@ -1,0 +1,147 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05b3ff0966db8dc4180670f7011534c0, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.GameConfigAsset
+  tuning:
+    maxHearts: 3
+    freeHintsPerDay: 3
+    boxRarePct: 15
+    clearCoinsBySize: 0a0000000c0000000f00000012000000160000001a0000001e000000
+    hardMultiplier: 2
+    twoCatCoins: 30
+    dailyCoins: 30
+    eventLevelCoins: 15
+    eventCompleteCoins: 300
+    streakBonusCoins: 100
+    streakBonusEvery: 7
+    boxRefundCoins: 100
+    boxEveryLevels: 10
+    catHintCost: 100
+    thinkHintCost: 60
+    reviveCost: 150
+    xHintPackSize: 3
+    xHintPackCost: 90
+    furniturePrices: 50000000c80000009001000050000000c80000009001000050000000c80000009001000064000000fa000000f401000064000000fa000000f40100003200000078000000fa0000003200000078000000fa0000003200000078000000fa000000
+    unlockDailyLevel: 15
+    unlockEventLevel: 30
+    unlockTwoCatLevel: 300
+  clearDelay: 1.5
+  catSprites:
+  - {fileID: 21300000, guid: 54325f31a9f768046bfb495173413db1, type: 3}
+  - {fileID: 21300000, guid: f96670c6d4499594e9537be5ade4332f, type: 3}
+  - {fileID: 21300000, guid: a0dcb3b325519b34f9285391ad34a9e3, type: 3}
+  - {fileID: 21300000, guid: 92608457650290a4e9f33b8dcb4a4993, type: 3}
+  - {fileID: 21300000, guid: b2865d28f22c2af4d92a9ff37665b69b, type: 3}
+  - {fileID: 21300000, guid: 6d5da4acd2418ae499417c8d3aac89b0, type: 3}
+  - {fileID: 21300000, guid: 5a503ba59089f2f41904bc18c588716e, type: 3}
+  - {fileID: 21300000, guid: 35a5c45fe59c177448d408f9b8147fa3, type: 3}
+  - {fileID: 21300000, guid: bbf6aa7d89727264e8ddd87d75121428, type: 3}
+  - {fileID: 21300000, guid: 43be14c33f75cef4a8c30e25831c4a34, type: 3}
+  - {fileID: 21300000, guid: 0892d2097d70d7f4eba3643acb8d254f, type: 3}
+  - {fileID: 21300000, guid: 157dddaff102d3f4d85386f75616e08d, type: 3}
+  - {fileID: 21300000, guid: 059043c6e6b54434ebd1ff832954b501, type: 3}
+  - {fileID: 21300000, guid: 13456cdf2f4dfbe4e81f2e8b4214cbee, type: 3}
+  - {fileID: 21300000, guid: 17cde9a0ed3b1c2419e414f553174ce7, type: 3}
+  - {fileID: 21300000, guid: 6fef149b920dba749a5c551946c128fe, type: 3}
+  - {fileID: 21300000, guid: d3707284949a1bc488e56cf84ac2a3d8, type: 3}
+  - {fileID: 21300000, guid: fc5941312e48a854580fa5ed6e3563e4, type: 3}
+  - {fileID: 21300000, guid: be740eb5dbd76ff479e05acfab2e241f, type: 3}
+  - {fileID: 21300000, guid: 7cc3ef0b23b8ea14ba2ecf6414734b8d, type: 3}
+  - {fileID: 21300000, guid: 0e1ee80b085ed254093fd20a4d0647a0, type: 3}
+  - {fileID: 21300000, guid: 3d315afb46eeaa24ba03373382f41108, type: 3}
+  - {fileID: 21300000, guid: b27a6aed92da56a49aef6fbebad80580, type: 3}
+  - {fileID: 21300000, guid: 2d9f8bb9acbe1ad48b64a9fd47d870ec, type: 3}
+  - {fileID: 21300000, guid: 1990af2c59643cb488ae9a11702faf59, type: 3}
+  - {fileID: 21300000, guid: 76decae0b9bd02d48af99002779f0b8b, type: 3}
+  - {fileID: 21300000, guid: f1f95a8b0b8c7d84fba9cd3d74cb996f, type: 3}
+  - {fileID: 21300000, guid: b16b3c035fe55854fb55d4fb03607bb4, type: 3}
+  - {fileID: 21300000, guid: 5f60b182161dfa849875e1d3b439222b, type: 3}
+  - {fileID: 21300000, guid: 7f75a789e2cd6eb439829b28f03e98f5, type: 3}
+  furnitureSprites:
+  - {fileID: 21300000, guid: a7801e8cddc5dad418bd75a699d54cc3, type: 3}
+  - {fileID: 21300000, guid: c51468f02ce851446927cb5028eff205, type: 3}
+  - {fileID: 21300000, guid: af010e9c3222d0044b6996d1ab89a07c, type: 3}
+  - {fileID: 21300000, guid: 5f1d5e9a8a022f246ae3c0405ce201a3, type: 3}
+  - {fileID: 21300000, guid: 67a14f3f00801664b9adb76bb0a9cc9f, type: 3}
+  - {fileID: 21300000, guid: cd5e8f499a6549b429cfa8ed76f1a762, type: 3}
+  - {fileID: 21300000, guid: 55c9e469b60ebd64e8f88ffb8adde7c4, type: 3}
+  - {fileID: 21300000, guid: fc44ddb8eb826d7479bdc7483b81ff38, type: 3}
+  - {fileID: 21300000, guid: f292d55d9bf78824b9f13eb077319f09, type: 3}
+  - {fileID: 21300000, guid: 5a786046ba293a94c9a4ee8593d7b113, type: 3}
+  - {fileID: 21300000, guid: 29370903bbd150243a4c288c26f7ab1c, type: 3}
+  - {fileID: 21300000, guid: 3dbb283043afeee4eb169e25e93e20f0, type: 3}
+  - {fileID: 21300000, guid: f2581e4c8c77a9a47a8708c895390a7c, type: 3}
+  - {fileID: 21300000, guid: 5a2152095f7c94a48b54e14e2c17bb1e, type: 3}
+  - {fileID: 21300000, guid: 370453aa30052d948bb5ab4edbac9e5e, type: 3}
+  - {fileID: 21300000, guid: 9e6d39a502080544f9836591206bb062, type: 3}
+  - {fileID: 21300000, guid: 89c3fd5bc8fac1e43882a3508a113981, type: 3}
+  - {fileID: 21300000, guid: ce21f03a2aa4d47449d4d90c5bf4634f, type: 3}
+  - {fileID: 21300000, guid: c6615cbdb2bd7ea45977ec5cc3146f66, type: 3}
+  - {fileID: 21300000, guid: e31f99708af3ecc4385547e76f0e8c23, type: 3}
+  - {fileID: 21300000, guid: fdb0024d7bb290b44ac1bd27e5c58caf, type: 3}
+  - {fileID: 21300000, guid: 5daa58d668d149b4e88205d11676c28b, type: 3}
+  - {fileID: 21300000, guid: 56660bd0f763ef146b03edc41becc2e3, type: 3}
+  - {fileID: 21300000, guid: 45d07005d59cf7c41b4da1b380ff06c4, type: 3}
+  roomBase: {fileID: 21300000, guid: 4f486fde0dcda43449b4abf1cec2506f, type: 3}
+  eventBanners:
+  - {fileID: 21300000, guid: e1f9d7c9ab46b3e4aaa8458db4f9908d, type: 3}
+  - {fileID: 21300000, guid: 2efd70e5bce771940805b93cb6dd4f4c, type: 3}
+  - {fileID: 21300000, guid: 4a9c3a217f398f843a2f7a94586d308e, type: 3}
+  icons:
+    heart: {fileID: 21300000, guid: 46083bc150afa4f449cfe07ad0b89f84, type: 3}
+    heartEmpty: {fileID: 21300000, guid: 54174b16c66b78241b726ff9b7cfde1f, type: 3}
+    coin: {fileID: 21300000, guid: 3daa276fc2af5384591ce45aab2613d4, type: 3}
+    xMark: {fileID: 21300000, guid: 341c04e35e2a6d14c9e08abfa626f04a, type: 3}
+    undo: {fileID: 21300000, guid: 7cb9fe5719cfcee4ca7fcfe13cc750e0, type: 3}
+    hintX: {fileID: 21300000, guid: 8adf59f262392ea4494d11943085e080, type: 3}
+    hintCat: {fileID: 21300000, guid: 0bad90d47c0ac524284029a0bbe2d507, type: 3}
+    hintThink: {fileID: 21300000, guid: 5f1f90a2be70a2f4c8b98840e86c34ff, type: 3}
+    playTriangle: {fileID: 21300000, guid: 2be5cb8b93334924483a9ca295724237, type: 3}
+    padlock: {fileID: 21300000, guid: 74a70d83f8496394e905d9fbe09a72c5, type: 3}
+    stamp: {fileID: 21300000, guid: 58b072a0dcd92b642ae66c7efb790605, type: 3}
+    box: {fileID: 21300000, guid: af09e265d8de77844b1e8fa27a7f7e17, type: 3}
+    settings: {fileID: 21300000, guid: 4cfc4f970703fe24aaad0f49d0a04e02, type: 3}
+    back: {fileID: 21300000, guid: 0a3a0deed4a31f0408a3160b54da0d7d, type: 3}
+  paletteNormal:
+  - {r: 0.6627451, g: 0.7882353, b: 0.9490196, a: 1}
+  - {r: 0.972549, g: 0.7764706, b: 0.7019608, a: 1}
+  - {r: 0.7019608, g: 0.8901961, b: 0.8117647, a: 1}
+  - {r: 0.9490196, g: 0.7607843, b: 0.85490197, a: 1}
+  - {r: 0.7490196, g: 0.7764706, b: 0.8392157, a: 1}
+  - {r: 0.74509805, g: 0.8784314, b: 0.6509804, a: 1}
+  - {r: 0.8235294, g: 0.7764706, b: 0.93333334, a: 1}
+  - {r: 0.9647059, g: 0.8862745, b: 0.61960787, a: 1}
+  - {r: 0.6509804, g: 0.87058824, b: 0.9019608, a: 1}
+  - {r: 0.9098039, g: 0.8, b: 0.65882355, a: 1}
+  - {r: 0.8862745, g: 0.93333334, b: 0.63529414, a: 1}
+  paletteCvd:
+  - {r: 0.94509804, g: 0.7921569, b: 0.4509804, a: 1}
+  - {r: 0.63529414, g: 0.8392157, b: 0.9529412, a: 1}
+  - {r: 0.5019608, g: 0.80784315, b: 0.7254902, a: 1}
+  - {r: 0.972549, g: 0.9490196, b: 0.627451, a: 1}
+  - {r: 0.54901963, g: 0.7529412, b: 0.8627451, a: 1}
+  - {r: 0.91764706, g: 0.68235296, b: 0.5019608, a: 1}
+  - {r: 0.9019608, g: 0.7372549, b: 0.827451, a: 1}
+  - {r: 0.72156864, g: 0.72156864, b: 0.72156864, a: 1}
+  - {r: 0.35686275, g: 0.6392157, b: 0.8156863, a: 1}
+  - {r: 0.8901961, g: 0.9529412, b: 0.8156863, a: 1}
+  - {r: 0.95686275, g: 0.8235294, b: 0.7529412, a: 1}
+  mainPack: {fileID: 4900000, guid: 7ef52d4fea4a91544a7e7ec15d75a194, type: 3}
+  dailyPack: {fileID: 4900000, guid: 3a9a4cefa6c453e48b004357e62767fb, type: 3}
+  eventsPack: {fileID: 4900000, guid: db1468d595044d049b7dcfaed840e1af, type: 3}
+  twoCatPack: {fileID: 4900000, guid: b1d7c49065354684695bc8e92b8c0ae7, type: 3}
+  sfxPlace: {fileID: 8300000, guid: 6676511016991e74aa7a57a394d63204, type: 3}
+  sfxX: {fileID: 8300000, guid: 6888663fe63ee4f439c21b6c031720e9, type: 3}
+  sfxWrong: {fileID: 8300000, guid: 5b5e776a0cfe99743b8ef5d0ed4bd3c4, type: 3}
+  sfxClear: {fileID: 8300000, guid: c09303ae3399299459d1e429e2b057b5, type: 3}
+  sfxBox: {fileID: 8300000, guid: fae78b1e21309f445b7e6f96ad420a78, type: 3}

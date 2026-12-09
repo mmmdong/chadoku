@@ -1,0 +1,783 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: a7164c26324d0c44db6bec323edfbdab, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 910643200
+    m_Localized: Nyangjari
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7800126656512
+    m_Localized: Start Level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7800147628032
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7800147628033
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7800147628034
+    m_Localized: Get Reward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30091858366464
+    m_Localized: Level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30091875143680
+    m_Localized: Hard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30091875143681
+    m_Localized: "{0}\xD7{0} \xB7 {1} cats"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30091875143682
+    m_Localized: "{0}\xD7{0} \xB7 {2} cats each"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30091875143683
+    m_Localized: "Cats {0}/{1} \xB7 Mistakes {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30091875143684
+    m_Localized: Undo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30091875143685
+    m_Localized: X Hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30091875143686
+    m_Localized: Cat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30091875143687
+    m_Localized: Think
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654480314368
+    m_Localized: Level {0} Clear!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091584
+    m_Localized: +{0} Coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091585
+    m_Localized: "Time {0} \xB7 Mistakes {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091586
+    m_Localized: Watch Ad for 2x
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091587
+    m_Localized: Next Level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091588
+    m_Localized: 'Levels until the cat box: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091589
+    m_Localized: Back to Lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091590
+    m_Localized: Out of Hearts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091591
+    m_Localized: Found {0}/{1} cats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091592
+    m_Localized: Watch Ad to Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091593
+    m_Localized: Continue with 1 heart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091594
+    m_Localized: Continue for {0} Coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091595
+    m_Localized: Start Over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048668729344
+    m_Localized: '{0} Coins'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700864
+    m_Localized: Watch for Free
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700865
+    m_Localized: No X to Show Right Now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700866
+    m_Localized: Nothing can be marked with certainty yet. No hint was used.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700867
+    m_Localized: Cat Hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700868
+    m_Localized: Place one cat on its correct square.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700869
+    m_Localized: Think Hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700870
+    m_Localized: See the next logical step and why it works.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700871
+    m_Localized: No Logical Step
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700872
+    m_Localized: There is no logical step to follow right now. No hint was used.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700873
+    m_Localized: Cells next to a cat or in its row or column cannot hold another
+      cat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700874
+    m_Localized: Only one spot is left in a row or region. The cat must go there!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700875
+    m_Localized: All of a region's spots lie in one row or column. The rest of that
+      line is empty.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700876
+    m_Localized: A cat here would leave some row or region with no room.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700877
+    m_Localized: N regions fit only in N rows. Other cells in those rows are empty.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700878
+    m_Localized: A cat here leads to a contradiction. So this cell is empty.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332831936512
+    m_Localized: "Cat Room \xB7 Collection {0}/{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296640
+    m_Localized: Day {0} streak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296641
+    m_Localized: Daily
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296642
+    m_Localized: Collection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296643
+    m_Localized: Shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296644
+    m_Localized: Event
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296645
+    m_Localized: Two Cats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296646
+    m_Localized: Decorate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296647
+    m_Localized: Still Locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296648
+    m_Localized: Unlocks at Level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296649
+    m_Localized: Login Streak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296650
+    m_Localized: '{0}-day streak! +{1} Coins'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400636391424
+    m_Localized: Cat Box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557248
+    m_Localized: Open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557249
+    m_Localized: Later
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557250
+    m_Localized: New Cat!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557251
+    m_Localized: "Duplicate \u2014 +{0} Coins"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557252
+    m_Localized: Common
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557253
+    m_Localized: Rare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557254
+    m_Localized: Limited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557255
+    m_Localized: Collection {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557256
+    m_Localized: Open Box ({0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557257
+    m_Localized: Cheese
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557258
+    m_Localized: Bean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557259
+    m_Localized: Butterfly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557260
+    m_Localized: Inky
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557261
+    m_Localized: Milk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557262
+    m_Localized: Mocha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557263
+    m_Localized: Tofu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557264
+    m_Localized: Barley
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557265
+    m_Localized: Mochi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557266
+    m_Localized: Mackerel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557267
+    m_Localized: Walnut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557268
+    m_Localized: Chestnut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557269
+    m_Localized: Cookie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557270
+    m_Localized: Star
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557271
+    m_Localized: Cloud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557272
+    m_Localized: Fluff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557273
+    m_Localized: Potato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557274
+    m_Localized: Honey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557275
+    m_Localized: Haru
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557276
+    m_Localized: Tori
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557277
+    m_Localized: Siamese
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557278
+    m_Localized: Russian Blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557279
+    m_Localized: Tuxedo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557280
+    m_Localized: Calico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557281
+    m_Localized: Bengal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557282
+    m_Localized: Sphinx
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557283
+    m_Localized: Persian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557284
+    m_Localized: Ribbon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557285
+    m_Localized: Crown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557286
+    m_Localized: Scarf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048387260416
+    m_Localized: Striped Wall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231936
+    m_Localized: Polka Dot Wall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231937
+    m_Localized: Diamond Wall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231938
+    m_Localized: Wood Floor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231939
+    m_Localized: Checker Floor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231940
+    m_Localized: Tile Floor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231941
+    m_Localized: Square Window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231942
+    m_Localized: Round Window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231943
+    m_Localized: Night Window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231944
+    m_Localized: Pink Sofa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231945
+    m_Localized: Mint Sofa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231946
+    m_Localized: Purple Sofa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231947
+    m_Localized: Sky Cat Tower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231948
+    m_Localized: Pink Cat Tower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231949
+    m_Localized: Green Cat Tower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231950
+    m_Localized: Pink Rug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231951
+    m_Localized: Blue Rug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231952
+    m_Localized: Paw Rug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231953
+    m_Localized: Leaf Plant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231954
+    m_Localized: Flower Plant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231955
+    m_Localized: Cactus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231956
+    m_Localized: Floor Lamp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231957
+    m_Localized: Round Lamp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231958
+    m_Localized: Star Lamp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231959
+    m_Localized: Wallpaper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231960
+    m_Localized: Floor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231961
+    m_Localized: Window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231962
+    m_Localized: Sofa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231963
+    m_Localized: Cat Tower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231964
+    m_Localized: Rug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231965
+    m_Localized: Plant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231966
+    m_Localized: Lamp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231967
+    m_Localized: Furniture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231968
+    m_Localized: Hints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231969
+    m_Localized: Owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231970
+    m_Localized: Equipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231971
+    m_Localized: Buy Furniture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231972
+    m_Localized: Buy it for {0} coins?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231973
+    m_Localized: X Hint +{0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231974
+    m_Localized: '{0} in stock'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231975
+    m_Localized: '{0} Coins'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543608070144
+    m_Localized: Daily {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235968
+    m_Localized: Event Level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235969
+    m_Localized: Two Cats Level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235970
+    m_Localized: Daily Clear!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235971
+    m_Localized: Event Level {0} Clear!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235972
+    m_Localized: Two Cats Level {0} Clear!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235973
+    m_Localized: Back to Calendar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235974
+    m_Localized: Back to Event
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235975
+    m_Localized: Back to List
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235976
+    m_Localized: Daily Puzzle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235977
+    m_Localized: '{1}/{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235978
+    m_Localized: "Tap \u25B6 to play a past day"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235979
+    m_Localized: Sun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235980
+    m_Localized: Mon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235981
+    m_Localized: Tue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235982
+    m_Localized: Wed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235983
+    m_Localized: Thu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235984
+    m_Localized: Fri
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235985
+    m_Localized: Sat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235986
+    m_Localized: Weekly Event
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235987
+    m_Localized: Spring Picnic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235988
+    m_Localized: A Rainy Day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235989
+    m_Localized: Starry Night
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235990
+    m_Localized: 'Days left: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235991
+    m_Localized: '{0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235992
+    m_Localized: Reward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235993
+    m_Localized: Event Complete!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235994
+    m_Localized: 'A limited cat joined you: {0}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235995
+    m_Localized: You already own the cat. Here are {0} coins!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235996
+    m_Localized: Two Cats {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235997
+    m_Localized: 'Two cats in every row, column and region,
+
+      and they must
+      not touch'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235998
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264895242240
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213760
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213761
+    m_Localized: Auto-mark X around cats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213762
+    m_Localized: Colour-blind mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213763
+    m_Localized: Haptics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213764
+    m_Localized: Notifications
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213765
+    m_Localized: Sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213766
+    m_Localized: 'Rule 1: Lines'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213767
+    m_Localized: 'One cat in every row and every column!
+
+      Tap a square once
+      for an X, double tap to place a cat.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213768
+    m_Localized: 'Rule 2: Colour regions'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213769
+    m_Localized: One cat in every colour region!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213770
+    m_Localized: 'Rule 3: Diagonals'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213771
+    m_Localized: Cats can't touch, not even diagonally.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213772
+    m_Localized: "One cat per line \xB7 tap = X, double tap = cat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213773
+    m_Localized: One cat per colour region
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213774
+    m_Localized: Cats can't touch, even diagonally
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61548706353152
+    m_Localized: Today's Daily Puzzle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61548731518976
+    m_Localized: A new daily puzzle is waiting. The cats miss you!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61548731518977
+    m_Localized: Keep your streak alive!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61548731518978
+    m_Localized: Solve one puzzle today to keep your login streak going.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

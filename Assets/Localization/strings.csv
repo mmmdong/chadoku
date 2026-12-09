@@ -1,0 +1,195 @@
+Key,ko,en,ja
+app_name,냥자리,Nyangjari,ニャン座
+lobby_play,레벨 {0} 시작,Start Level {0},レベル{0} スタート
+common_ok,확인,OK,OK
+common_cancel,취소,Cancel,キャンセル
+common_reward,보상 받기,Get Reward,報酬を受け取る
+puzzle_level,레벨 {0},Level {0},レベル{0}
+puzzle_hard,어려움,Hard,ハード
+puzzle_size,{0}×{0} · 고양이 {1}마리,{0}×{0} · {1} cats,{0}×{0} · ネコ{1}匹
+puzzle_size_k2,{0}×{0} · 고양이 {2}마리씩,{0}×{0} · {2} cats each,{0}×{0} · ネコ{2}匹ずつ
+puzzle_progress,고양이 {0}/{1} · 실수 {2},Cats {0}/{1} · Mistakes {2},ネコ {0}/{1} · ミス {2}
+tool_undo,되돌리기,Undo,戻す
+tool_xhint,X 힌트,X Hint,Xヒント
+tool_cat,고양이,Cat,ネコ
+tool_think,생각 힌트,Think,考える
+result_title,레벨 {0} 클리어!,Level {0} Clear!,レベル{0} クリア!
+result_coins,+{0} 코인,+{0} Coins,+{0} コイン
+result_stats,시간 {0} · 실수 {1}회,Time {0} · Mistakes {1},タイム {0} · ミス {1}回
+result_double,광고 보고 2배 받기,Watch Ad for 2x,広告を見て2倍
+result_next,다음 레벨,Next Level,次のレベル
+result_box,고양이 상자까지 {0}레벨,Levels until the cat box: {0},ネコ箱まであと{0}レベル
+result_lobby,로비로 가기,Back to Lobby,ロビーへ
+fail_title,하트를 모두 잃었어요,Out of Hearts,ハートがなくなりました
+fail_progress,고양이 {0}/{1}마리 찾았어요,Found {0}/{1} cats,ネコを{0}/{1}匹 見つけました
+fail_revive,광고 보고 이어하기,Watch Ad to Continue,広告を見て続ける
+fail_revive_sub,하트 1개로 이어서 풀기,Continue with 1 heart,ハート1つで続ける
+fail_coins,코인 {0}으로 이어하기,Continue for {0} Coins,{0}コインで続ける
+fail_restart,처음부터 다시,Start Over,最初からやり直す
+msg_coins,코인 {0},{0} Coins,{0}コイン
+msg_free,무료로 보기,Watch for Free,無料で見る
+msg_xnone_title,지금은 표시할 X가 없어요,No X to Show Right Now,今は表示できるXがありません
+msg_xnone_body,지금 확실하게 알 수 있는 X가 없어요. 힌트는 사용되지 않았어요.,Nothing can be marked with certainty yet. No hint was used.,今は確実にわかるXがありません。ヒントは消費されていません。
+msg_cat_title,고양이 힌트,Cat Hint,ネコヒント
+msg_cat_body,고양이가 있는 칸 하나를 바로 알려줘요.,Place one cat on its correct square.,ネコがいるマスを1つ教えます。
+msg_think_title,생각 힌트,Think Hint,考えるヒント
+msg_think_body,다음에 풀 수 있는 단계와 그 이유를 알려줘요.,See the next logical step and why it works.,次に解ける手順とその理由を教えます。
+msg_thinknone_title,논리 단계가 없어요,No Logical Step,論理的な手順がありません
+msg_thinknone_body,지금은 논리로 이어갈 수 있는 단계가 없어요. 힌트는 사용되지 않았어요.,There is no logical step to follow right now. No hint was used.,今は論理で進められる手順がありません。ヒントは消費されていません。
+think_T1,고양이 바로 옆이거나 같은 줄에 있는 칸에는 고양이가 올 수 없어요.,Cells next to a cat or in its row or column cannot hold another cat.,ネコの隣や同じ列・行のマスには ほかのネコは置けません。
+think_T2,한 줄이나 구역에 자리가 하나만 남았어요. 거기에 고양이가 있어요!,Only one spot is left in a row or region. The cat must go there!,行や色のエリアに空きが1つだけです。そこにネコがいます!
+think_T3,한 구역의 후보가 모두 한 줄에 있어요. 그 줄의 다른 칸은 비어 있어요.,All of a region's spots lie in one row or column. The rest of that line is empty.,エリアの候補がすべて1本の線上にあります。その線の他のマスは空きです。
+think_T4,여기에 고양이를 두면 어떤 줄이나 구역에 자리가 없어져요.,A cat here would leave some row or region with no room.,ここにネコを置くと 行やエリアに置く場所がなくなります。
+think_T5,구역 N개가 정확히 N줄에만 들어가요. 그 줄의 다른 구역 칸은 비어 있어요.,N regions fit only in N rows. Other cells in those rows are empty.,N個のエリアがちょうどN本の線にしか入りません。ほかのエリアのマスは空きです。
+think_T6,여기에 고양이를 두면 모순이 생겨요. 그러니 여기는 비어 있어요.,A cat here leads to a contradiction. So this cell is empty.,ここにネコを置くと矛盾します。だからここは空きです。
+lobby_collection,고양이 방 · 컬렉션 {0}/{1},Cat Room · Collection {0}/{1},ネコ部屋 · コレクション {0}/{1}
+lobby_streak,연속 접속 {0}일째,Day {0} streak,連続ログイン{0}日目
+lobby_daily,데일리,Daily,デイリー
+lobby_collection_btn,컬렉션,Collection,コレクション
+lobby_shop,상점,Shop,ショップ
+lobby_event,이벤트,Event,イベント
+lobby_twocat,두 마리,Two Cats,2匹モード
+lobby_room,방 꾸미기,Decorate,模様替え
+lobby_locked_title,아직 잠겨 있어요,Still Locked,まだロック中です
+lobby_locked_body,레벨 {0}에서 열려요,Unlocks at Level {0},レベル{0}で解放されます
+streak_title,연속 접속,Login Streak,連続ログイン
+streak_body,연속 접속 {0}일! +{1} 코인,{0}-day streak! +{1} Coins,連続ログイン{0}日! +{1}コイン
+box_title,고양이 상자,Cat Box,ネコ箱
+box_open,열기,Open,開ける
+box_later,나중에,Later,あとで
+box_new,새 고양이!,New Cat!,新しいネコ!
+box_dup,중복 — 코인 +{0},Duplicate — +{0} Coins,ダブり — +{0}コイン
+rarity_common,일반,Common,ふつう
+rarity_rare,희귀,Rare,レア
+rarity_limited,한정,Limited,げんてい
+collection_title,컬렉션 {0}/{1},Collection {0}/{1},コレクション {0}/{1}
+collection_openbox,상자 열기 ({0}),Open Box ({0}),箱を開ける ({0})
+cat_00,치즈,Cheese,チーズ
+cat_01,콩이,Bean,マメ
+cat_02,나비,Butterfly,ちょうちょ
+cat_03,먹물,Inky,スミ
+cat_04,우유,Milk,ミルク
+cat_05,모카,Mocha,モカ
+cat_06,두부,Tofu,とうふ
+cat_07,보리,Barley,ムギ
+cat_08,찹쌀,Mochi,もち
+cat_09,고등어,Mackerel,サバ
+cat_10,호두,Walnut,クルミ
+cat_11,밤이,Chestnut,クリ
+cat_12,쿠키,Cookie,クッキー
+cat_13,별이,Star,ホシ
+cat_14,구름,Cloud,クモ
+cat_15,솜이,Fluff,ワタ
+cat_16,감자,Potato,イモ
+cat_17,꿀이,Honey,ハチミツ
+cat_18,하루,Haru,ハル
+cat_19,토리,Tori,トリ
+cat_20,샴,Siamese,シャム
+cat_21,러시안,Russian Blue,ロシアン
+cat_22,턱시도,Tuxedo,タキシード
+cat_23,삼색이,Calico,ミケ
+cat_24,벵갈,Bengal,ベンガル
+cat_25,스핑크스,Sphinx,スフィンクス
+cat_26,페르시안,Persian,ペルシャ
+cat_27,리본이,Ribbon,リボン
+cat_28,왕관이,Crown,オウカン
+cat_29,목도리,Scarf,マフラー
+furn_00,줄무늬 벽지,Striped Wall,ストライプ壁紙
+furn_01,물방울 벽지,Polka Dot Wall,水玉壁紙
+furn_02,마름모 벽지,Diamond Wall,ひし形壁紙
+furn_03,원목 바닥,Wood Floor,木の床
+furn_04,체크 바닥,Checker Floor,チェックの床
+furn_05,타일 바닥,Tile Floor,タイルの床
+furn_06,사각 창문,Square Window,四角い窓
+furn_07,둥근 창문,Round Window,丸い窓
+furn_08,밤하늘 창문,Night Window,夜空の窓
+furn_09,분홍 소파,Pink Sofa,ピンクのソファ
+furn_10,민트 소파,Mint Sofa,ミントのソファ
+furn_11,보라 소파,Purple Sofa,紫のソファ
+furn_12,하늘 캣타워,Sky Cat Tower,空色キャットタワー
+furn_13,분홍 캣타워,Pink Cat Tower,ピンクのキャットタワー
+furn_14,초록 캣타워,Green Cat Tower,緑のキャットタワー
+furn_15,분홍 러그,Pink Rug,ピンクのラグ
+furn_16,하늘 러그,Blue Rug,水色のラグ
+furn_17,발자국 러그,Paw Rug,肉球ラグ
+furn_18,잎 화분,Leaf Plant,葉っぱの鉢植え
+furn_19,꽃 화분,Flower Plant,花の鉢植え
+furn_20,선인장,Cactus,サボテン
+furn_21,스탠드 조명,Floor Lamp,スタンドライト
+furn_22,둥근 조명,Round Lamp,まるいライト
+furn_23,별빛 조명,Star Lamp,星のライト
+room_slot_0,벽지,Wallpaper,壁紙
+room_slot_1,바닥,Floor,床
+room_slot_2,창문,Window,窓
+room_slot_3,소파,Sofa,ソファ
+room_slot_4,캣타워,Cat Tower,タワー
+room_slot_5,러그,Rug,ラグ
+room_slot_6,화분,Plant,植物
+room_slot_7,조명,Lamp,ライト
+shop_tab_furniture,가구,Furniture,家具
+shop_tab_hints,힌트,Hints,ヒント
+shop_owned,보유,Owned,所持
+shop_equipped,장착됨,Equipped,装備中
+shop_buy_title,가구 구매,Buy Furniture,家具を買う
+shop_buy_body,{0}코인으로 구매할까요?,Buy it for {0} coins?,{0}コインで買いますか？
+shop_hint_name,X 힌트 +{0},X Hint +{0},Xヒント +{0}
+shop_hint_stock,보유 중 {0}개,{0} in stock,所持 {0}個
+shop_hint_buy,{0} 코인,{0} Coins,{0}コイン
+puzzle_daily,데일리 {0}/{1},Daily {0}/{1},デイリー {0}/{1}
+puzzle_event,이벤트 레벨 {0},Event Level {0},イベント レベル{0}
+puzzle_twocat,두 마리 레벨 {0},Two Cats Level {0},2匹モード レベル{0}
+result_daily,데일리 클리어!,Daily Clear!,デイリー クリア!
+result_event,이벤트 레벨 {0} 클리어!,Event Level {0} Clear!,イベント レベル{0} クリア!
+result_twocat,두 마리 레벨 {0} 클리어!,Two Cats Level {0} Clear!,2匹モード レベル{0} クリア!
+result_back_daily,달력으로,Back to Calendar,カレンダーへ
+result_back_event,이벤트로,Back to Event,イベントへ
+result_back_twocat,목록으로,Back to List,リストへ
+daily_title,데일리 퍼즐,Daily Puzzle,デイリーパズル
+daily_month,{0}년 {1}월,{1}/{0},{0}年{1}月
+daily_hint,지난 날은 ▶로 다시 도전해요,Tap ▶ to play a past day,過ぎた日は ▶ で挑戦できます
+weekday_0,일,Sun,日
+weekday_1,월,Mon,月
+weekday_2,화,Tue,火
+weekday_3,수,Wed,水
+weekday_4,목,Thu,木
+weekday_5,금,Fri,金
+weekday_6,토,Sat,土
+event_title,주간 이벤트,Weekly Event,週間イベント
+event_theme_0,봄날의 소풍,Spring Picnic,春のピクニック
+event_theme_1,비 오는 날,A Rainy Day,雨の日
+event_theme_2,별이 빛나는 밤,Starry Night,星降る夜
+event_days_left,{0}일 남음,Days left: {0},あと{0}日
+event_progress,{0}/{1},{0}/{1},{0}/{1}
+event_reward,완주 보상,Reward,クリア報酬
+event_done_title,이벤트 완주!,Event Complete!,イベント クリア!
+event_done_cat,한정 고양이를 얻었어요! {0},A limited cat joined you: {0}!,限定ネコ「{0}」が仲間になりました!
+event_done_coins,이미 가진 고양이라서 {0}코인을 받았어요!,You already own the cat. Here are {0} coins!,すでに持っているネコなので{0}コインをもらいました!
+twocat_title,두 마리 모드 {0}/{1},Two Cats {0}/{1},2匹モード {0}/{1}
+twocat_rules,"줄·열·구역마다 고양이 2마리
+서로 닿으면 안 돼요","Two cats in every row, column and region,
+and they must not touch","行・列・エリアごとにネコ2匹
+たがいに触れてはいけません"
+tile_number,{0},{0},{0}
+settings_title,설정,Settings,設定
+settings_language,언어,Language,言語
+settings_autox,고양이 주변 X 자동 표시,Auto-mark X around cats,ネコの周りにXを自動表示
+settings_colorblind,색약 모드,Colour-blind mode,色覚サポート
+settings_haptics,진동,Haptics,振動
+settings_notifications,알림,Notifications,通知
+settings_sound,소리,Sound,サウンド
+tut1_title,규칙 1 · 줄,Rule 1: Lines,ルール1 · 行と列
+tut1_body,"가로줄마다, 세로줄마다 고양이 1마리!
+칸을 한 번 누르면 X, 빠르게 두 번 누르면 고양이가 놓여요.","One cat in every row and every column!
+Tap a square once for an X, double tap to place a cat.","横の行ごと、縦の列ごとにネコは1匹!
+マスを1回タップでX、すばやく2回タップでネコを置けます。"
+tut2_title,규칙 2 · 색 구역,Rule 2: Colour regions,ルール2 · 色のエリア
+tut2_body,색 구역마다 고양이 1마리!,One cat in every colour region!,色のエリアごとにネコは1匹!
+tut3_title,규칙 3 · 대각선,Rule 3: Diagonals,ルール3 · ななめ
+tut3_body,고양이끼리는 대각선으로도 닿으면 안 돼요.,"Cats can't touch, not even diagonally.",ネコどうしはななめでも ふれてはいけません。
+tut_banner_1,"줄마다 고양이 1마리 · 한 번 탭 = X, 두 번 탭 = 고양이","One cat per line · tap = X, double tap = cat",行・列ごとにネコ1匹 · 1回タップ=X、2回タップ=ネコ
+tut_banner_2,색 구역마다 고양이 1마리,One cat per colour region,色のエリアごとにネコ1匹
+tut_banner_3,고양이끼리 대각선으로도 닿으면 안 돼요,"Cats can't touch, even diagonally",ネコどうしはななめでもふれちゃダメ
+notif_daily_title,오늘의 데일리 퍼즐,Today's Daily Puzzle,今日のデイリーパズル
+notif_daily_body,새 데일리 퍼즐이 기다리고 있어요. 냥이들이 보고 싶대요!,A new daily puzzle is waiting. The cats miss you!,新しいデイリーパズルが待っています。ネコたちが会いたがっています!
+notif_streak_title,연속 접속이 끊기기 전에!,Keep your streak alive!,連続ログインが途切れる前に!
+notif_streak_body,오늘 한 판만 풀면 연속 접속이 이어져요.,Solve one puzzle today to keep your login streak going.,今日1問解けば連続ログインが続きます。

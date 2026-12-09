@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6cf8df701c706e44bec0204d3ef7d14, type: 3}
+  m_Name: ViewRegistry
+  m_EditorClassIdentifier: UIFramework::UIFramework.ViewRegistry
+  entries:
+  - prefab: {fileID: 6597038023875246117, guid: a8c747c04b8d98a4996add038084d216, type: 3}
+    pooled: 0
+    maxSize: 1
+  - prefab: {fileID: 5077246604472719508, guid: e620ef25aaed8db4aada361e8956e480, type: 3}
+    pooled: 0
+    maxSize: 1
+  - prefab: {fileID: 190362065033294640, guid: e8912b7988ba2d14b8b0768747ae1196, type: 3}
+    pooled: 1
+    maxSize: 1
+  - prefab: {fileID: 7069863953818108529, guid: ebb2e1119d9ee4143bacae2a369cb2a2, type: 3}
+    pooled: 1
+    maxSize: 1
+  - prefab: {fileID: 7069863953818108529, guid: ef2065d5b5e87b64cba005ee4e6f4bb0, type: 3}
+    pooled: 1
+    maxSize: 1
+  - prefab: {fileID: 190362065033294640, guid: 0d19fc5e85e9410418b731f7a7dedca3, type: 3}
+    pooled: 1
+    maxSize: 1
+  - prefab: {fileID: 9120677789650835401, guid: 5e4ddf963beb2e04bbb665063c8f0bfd, type: 3}
+    pooled: 0
+    maxSize: 1
+  - prefab: {fileID: 9120677789650835401, guid: 6b2b92603d3911f4ba7164d24700ab8e, type: 3}
+    pooled: 0
+    maxSize: 1
+  - prefab: {fileID: 9120677789650835401, guid: b4d9002b56906844886e8edbb72be3b0, type: 3}
+    pooled: 0
+    maxSize: 1
+  - prefab: {fileID: 9120677789650835401, guid: 3cc11a7e6c163594bad82a2b986d5ca5, type: 3}
+    pooled: 0
+    maxSize: 1
+  - prefab: {fileID: 9120677789650835401, guid: 90bbb9baa506bf84d83b96084f574787, type: 3}
+    pooled: 0
+    maxSize: 1
+  - prefab: {fileID: 9120677789650835401, guid: 146212c03174a03439186f41f45c8330, type: 3}
+    pooled: 0
+    maxSize: 1
+  - prefab: {fileID: 9120677789650835401, guid: 5ceeec7865a4b2b428d6a8f283f0da59, type: 3}
+    pooled: 0
+    maxSize: 1

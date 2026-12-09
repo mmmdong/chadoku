@@ -1,0 +1,780 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI
+  m_TableCollectionNameGuidString: a7164c26324d0c44db6bec323edfbdab
+  m_Entries:
+  - m_Id: 910643200
+    m_Key: app_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7800126656512
+    m_Key: lobby_play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7800147628032
+    m_Key: common_ok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7800147628033
+    m_Key: common_cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7800147628034
+    m_Key: common_reward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30091858366464
+    m_Key: puzzle_level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30091875143680
+    m_Key: puzzle_hard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30091875143681
+    m_Key: puzzle_size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30091875143682
+    m_Key: puzzle_size_k2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30091875143683
+    m_Key: puzzle_progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30091875143684
+    m_Key: tool_undo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30091875143685
+    m_Key: tool_xhint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30091875143686
+    m_Key: tool_cat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30091875143687
+    m_Key: tool_think
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654480314368
+    m_Key: result_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091584
+    m_Key: result_coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091585
+    m_Key: result_stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091586
+    m_Key: result_double
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091587
+    m_Key: result_next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091588
+    m_Key: result_box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091589
+    m_Key: result_lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091590
+    m_Key: fail_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091591
+    m_Key: fail_progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091592
+    m_Key: fail_revive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091593
+    m_Key: fail_revive_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091594
+    m_Key: fail_coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36654497091595
+    m_Key: fail_restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048668729344
+    m_Key: msg_coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700864
+    m_Key: msg_free
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700865
+    m_Key: msg_xnone_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700866
+    m_Key: msg_xnone_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700867
+    m_Key: msg_cat_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700868
+    m_Key: msg_cat_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700869
+    m_Key: msg_think_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700870
+    m_Key: msg_think_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700871
+    m_Key: msg_thinknone_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700872
+    m_Key: msg_thinknone_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700873
+    m_Key: think_T1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700874
+    m_Key: think_T2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700875
+    m_Key: think_T3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700876
+    m_Key: think_T4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700877
+    m_Key: think_T5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39048689700878
+    m_Key: think_T6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332831936512
+    m_Key: lobby_collection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296640
+    m_Key: lobby_streak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296641
+    m_Key: lobby_daily
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296642
+    m_Key: lobby_collection_btn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296643
+    m_Key: lobby_shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296644
+    m_Key: lobby_event
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296645
+    m_Key: lobby_twocat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296646
+    m_Key: lobby_room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296647
+    m_Key: lobby_locked_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296648
+    m_Key: lobby_locked_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296649
+    m_Key: streak_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48332861296650
+    m_Key: streak_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400636391424
+    m_Key: box_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557248
+    m_Key: box_open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557249
+    m_Key: box_later
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557250
+    m_Key: box_new
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557251
+    m_Key: box_dup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557252
+    m_Key: rarity_common
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557253
+    m_Key: rarity_rare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557254
+    m_Key: rarity_limited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557255
+    m_Key: collection_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557256
+    m_Key: collection_openbox
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557257
+    m_Key: cat_00
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557258
+    m_Key: cat_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557259
+    m_Key: cat_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557260
+    m_Key: cat_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557261
+    m_Key: cat_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557262
+    m_Key: cat_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557263
+    m_Key: cat_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557264
+    m_Key: cat_07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557265
+    m_Key: cat_08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557266
+    m_Key: cat_09
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557267
+    m_Key: cat_10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557268
+    m_Key: cat_11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557269
+    m_Key: cat_12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557270
+    m_Key: cat_13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557271
+    m_Key: cat_14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557272
+    m_Key: cat_15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557273
+    m_Key: cat_16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557274
+    m_Key: cat_17
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557275
+    m_Key: cat_18
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557276
+    m_Key: cat_19
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557277
+    m_Key: cat_20
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557278
+    m_Key: cat_21
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557279
+    m_Key: cat_22
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557280
+    m_Key: cat_23
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557281
+    m_Key: cat_24
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557282
+    m_Key: cat_25
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557283
+    m_Key: cat_26
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557284
+    m_Key: cat_27
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557285
+    m_Key: cat_28
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50400661557286
+    m_Key: cat_29
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048387260416
+    m_Key: furn_00
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231936
+    m_Key: furn_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231937
+    m_Key: furn_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231938
+    m_Key: furn_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231939
+    m_Key: furn_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231940
+    m_Key: furn_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231941
+    m_Key: furn_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231942
+    m_Key: furn_07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231943
+    m_Key: furn_08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231944
+    m_Key: furn_09
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231945
+    m_Key: furn_10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231946
+    m_Key: furn_11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231947
+    m_Key: furn_12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231948
+    m_Key: furn_13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231949
+    m_Key: furn_14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231950
+    m_Key: furn_15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231951
+    m_Key: furn_16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231952
+    m_Key: furn_17
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231953
+    m_Key: furn_18
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231954
+    m_Key: furn_19
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231955
+    m_Key: furn_20
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231956
+    m_Key: furn_21
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231957
+    m_Key: furn_22
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231958
+    m_Key: furn_23
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231959
+    m_Key: room_slot_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231960
+    m_Key: room_slot_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231961
+    m_Key: room_slot_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231962
+    m_Key: room_slot_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231963
+    m_Key: room_slot_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231964
+    m_Key: room_slot_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231965
+    m_Key: room_slot_6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231966
+    m_Key: room_slot_7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231967
+    m_Key: shop_tab_furniture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231968
+    m_Key: shop_tab_hints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231969
+    m_Key: shop_owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231970
+    m_Key: shop_equipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231971
+    m_Key: shop_buy_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231972
+    m_Key: shop_buy_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231973
+    m_Key: shop_hint_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231974
+    m_Key: shop_hint_stock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53048408231975
+    m_Key: shop_hint_buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543608070144
+    m_Key: puzzle_daily
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235968
+    m_Key: puzzle_event
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235969
+    m_Key: puzzle_twocat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235970
+    m_Key: result_daily
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235971
+    m_Key: result_event
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235972
+    m_Key: result_twocat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235973
+    m_Key: result_back_daily
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235974
+    m_Key: result_back_event
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235975
+    m_Key: result_back_twocat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235976
+    m_Key: daily_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235977
+    m_Key: daily_month
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235978
+    m_Key: daily_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235979
+    m_Key: weekday_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235980
+    m_Key: weekday_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235981
+    m_Key: weekday_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235982
+    m_Key: weekday_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235983
+    m_Key: weekday_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235984
+    m_Key: weekday_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235985
+    m_Key: weekday_6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235986
+    m_Key: event_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235987
+    m_Key: event_theme_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235988
+    m_Key: event_theme_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235989
+    m_Key: event_theme_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235990
+    m_Key: event_days_left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235991
+    m_Key: event_progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235992
+    m_Key: event_reward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235993
+    m_Key: event_done_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235994
+    m_Key: event_done_cat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235995
+    m_Key: event_done_coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235996
+    m_Key: twocat_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235997
+    m_Key: twocat_rules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55543633235998
+    m_Key: tile_number
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264895242240
+    m_Key: settings_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213760
+    m_Key: settings_language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213761
+    m_Key: settings_autox
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213762
+    m_Key: settings_colorblind
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213763
+    m_Key: settings_haptics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213764
+    m_Key: settings_notifications
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213765
+    m_Key: settings_sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213766
+    m_Key: tut1_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213767
+    m_Key: tut1_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213768
+    m_Key: tut2_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213769
+    m_Key: tut2_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213770
+    m_Key: tut3_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213771
+    m_Key: tut3_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213772
+    m_Key: tut_banner_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213773
+    m_Key: tut_banner_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59264916213774
+    m_Key: tut_banner_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61548706353152
+    m_Key: notif_daily_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61548731518976
+    m_Key: notif_daily_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61548731518977
+    m_Key: notif_streak_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61548731518978
+    m_Key: notif_streak_body
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 9026325472085540957
+  references:
+    version: 2
+    RefIds:
+    - rid: 9026325472085540957
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796825136427
