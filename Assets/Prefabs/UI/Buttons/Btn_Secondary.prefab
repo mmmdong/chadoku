@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8447374117990947700}
   - component: {fileID: 991982778031453236}
   - component: {fileID: 2168583675083703696}
+  - component: {fileID: 8327878404847715734}
   m_Layer: 5
   m_Name: Btn_Secondary
   m_TagString: Untagged
@@ -121,6 +122,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8327878404847715734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881258862070941565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e952b310f71a07842b83c32664fb9197, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
+  pulse: 0
 --- !u!1 &5702646183933684921
 GameObject:
   m_ObjectHideFlags: 0
@@ -189,8 +203,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uCDE8\uC18C"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e0271d41ec1ddb74d84fc424ec488a18, type: 2}
-  m_sharedMaterial: {fileID: 6846344361920818980, guid: e0271d41ec1ddb74d84fc424ec488a18, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 09c99c4e7b460b946bfafe0ba8a4be0f, type: 2}
+  m_sharedMaterial: {fileID: 2826737659975473361, guid: 09c99c4e7b460b946bfafe0ba8a4be0f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
