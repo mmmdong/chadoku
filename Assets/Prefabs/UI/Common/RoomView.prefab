@@ -313,6 +313,7 @@ GameObject:
   - component: {fileID: 7951956636089164115}
   - component: {fileID: 4997958052884848310}
   - component: {fileID: 6836206559940069908}
+  - component: {fileID: 8809340493677133321}
   m_Layer: 5
   m_Name: RoomView
   m_TagString: Untagged
@@ -418,6 +419,21 @@ MonoBehaviour:
   - {fileID: 2893830811110015611}
   - {fileID: 6282898177876492364}
   - {fileID: 2289946937135806355}
+--- !u!114 &8809340493677133321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820959180871162278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &2258794058929732254
 GameObject:
   m_ObjectHideFlags: 0

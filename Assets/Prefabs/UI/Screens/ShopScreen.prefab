@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6936885882804707482}
   - component: {fileID: 658633993787381218}
   - component: {fileID: 8256378966422428117}
+  - component: {fileID: 2593059029896766313}
   m_Layer: 0
   m_Name: XPack
   m_TagString: Untagged
@@ -79,6 +80,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2593059029896766313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9112521184256941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &84356537266546874
 GameObject:
   m_ObjectHideFlags: 0
@@ -431,6 +447,7 @@ GameObject:
   - component: {fileID: 6265651676623838107}
   - component: {fileID: 5247219856134536684}
   - component: {fileID: 718239108118051544}
+  - component: {fileID: 4119754755620906213}
   m_Layer: 5
   m_Name: BuyHintsButton
   m_TagString: Untagged
@@ -553,6 +570,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
   pulse: 0
+--- !u!114 &4119754755620906213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706783220622756510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1344233885608691556
 GameObject:
   m_ObjectHideFlags: 0
@@ -566,6 +598,7 @@ GameObject:
   - component: {fileID: 4810558420756583826}
   - component: {fileID: 5213076246491170951}
   - component: {fileID: 3220116680281986355}
+  - component: {fileID: 8216542004793127490}
   m_Layer: 5
   m_Name: BuyCatHintsButton
   m_TagString: Untagged
@@ -688,6 +721,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
   pulse: 0
+--- !u!114 &8216542004793127490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1344233885608691556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1349064426679852112
 GameObject:
   m_ObjectHideFlags: 0
@@ -1535,6 +1583,7 @@ GameObject:
   - component: {fileID: 8158470127982543797}
   - component: {fileID: 2341903487144859522}
   - component: {fileID: 8886170033276017816}
+  - component: {fileID: 3391479590856397882}
   m_Layer: 5
   m_Name: BuyThinkHintsButton
   m_TagString: Untagged
@@ -1657,6 +1706,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
   pulse: 0
+--- !u!114 &3391479590856397882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2546139172436475778}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &3890331793130960463
 GameObject:
   m_ObjectHideFlags: 0
@@ -1846,6 +1910,7 @@ GameObject:
   - component: {fileID: 1615857427441421892}
   - component: {fileID: 3814922900412963719}
   - component: {fileID: 1688735914265216090}
+  - component: {fileID: 1574927990392858950}
   m_Layer: 5
   m_Name: CoinBar
   m_TagString: Untagged
@@ -1895,7 +1960,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.8}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1912,6 +1977,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1574927990392858950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4228188558668156629}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &4242835427751910833
 GameObject:
   m_ObjectHideFlags: 0
@@ -3126,6 +3206,7 @@ GameObject:
   - component: {fileID: 1995960985914218573}
   - component: {fileID: 1833304480024179313}
   - component: {fileID: 1969909239594505171}
+  - component: {fileID: 3608940425433900018}
   m_Layer: 0
   m_Name: CatPack
   m_TagString: Untagged
@@ -3194,6 +3275,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3608940425433900018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7236844362551702773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &7458839239629052427
 GameObject:
   m_ObjectHideFlags: 0
@@ -3205,6 +3301,7 @@ GameObject:
   - component: {fileID: 3244406387296499546}
   - component: {fileID: 1358601731753213057}
   - component: {fileID: 3668980469835926892}
+  - component: {fileID: 796975301387520304}
   m_Layer: 0
   m_Name: ThinkPack
   m_TagString: Untagged
@@ -3273,6 +3370,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &796975301387520304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7458839239629052427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &7643922533410323927
 GameObject:
   m_ObjectHideFlags: 0

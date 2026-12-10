@@ -55,6 +55,7 @@ namespace Nyangjari.App
             hintStocks[i].Format(stock);
             hintBuys[i].Format(cost);
             buyHintsButtons[i].interactable = affordable;
+            buyHintsButtons[i].GetComponent<Outline>().enabled = affordable; // the disabled tint is see-through
         }
 
         void OnDestroy() => list?.Dispose();

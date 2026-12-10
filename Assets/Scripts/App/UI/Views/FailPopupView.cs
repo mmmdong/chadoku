@@ -21,6 +21,7 @@ namespace Nyangjari.App
         {
             coinLabel.Format(cost);
             coinsButton.interactable = affordable;
+            coinsButton.GetComponent<Outline>().enabled = affordable; // the disabled tint is see-through
         }
     }
 }

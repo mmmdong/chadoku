@@ -149,6 +149,7 @@ GameObject:
   - component: {fileID: 3652042254358157292}
   - component: {fileID: 259922067999015827}
   - component: {fileID: 2592982693329522913}
+  - component: {fileID: 8099205737491163034}
   m_Layer: 0
   m_Name: SoundToggle
   m_TagString: Untagged
@@ -263,6 +264,21 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 0
+--- !u!114 &8099205737491163034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 94889724791444366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &295601602125134345
 GameObject:
   m_ObjectHideFlags: 0
@@ -275,6 +291,7 @@ GameObject:
   - component: {fileID: 8847384028736024964}
   - component: {fileID: 2838534244547520345}
   - component: {fileID: 773887508249635860}
+  - component: {fileID: 2501884758788357744}
   m_Layer: 0
   m_Name: AutoXToggle
   m_TagString: Untagged
@@ -389,6 +406,21 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 0
+--- !u!114 &2501884758788357744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 295601602125134345}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &408160850931641916
 GameObject:
   m_ObjectHideFlags: 0
@@ -400,6 +432,7 @@ GameObject:
   - component: {fileID: 5151567380040304984}
   - component: {fileID: 4473414857575971692}
   - component: {fileID: 2978537844918216728}
+  - component: {fileID: 1383876302074057321}
   m_Layer: 0
   m_Name: Box
   m_TagString: Untagged
@@ -465,6 +498,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1383876302074057321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408160850931641916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 1
 --- !u!1 &744911315915001337
 GameObject:
   m_ObjectHideFlags: 0
@@ -702,6 +750,7 @@ GameObject:
   - component: {fileID: 7678201156860064282}
   - component: {fileID: 7674811688408943279}
   - component: {fileID: 5525018463828055912}
+  - component: {fileID: 33599374527289827}
   m_Layer: 0
   m_Name: NotificationsToggle
   m_TagString: Untagged
@@ -816,6 +865,21 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 0
+--- !u!114 &33599374527289827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1305186703866656625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1391952639710370181
 GameObject:
   m_ObjectHideFlags: 0
@@ -828,6 +892,7 @@ GameObject:
   - component: {fileID: 8967156671834752396}
   - component: {fileID: 328371819198245580}
   - component: {fileID: 1680682852532001640}
+  - component: {fileID: 252065053679507648}
   m_Layer: 5
   m_Name: LangJa
   m_TagString: Untagged
@@ -937,6 +1002,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &252065053679507648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1391952639710370181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1403825880146093587
 GameObject:
   m_ObjectHideFlags: 0
@@ -948,6 +1028,7 @@ GameObject:
   - component: {fileID: 1559756754394511307}
   - component: {fileID: 6458675555626077483}
   - component: {fileID: 8897233175306993637}
+  - component: {fileID: 4995629519533052308}
   m_Layer: 0
   m_Name: Box
   m_TagString: Untagged
@@ -1013,6 +1094,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4995629519533052308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1403825880146093587}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1482948698501006569
 GameObject:
   m_ObjectHideFlags: 0
@@ -1456,6 +1552,7 @@ GameObject:
   - component: {fileID: 8709604092507628187}
   - component: {fileID: 9460006722719195}
   - component: {fileID: 1440584099579968639}
+  - component: {fileID: 4925466227725360564}
   m_Layer: 5
   m_Name: LangEn
   m_TagString: Untagged
@@ -1565,6 +1662,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4925466227725360564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1728874490774044306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &2344744650436327951
 GameObject:
   m_ObjectHideFlags: 0
@@ -1905,6 +2017,7 @@ GameObject:
   - component: {fileID: 7023900558750594499}
   - component: {fileID: 8121026384094668438}
   - component: {fileID: 980854085139418314}
+  - component: {fileID: 5218623191566617063}
   m_Layer: 0
   m_Name: ColorblindToggle
   m_TagString: Untagged
@@ -2019,6 +2132,21 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 0
+--- !u!114 &5218623191566617063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2941581549351621407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &3263636669190069533
 GameObject:
   m_ObjectHideFlags: 0
@@ -2678,6 +2806,7 @@ GameObject:
   - component: {fileID: 5279224195210548081}
   - component: {fileID: 8098507453298932233}
   - component: {fileID: 2970510001291093718}
+  - component: {fileID: 6291006898738110670}
   m_Layer: 0
   m_Name: HapticsToggle
   m_TagString: Untagged
@@ -2792,6 +2921,21 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 0
+--- !u!114 &6291006898738110670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6108349600851418053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &6168701454766580490
 GameObject:
   m_ObjectHideFlags: 0
@@ -2804,6 +2948,7 @@ GameObject:
   - component: {fileID: 4232022164811464451}
   - component: {fileID: 4774951027790696515}
   - component: {fileID: 5879564630846874087}
+  - component: {fileID: 6640823187459437751}
   m_Layer: 5
   m_Name: LangKo
   m_TagString: Untagged
@@ -2913,6 +3058,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6640823187459437751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6168701454766580490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &6398829089353902179
 GameObject:
   m_ObjectHideFlags: 0
@@ -3102,6 +3262,7 @@ GameObject:
   - component: {fileID: 231199522273067264}
   - component: {fileID: 6343260576468146279}
   - component: {fileID: 5338786545686408656}
+  - component: {fileID: 5878759805260064686}
   m_Layer: 0
   m_Name: Box
   m_TagString: Untagged
@@ -3167,6 +3328,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5878759805260064686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7009179419363315837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 1
 --- !u!1 &7012827191992289646
 GameObject:
   m_ObjectHideFlags: 0
@@ -3466,6 +3642,7 @@ GameObject:
   - component: {fileID: 7629654559795022846}
   - component: {fileID: 331533654096372144}
   - component: {fileID: 8490582087171126355}
+  - component: {fileID: 4833887517979846380}
   m_Layer: 0
   m_Name: Box
   m_TagString: Untagged
@@ -3531,6 +3708,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4833887517979846380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7664467805868312462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 1
 --- !u!1 &8041023252360636964
 GameObject:
   m_ObjectHideFlags: 0
@@ -3692,6 +3884,7 @@ GameObject:
   - component: {fileID: 8759933026612659541}
   - component: {fileID: 9001975540126537733}
   - component: {fileID: 6691893292291606749}
+  - component: {fileID: 5223339897210299210}
   m_Layer: 0
   m_Name: Box
   m_TagString: Untagged
@@ -3757,6 +3950,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5223339897210299210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8376542516464107878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 1
 --- !u!1 &8665343299386052933
 GameObject:
   m_ObjectHideFlags: 0

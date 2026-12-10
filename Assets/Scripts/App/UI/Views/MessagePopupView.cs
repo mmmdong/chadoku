@@ -37,6 +37,7 @@ namespace Nyangjari.App
             body.SetKey(m.BodyKey, m.Args);
             coinsButton.gameObject.SetActive(m.CoinCost > 0);
             coinsButton.interactable = m.CanAfford;
+            coinsButton.GetComponent<Outline>().enabled = m.CanAfford; // the disabled tint is see-through
             coinLabel.Format(m.CoinCost);
             rewardButton.gameObject.SetActive(m.ShowReward);
             icon.gameObject.SetActive(m.Icon != null);

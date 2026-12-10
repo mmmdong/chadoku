@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Nyangjari.App
 {
@@ -29,7 +31,7 @@ namespace Nyangjari.App
             tween?.Kill(true);
             var group = GetComponent<CanvasGroup>();
             group.alpha = 0f;
-            var s = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
+            var s = DOTween.Sequence().SetUpdate(true).SetLink(gameObject).OnUpdate(() => FadeOutlines(this, group.alpha));
             s.Join(group.DOFade(1f, duration));
             if (panel != null)
             {
@@ -45,5 +47,25 @@ namespace Nyangjari.App
         }
 
         void OnDisable() => tween?.Kill(true);
+
+        static readonly List<Outline> Outlines = new List<Outline>();
+
+        /// <summary>
+        /// An Outline draws its copies under its graphic, so while a CanvasGroup is see-through they show through it as a brown cast.
+        /// Call on each fade step: every outline under <paramref name="root"/> follows alpha^4, faint until the view is nearly opaque.
+        /// Re-gathered each call: list items spawned after the fade started are covered too.
+        /// </summary>
+        public static void FadeOutlines(Component root, float alpha)
+        {
+            alpha *= alpha * alpha * alpha;
+            root.GetComponentsInChildren(true, Outlines);
+            foreach (var outline in Outlines)
+            {
+                var c = outline.effectColor;
+                if (c.a == alpha) continue; // setting it rebuilds the mesh
+                c.a = alpha;
+                outline.effectColor = c;
+            }
+        }
     }
 }

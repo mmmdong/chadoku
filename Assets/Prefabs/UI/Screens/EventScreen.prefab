@@ -1507,6 +1507,7 @@ GameObject:
   - component: {fileID: 5563410116746136195}
   - component: {fileID: 4322171235295064439}
   - component: {fileID: 6259429743337414074}
+  - component: {fileID: 2336538147202113774}
   m_Layer: 0
   m_Name: Banner
   m_TagString: Untagged
@@ -1571,6 +1572,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2336538147202113774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7802049442917552025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &9120677789650835401
 GameObject:
   m_ObjectHideFlags: 0

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 991982778031453236}
   - component: {fileID: 2168583675083703696}
   - component: {fileID: 8327878404847715734}
+  - component: {fileID: 2541152883039536437}
   m_Layer: 5
   m_Name: Btn_Secondary
   m_TagString: Untagged
@@ -135,6 +136,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
   pulse: 0
+--- !u!114 &2541152883039536437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881258862070941565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &5702646183933684921
 GameObject:
   m_ObjectHideFlags: 0

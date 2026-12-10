@@ -1216,6 +1216,7 @@ GameObject:
   - component: {fileID: 4299269235258904679}
   - component: {fileID: 1565120175892183794}
   - component: {fileID: 1804870965740668858}
+  - component: {fileID: 8428325257646484331}
   m_Layer: 5
   m_Name: Plate
   m_TagString: Untagged
@@ -1280,6 +1281,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8428325257646484331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1155619995792892566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1394701840464708370
 GameObject:
   m_ObjectHideFlags: 0
@@ -1316,7 +1332,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: 0, y: 6}
-  m_SizeDelta: {x: -20, y: 56}
+  m_SizeDelta: {x: -36, y: 56}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &2398829436742741633
 CanvasRenderer:
@@ -1620,6 +1636,7 @@ GameObject:
   - component: {fileID: 5271614806682221055}
   - component: {fileID: 4076543596073955309}
   - component: {fileID: 6235700240014952251}
+  - component: {fileID: 1904468883283230652}
   m_Layer: 5
   m_Name: RuleLine
   m_TagString: Untagged
@@ -1685,7 +1702,22 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4
+--- !u!114 &1904468883283230652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1766831169095529152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1771797597635439081
 GameObject:
   m_ObjectHideFlags: 0
@@ -1700,6 +1732,7 @@ GameObject:
   - component: {fileID: 7316019229828692753}
   - component: {fileID: 5770844144643720541}
   - component: {fileID: 5169002604311663278}
+  - component: {fileID: 2980920486533597957}
   m_Layer: 5
   m_Name: Toast
   m_TagString: Untagged
@@ -1813,6 +1846,21 @@ MonoBehaviour:
   icon: {fileID: 5415869877734796880}
   text: {fileID: 240334560944608030}
   hold: 1.6
+--- !u!114 &2980920486533597957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1771797597635439081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1877782134158596323
 GameObject:
   m_ObjectHideFlags: 0
@@ -1976,6 +2024,7 @@ GameObject:
   - component: {fileID: 1501710653425588572}
   - component: {fileID: 1173333755113741403}
   - component: {fileID: 4706925838394113427}
+  - component: {fileID: 8225394143910463494}
   m_Layer: 5
   m_Name: HardBadge
   m_TagString: Untagged
@@ -2061,6 +2110,21 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &8225394143910463494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1946877724010285975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 1
 --- !u!1 &2022735037955692690
 GameObject:
   m_ObjectHideFlags: 0
@@ -2966,7 +3030,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: 0, y: 6}
-  m_SizeDelta: {x: -20, y: 56}
+  m_SizeDelta: {x: -36, y: 56}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &3444563859787328455
 CanvasRenderer:
@@ -3144,7 +3208,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: 0, y: 6}
-  m_SizeDelta: {x: -20, y: 56}
+  m_SizeDelta: {x: -36, y: 56}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &2136910967913365124
 CanvasRenderer:
@@ -3697,6 +3761,7 @@ GameObject:
   - component: {fileID: 5565801925542579619}
   - component: {fileID: 6107162718959693797}
   - component: {fileID: 6998035035280888284}
+  - component: {fileID: 1877211296601137763}
   m_Layer: 5
   m_Name: Badge
   m_TagString: Untagged
@@ -3762,6 +3827,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1877211296601137763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3509509335087448167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 1
 --- !u!1 &3641397698128595233
 GameObject:
   m_ObjectHideFlags: 0
@@ -4026,6 +4106,7 @@ GameObject:
   - component: {fileID: 9035131615388453587}
   - component: {fileID: 882658208161688809}
   - component: {fileID: 6875429111135064245}
+  - component: {fileID: 4339488866202333765}
   m_Layer: 5
   m_Name: RuleTouch
   m_TagString: Untagged
@@ -4091,7 +4172,22 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4
+--- !u!114 &4339488866202333765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3830143256246787766}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &3831862071331190881
 GameObject:
   m_ObjectHideFlags: 0
@@ -5572,6 +5668,7 @@ GameObject:
   - component: {fileID: 7427767719134558213}
   - component: {fileID: 7132436187461150100}
   - component: {fileID: 1931492583416801737}
+  - component: {fileID: 4027996625825428437}
   m_Layer: 5
   m_Name: Badge
   m_TagString: Untagged
@@ -5637,6 +5734,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4027996625825428437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5430095298680101724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 1
 --- !u!1 &5506557801937483880
 GameObject:
   m_ObjectHideFlags: 0
@@ -6321,6 +6433,7 @@ GameObject:
   - component: {fileID: 6827005780299335080}
   - component: {fileID: 1694481690508961104}
   - component: {fileID: 328753107860523145}
+  - component: {fileID: 8446662003829258089}
   m_Layer: 5
   m_Name: Badge
   m_TagString: Untagged
@@ -6386,6 +6499,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8446662003829258089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5888751603601778449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 1
 --- !u!1 &5944699261182571208
 GameObject:
   m_ObjectHideFlags: 0
@@ -6397,6 +6525,7 @@ GameObject:
   - component: {fileID: 5042190305745165160}
   - component: {fileID: 7172869575829212779}
   - component: {fileID: 2403828462642893464}
+  - component: {fileID: 7296541282870886501}
   m_Layer: 5
   m_Name: RuleRegion
   m_TagString: Untagged
@@ -6462,7 +6591,22 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4
+--- !u!114 &7296541282870886501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5944699261182571208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &5957505812014957710
 GameObject:
   m_ObjectHideFlags: 0
@@ -8309,6 +8453,7 @@ GameObject:
   - component: {fileID: 7919078818827458078}
   - component: {fileID: 8826756543805008885}
   - component: {fileID: 2639649431131057792}
+  - component: {fileID: 1254171777822341684}
   m_Layer: 5
   m_Name: ClearFx
   m_TagString: Untagged
@@ -8386,6 +8531,21 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!114 &1254171777822341684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8585511937901563759}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 1
 --- !u!1 &8729245421559227690
 GameObject:
   m_ObjectHideFlags: 0

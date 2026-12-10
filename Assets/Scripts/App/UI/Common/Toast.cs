@@ -32,7 +32,7 @@ namespace Nyangjari.App
             group.alpha = 0f;
             rect.anchoredPosition = home + Vector2.down * 30f;
             icon.transform.localScale = Vector3.one;
-            tween = DOTween.Sequence().SetUpdate(true).SetLink(gameObject)
+            tween = DOTween.Sequence().SetUpdate(true).SetLink(gameObject).OnUpdate(() => ScreenFadeIn.FadeOutlines(this, group.alpha))
                 .Append(group.DOFade(1f, .25f))
                 .Join(rect.DOAnchorPos(home, .3f).SetEase(Ease.OutBack))
                 .Insert(.15f, icon.transform.DOPunchScale(Vector3.one * .35f, .45f, 6)) // the icon pops as it lands

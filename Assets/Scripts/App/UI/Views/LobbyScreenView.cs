@@ -55,6 +55,7 @@ namespace Nyangjari.App
         static void SetLock(Button tile, bool locked)
         {
             tile.GetComponent<CanvasGroup>().alpha = locked ? 0.6f : 1f;
+            tile.GetComponent<Outline>().enabled = !locked; // faded, the outline would show through the tile
             tile.transform.Find("Lock").gameObject.SetActive(locked);
             tile.transform.Find("Icon").gameObject.SetActive(!locked);
         }

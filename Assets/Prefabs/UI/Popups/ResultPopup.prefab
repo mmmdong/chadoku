@@ -845,6 +845,7 @@ GameObject:
   - component: {fileID: 2438519763376913193}
   - component: {fileID: 9056987208944455620}
   - component: {fileID: 8596843556580287129}
+  - component: {fileID: 6455727409736648638}
   m_Layer: 0
   m_Name: Panel
   m_TagString: Untagged
@@ -924,6 +925,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &6455727409736648638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3271915354986683575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &3452728227714664467
 GameObject:
   m_ObjectHideFlags: 0
@@ -2260,6 +2276,7 @@ GameObject:
   - component: {fileID: 6688925058733586368}
   - component: {fileID: 382961157445418569}
   - component: {fileID: 788409502746439914}
+  - component: {fileID: 786978572889626579}
   m_Layer: 0
   m_Name: CatStage
   m_TagString: Untagged
@@ -2331,6 +2348,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &786978572889626579
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8045019044875868391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &8660709481544325218
 GameObject:
   m_ObjectHideFlags: 0
@@ -2660,6 +2692,7 @@ GameObject:
   - component: {fileID: 2037540893691643939}
   - component: {fileID: 7123158292321179021}
   - component: {fileID: 2785286536489292862}
+  - component: {fileID: 5284133274723801940}
   m_Layer: 0
   m_Name: BoxBar
   m_TagString: Untagged
@@ -2725,6 +2758,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5284133274723801940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9193069647909695989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 1
 --- !u!1001 &303069382399015179
 PrefabInstance:
   m_ObjectHideFlags: 0

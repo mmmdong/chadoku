@@ -1416,6 +1416,7 @@ GameObject:
   - component: {fileID: 960934354685702450}
   - component: {fileID: 1932795985640084434}
   - component: {fileID: 4716011281308680571}
+  - component: {fileID: 2762261931714277176}
   m_Layer: 0
   m_Name: Panel
   m_TagString: Untagged
@@ -1494,6 +1495,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2762261931714277176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7347093244180682893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
 --- !u!1 &7878430506562740704
 GameObject:
   m_ObjectHideFlags: 0
@@ -1850,10 +1866,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1881258862070941565, guid: 3358c05d4e6dc8a4f9983d361b9da16b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2475047315127986082}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3358c05d4e6dc8a4f9983d361b9da16b, type: 3}
 --- !u!114 &3029063291410376084 stripped
 MonoBehaviour:
@@ -1871,32 +1884,12 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2168583675083703696, guid: 3358c05d4e6dc8a4f9983d361b9da16b, type: 3}
   m_PrefabInstance: {fileID: 2809342729255584199}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4388573824800540346}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
---- !u!1 &4388573824800540346 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1881258862070941565, guid: 3358c05d4e6dc8a4f9983d361b9da16b, type: 3}
-  m_PrefabInstance: {fileID: 2809342729255584199}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2475047315127986082
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4388573824800540346}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
-  m_EffectColor: {r: 0.8, g: 0.78, b: 0.75, a: 1}
-  m_EffectDistance: {x: 3, y: -3}
-  m_UseGraphicAlpha: 1
 --- !u!224 &7216842291332954997 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4817608604254321330, guid: 3358c05d4e6dc8a4f9983d361b9da16b, type: 3}

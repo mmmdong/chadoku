@@ -32,6 +32,7 @@ namespace Nyangjari.App
             // Future days are dim; a stamped or today cell is full strength.
             var dim = day.Access == DailyAccess.Locked;
             background.color = dim ? new Color(1f, 1f, 1f, .45f) : Color.white;
+            background.GetComponent<Outline>().enabled = !dim; // see-through, the outline would show through the cell
             number.color = new Color(.2f, .2f, .28f, dim ? .45f : 1f);
         }
     }

@@ -118,10 +118,11 @@ namespace Nyangjari.App
             fx.anchoredPosition = new Vector2(Mathf.Clamp(fx.anchoredPosition.x, -limit, limit), fx.anchoredPosition.y);
             fx.localScale = Vector3.one * .5f;
             floats.Add(fx.gameObject);
-            DOTween.Sequence().SetUpdate(true).SetLink(fx.gameObject)
+            var group = fx.GetComponent<CanvasGroup>();
+            DOTween.Sequence().SetUpdate(true).SetLink(fx.gameObject).OnUpdate(() => ScreenFadeIn.FadeOutlines(fx, group.alpha))
                 .Append(fx.DOScale(1f, .25f).SetEase(Ease.OutBack))
                 .Join(fx.DOAnchorPosY(fx.anchoredPosition.y + 80f, .9f).SetEase(Ease.OutQuad))
-                .Insert(.6f, fx.GetComponent<CanvasGroup>().DOFade(0f, .3f))
+                .Insert(.6f, group.DOFade(0f, .3f))
                 .OnComplete(() =>
                 {
                     floats.Remove(fx.gameObject);
