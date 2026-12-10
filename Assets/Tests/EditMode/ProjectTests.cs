@@ -83,12 +83,12 @@ namespace Nyangjari.Tests
         [Test]
         public void Fonts_RenderKoEnJa()
         {
-            const string text = "냥자리 / Nyangjari / ニャン座";
+            const string text = "냥자리 / Nyangjari / ニャン座 · …"; // "·" and "…" come from a fallback (Jua lacks them)
             var go = new GameObject("fontTest", typeof(RectTransform));
             try
             {
                 var label = go.AddComponent<TextMeshProUGUI>();
-                Assert.AreEqual("NotoSansKR-Regular SDF", label.font.name);
+                Assert.AreEqual("Jua-Regular SDF", label.font.name);
                 label.text = text;
                 label.ForceMeshUpdate();
                 Assert.IsTrue(label.font.HasCharacters(text, out uint[] missing, true, true), $"missing codepoints: {(missing == null ? "" : string.Join(",", missing))}");

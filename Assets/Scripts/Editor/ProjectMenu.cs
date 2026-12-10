@@ -117,30 +117,33 @@ namespace Nyangjari.EditorTools
             Debug.Log($"[Nyangjari] Imported strings.csv: {collection.SharedData.Entries.Count} keys");
         }
 
-        // Idempotent: dynamic SDF font assets (KR primary, JP fallback) from the Noto OTFs; KR becomes the TMP default font.
+        // Idempotent: dynamic SDF font assets from Assets/Fonts. Jua (ko/en) is the TMP default; M PLUS Rounded (ja), then Noto KR/JP
+        // cover the glyphs it lacks.
         [MenuItem("Nyangjari/Fonts/Create TMP Fonts")]
         public static void CreateTmpFonts()
         {
-            var jp = EnsureFontAsset("NotoSansJP-Regular");
-            var kr = EnsureFontAsset("NotoSansKR-Regular");
-            kr.fallbackFontAssetTable ??= new List<TMP_FontAsset>();
-            if (!kr.fallbackFontAssetTable.Contains(jp)) kr.fallbackFontAssetTable.Add(jp);
-            EditorUtility.SetDirty(kr);
+            var jua = EnsureFontAsset("Jua-Regular.ttf");
+            jua.fallbackFontAssetTable = new List<TMP_FontAsset>
+            {
+                EnsureFontAsset("MPLUSRounded1c-Bold.ttf"), EnsureFontAsset("NotoSansKR-Regular.otf"), EnsureFontAsset("NotoSansJP-Regular.otf"),
+            };
+            EditorUtility.SetDirty(jua);
 
             var settings = new SerializedObject(TMP_Settings.instance);
-            settings.FindProperty("m_defaultFontAsset").objectReferenceValue = kr;
+            settings.FindProperty("m_defaultFontAsset").objectReferenceValue = jua;
             settings.ApplyModifiedProperties();
             AssetDatabase.SaveAssets();
-            Debug.Log("[Nyangjari] TMP fonts ready: KR default + JP fallback");
+            Debug.Log("[Nyangjari] TMP fonts ready: Jua default + M PLUS Rounded, Noto KR/JP fallbacks");
         }
 
-        static TMP_FontAsset EnsureFontAsset(string name)
+        static TMP_FontAsset EnsureFontAsset(string file)
         {
+            var name = Path.GetFileNameWithoutExtension(file);
             var path = $"Assets/Fonts/{name} SDF.asset";
             var asset = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(path);
             if (asset == null)
             {
-                var font = AssetDatabase.LoadAssetAtPath<Font>($"Assets/Fonts/{name}.otf");
+                var font = AssetDatabase.LoadAssetAtPath<Font>($"Assets/Fonts/{file}");
                 asset = TMP_FontAsset.CreateFontAsset(font, 48, 6, GlyphRenderMode.SDFAA, 1024, 1024, AtlasPopulationMode.Dynamic, true);
                 asset.name = $"{name} SDF";
                 AssetDatabase.CreateAsset(asset, path);
