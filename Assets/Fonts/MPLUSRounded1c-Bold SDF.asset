@@ -147,7 +147,67 @@ MonoBehaviour:
     m_Height: 1023
   m_FontFeatureTable:
     m_MultipleSubstitutionRecords: []
-    m_LigatureSubstitutionRecords: []
+    m_LigatureSubstitutionRecords:
+    - m_ComponentGlyphIDs: 670b0000470b0000
+      m_LigatureGlyphID: 2920
+    - m_ComponentGlyphIDs: 6d0b0000470b0000
+      m_LigatureGlyphID: 2926
+    - m_ComponentGlyphIDs: 760b0000480b0000
+      m_LigatureGlyphID: 8008
+    - m_ComponentGlyphIDs: 760b0000470b0000
+      m_LigatureGlyphID: 2935
+    - m_ComponentGlyphIDs: 610b0000480b0000
+      m_LigatureGlyphID: 8005
+    - m_ComponentGlyphIDs: 610b0000470b0000
+      m_LigatureGlyphID: 2914
+    - m_ComponentGlyphIDs: 5d0b0000480b0000
+      m_LigatureGlyphID: 8003
+    - m_ComponentGlyphIDs: 5d0b0000470b0000
+      m_LigatureGlyphID: 2910
+    - m_ComponentGlyphIDs: 650b0000470b0000
+      m_LigatureGlyphID: 2918
+    - m_ComponentGlyphIDs: 0f0b0000470b0000
+      m_LigatureGlyphID: 2832
+    - m_ComponentGlyphIDs: 160b0000470b0000
+      m_LigatureGlyphID: 2839
+    - m_ComponentGlyphIDs: 030b0000480b0000
+      m_LigatureGlyphID: 8000
+    - m_ComponentGlyphIDs: 030b0000470b0000
+      m_LigatureGlyphID: 2820
+    - m_ComponentGlyphIDs: 180b0000470b0000
+      m_LigatureGlyphID: 2841
+    - m_ComponentGlyphIDs: 090b0000470b0000
+      m_LigatureGlyphID: 2826
+    - m_ComponentGlyphIDs: 800b0000480b0000
+      m_LigatureGlyphID: 2946
+    - m_ComponentGlyphIDs: 800b0000470b0000
+      m_LigatureGlyphID: 2945
+    - m_ComponentGlyphIDs: ff0a0000480b0000
+      m_LigatureGlyphID: 7998
+    - m_ComponentGlyphIDs: ff0a0000470b0000
+      m_LigatureGlyphID: 2816
+    - m_ComponentGlyphIDs: fd0a0000480b0000
+      m_LigatureGlyphID: 7997
+    - m_ComponentGlyphIDs: fd0a0000470b0000
+      m_LigatureGlyphID: 2814
+    - m_ComponentGlyphIDs: 070b0000470b0000
+      m_LigatureGlyphID: 2824
+    - m_ComponentGlyphIDs: 1f0b0000480b0000
+      m_LigatureGlyphID: 2849
+    - m_ComponentGlyphIDs: 1f0b0000470b0000
+      m_LigatureGlyphID: 2848
+    - m_ComponentGlyphIDs: 010b0000480b0000
+      m_LigatureGlyphID: 7999
+    - m_ComponentGlyphIDs: 010b0000470b0000
+      m_LigatureGlyphID: 2818
+    - m_ComponentGlyphIDs: 280b0000480b0000
+      m_LigatureGlyphID: 2858
+    - m_ComponentGlyphIDs: 280b0000470b0000
+      m_LigatureGlyphID: 2857
+    - m_ComponentGlyphIDs: 630b0000470b0000
+      m_LigatureGlyphID: 2916
+    - m_ComponentGlyphIDs: 540b0000470b0000
+      m_LigatureGlyphID: 2978
     m_GlyphPairAdjustmentRecords: []
     m_MarkToBaseAdjustmentRecords: []
     m_MarkToMarkAdjustmentRecords: []
