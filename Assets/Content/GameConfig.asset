@@ -112,6 +112,8 @@ MonoBehaviour:
     box: {fileID: 21300000, guid: af09e265d8de77844b1e8fa27a7f7e17, type: 3}
     settings: {fileID: 21300000, guid: 4cfc4f970703fe24aaad0f49d0a04e02, type: 3}
     back: {fileID: 21300000, guid: 0a3a0deed4a31f0408a3160b54da0d7d, type: 3}
+  mascotCheer: {fileID: 21300000, guid: a310061034f80bd4593b13ee6c1e38d5, type: 3}
+  mascotThink: {fileID: 21300000, guid: e1547c475e542114c9c7c17a26c6ac63, type: 3}
   paletteNormal:
   - {r: 0.6627451, g: 0.7882353, b: 0.9490196, a: 1}
   - {r: 0.972549, g: 0.7764706, b: 0.7019608, a: 1}

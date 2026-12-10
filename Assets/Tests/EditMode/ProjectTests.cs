@@ -139,6 +139,8 @@ namespace Nyangjari.Tests
             foreach (var group in new[] { config.catSprites, config.furnitureSprites, config.eventBanners })
                 Assert.IsTrue(group.All(s => s != null), "Missing sprite; run Nyangjari/Art/Generate Placeholders");
             Assert.IsNotNull(config.roomBase);
+            Assert.IsNotNull(config.mascotCheer, "mascotCheer unassigned");
+            Assert.IsNotNull(config.mascotThink, "mascotThink unassigned");
             foreach (var field in typeof(IconSet).GetFields())
                 Assert.IsNotNull(field.GetValue(config.icons), $"icons.{field.Name} unassigned");
             Assert.AreEqual(CatRarity.Common, GameConfigAsset.RarityOf(19));

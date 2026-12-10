@@ -27,6 +27,8 @@ namespace Nyangjari.App
         public Sprite roomBase;
         public Sprite[] eventBanners = new Sprite[3];
         public IconSet icons = new IconSet();
+        /// <summary>Main character Cheese (= cat_00) poses, Assets/Art/Mascot: cheer on Result with the default skin, think on tutorial and no-hint messages. Cry and peek sit directly in FailPopup and LobbyScreen.</summary>
+        public Sprite mascotCheer, mascotThink;
         /// <summary>Board region fills, index = region (11 = max regions on 11×11). Calm pastels, all distinct.</summary>
         public Color[] paletteNormal =
         {

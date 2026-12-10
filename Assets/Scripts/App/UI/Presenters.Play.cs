@@ -74,7 +74,7 @@ namespace Nyangjari.App
             if (dropped) Debug.LogError("X hint dropped a solution cell: solver bug");
             if (cells.Count == 0)
             {
-                await AskAsync(new MessageArgs { TitleKey = "msg_xnone_title", BodyKey = "msg_xnone_body" });
+                await AskAsync(new MessageArgs { TitleKey = "msg_xnone_title", BodyKey = "msg_xnone_body", Icon = game.Config.mascotThink });
                 return;
             }
             if (!FreeHints.TryConsume(game.Save, Meta.ToInt(Game.Clock()), game.Config.tuning)
@@ -99,7 +99,7 @@ namespace Nyangjari.App
             var step = Hints.Think(board, AllowT6);
             if (step == null)
             {
-                await AskAsync(new MessageArgs { TitleKey = "msg_thinknone_title", BodyKey = "msg_thinknone_body" });
+                await AskAsync(new MessageArgs { TitleKey = "msg_thinknone_title", BodyKey = "msg_thinknone_body", Icon = game.Config.mascotThink });
                 return;
             }
             if (!await PayAsync("msg_think_title", "msg_think_body", game.Config.tuning.thinkHintCost)) return;
@@ -131,7 +131,7 @@ namespace Nyangjari.App
             RefreshXBadge();
             RefreshHud();
             if (tutorialKey != null)
-                AskAsync(new MessageArgs { TitleKey = $"tut{play.Index}_title", BodyKey = $"tut{play.Index}_body" }).Forget();
+                AskAsync(new MessageArgs { TitleKey = $"tut{play.Index}_title", BodyKey = $"tut{play.Index}_body", Icon = game.Config.mascotThink }).Forget();
         }
 
         // Daily is titled by its date (yyyymmdd), the other modes by level number.
@@ -322,7 +322,8 @@ namespace Nyangjari.App
             var main = clear.Mode == GameMode.Main;
             view.SetTitle(clear.TitleKey, clear.TitleArgs);
             view.SetMode(main, clear.HasNext, main ? null : "result_back_" + clear.Mode.ToString().ToLowerInvariant());
-            view.SetCat(game.Config.catSprites[Math.Max(0, game.Save.selectedSkin)]);
+            var skin = Math.Max(0, game.Save.selectedSkin);
+            view.SetCat(skin == 0 ? game.Config.mascotCheer : game.Config.catSprites[skin]); // skin 0 is the mascot: show its cheer pose
             view.SetCoins(clear.Coins);
             view.SetStats($"{clear.Seconds / 60:00}:{clear.Seconds % 60:00}", clear.Mistakes);
             view.SetDoubleAvailable(true);
