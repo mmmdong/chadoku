@@ -12,6 +12,8 @@ namespace Nyangjari.Core
     public sealed class MoveResult
     {
         public readonly List<int> Changed = new List<int>();
+        /// <summary>Units (Grid numbering) this move completed: K cats and no Empty cell left.</summary>
+        public readonly List<int> Completed = new List<int>();
         public bool HeartLost, Solved, Failed;
     }
 
@@ -60,7 +62,7 @@ namespace Nyangjari.Core
             lastTap = null;
             if (Status == BoardStatus.Playing && marks[cell] <= Mark.X)
                 lastTap = Apply(r, new[] { cell }, marks[cell], marks[cell] == Mark.X ? Mark.Empty : Mark.X);
-            return r;
+            return Done(r);
         }
 
         public MoveResult DoubleTap(int cell)
@@ -84,6 +86,7 @@ namespace Nyangjari.Core
                     Apply(r, Grid.Neighbours(cell).Concat(Grid.UnitsOf(cell)
                         .Where(u => Grid.Units[u].Count(c => marks[c] == Mark.Cat) >= Grid.K)
                         .SelectMany(u => Grid.Units[u])).ToList(), Mark.Empty, Mark.X);
+                Done(r); // only a correct cat completes units here: a wrong one refilling a unit its own first tap opened is no win
                 if (Level.solution.All(c => marks[c] == Mark.Cat))
                     Status = BoardStatus.Solved;
                 r.Solved = Status == BoardStatus.Solved;
@@ -106,7 +109,7 @@ namespace Nyangjari.Core
             var r = new MoveResult();
             lastTap = null;
             if (Status == BoardStatus.Playing) Apply(r, cells, Mark.Empty, Mark.X);
-            return r;
+            return Done(r);
         }
 
         public MoveResult Undo()
@@ -133,6 +136,16 @@ namespace Nyangjari.Core
             Hearts = MaxHearts;
             Mistakes = 0;
             Status = BoardStatus.Playing;
+        }
+
+        bool IsComplete(int unit) =>
+            Grid.Units[unit].Count(c => marks[c] == Mark.Cat) == Grid.K && Grid.Units[unit].All(c => marks[c] != Mark.Empty);
+
+        // A unit can only turn complete through one of its own cells, so the changed cells' units are the candidates.
+        MoveResult Done(MoveResult r)
+        {
+            r.Completed.AddRange(r.Changed.SelectMany(Grid.UnitsOf).Distinct().Where(IsComplete));
+            return r;
         }
 
         Batch Apply(MoveResult r, IEnumerable<int> cells, Mark from, Mark to)

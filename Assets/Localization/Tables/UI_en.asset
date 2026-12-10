@@ -54,10 +54,6 @@ MonoBehaviour:
     m_Localized: "{0}\xD7{0} \xB7 {2} cats each"
     m_Metadata:
       m_Items: []
-  - m_Id: 30091875143683
-    m_Localized: "Cats {0}/{1} \xB7 Mistakes {2}"
-    m_Metadata:
-      m_Items: []
   - m_Id: 30091875143684
     m_Localized: Undo
     m_Metadata:
@@ -167,29 +163,28 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39048689700873
-    m_Localized: Cells next to a cat or in its row or column cannot hold another
-      cat.
+    m_Localized: No other cat can go next to the cat in {0}, or in its row, column
+      or region.
     m_Metadata:
       m_Items: []
   - m_Id: 39048689700874
-    m_Localized: Only one spot is left in a row or region. The cat must go there!
+    m_Localized: Only one spot is left in {0}. The cat must go there!
     m_Metadata:
       m_Items: []
   - m_Id: 39048689700875
-    m_Localized: All of a region's spots lie in one row or column. The rest of that
-      line is empty.
+    m_Localized: All spots of {0} are in {1}. The rest of {1} is empty.
     m_Metadata:
       m_Items: []
   - m_Id: 39048689700876
-    m_Localized: A cat here would leave some row or region with no room.
+    m_Localized: A cat here would leave {0} with no room.
     m_Metadata:
       m_Items: []
   - m_Id: 39048689700877
-    m_Localized: N regions fit only in N rows. Other cells in those rows are empty.
+    m_Localized: All spots of {0} are in {1}. The rest of {1} is empty.
     m_Metadata:
       m_Items: []
   - m_Id: 39048689700878
-    m_Localized: A cat here leads to a contradiction. So this cell is empty.
+    m_Localized: A cat here leads to a contradiction in {0}. So this cell is empty.
     m_Metadata:
       m_Items: []
   - m_Id: 48332831936512
@@ -776,6 +771,198 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 61548731518978
     m_Localized: Solve one puzzle today to keep your login streak going.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 181963667755008
+    m_Localized: 1 cat per row and column
+    m_Metadata:
+      m_Items: []
+  - m_Id: 181963697115136
+    m_Localized: 2 cats per row and column
+    m_Metadata:
+      m_Items: []
+  - m_Id: 181963697115137
+    m_Localized: 1 cat per colour region
+    m_Metadata:
+      m_Items: []
+  - m_Id: 181963697115138
+    m_Localized: 2 cats per colour region
+    m_Metadata:
+      m_Items: []
+  - m_Id: 181963697115139
+    m_Localized: Cats never touch, not even diagonally
+    m_Metadata:
+      m_Items: []
+  - m_Id: 181963697115140
+    m_Localized: Clear!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 181963697115141
+    m_Localized: Halfway there!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 181963697115142
+    m_Localized: This isn't a cat spot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255392190464
+    m_Localized: '{0} wins in a row!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744896
+    m_Localized: Perfect!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744897
+    m_Localized: No mistakes, no hints!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744898
+    m_Localized: Neat!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744899
+    m_Localized: Solved without a single mistake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744900
+    m_Localized: Well done!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744901
+    m_Localized: Just one slip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744902
+    m_Localized: You did it!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744903
+    m_Localized: You saw it through. Next one will go even better!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744904
+    m_Localized: row {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744905
+    m_Localized: rows {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744906
+    m_Localized: column {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744907
+    m_Localized: columns {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744908
+    m_Localized: the {0} region
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744909
+    m_Localized: the {0} regions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744910
+    m_Localized: ' & '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744911
+    m_Localized: blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744912
+    m_Localized: peach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744913
+    m_Localized: mint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744914
+    m_Localized: pink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744915
+    m_Localized: gray
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744916
+    m_Localized: green
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744917
+    m_Localized: purple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744918
+    m_Localized: yellow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744919
+    m_Localized: aqua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744920
+    m_Localized: beige
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744921
+    m_Localized: lime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744922
+    m_Localized: mustard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744923
+    m_Localized: sky blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744924
+    m_Localized: teal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744925
+    m_Localized: yellow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744926
+    m_Localized: blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744927
+    m_Localized: orange
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744928
+    m_Localized: pink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744929
+    m_Localized: gray
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744930
+    m_Localized: deep blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744931
+    m_Localized: light green
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744932
+    m_Localized: peach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744933
+    m_Localized: Cat Hint +{0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188255425744934
+    m_Localized: Think Hint +{0}
     m_Metadata:
       m_Items: []
   references:

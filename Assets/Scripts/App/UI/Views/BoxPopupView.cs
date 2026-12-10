@@ -17,6 +17,8 @@ namespace Nyangjari.App
         [SerializeField] LocalizeStringEvent laterLabel; // "box_later", "common_ok" after a reveal
 
         RectTransform panel, openRect, laterRect;
+        IdleMotion artIdle; // the closed box wobbles; the reveal plays on a still box; the revealed cat breathes and hops
+        IdleMotion.Accent boxAccent;
         float panelHeight, openY, laterY;
         Tween running;
 
@@ -32,6 +34,8 @@ namespace Nyangjari.App
             panelHeight = panel.sizeDelta.y;
             openY = openRect.anchoredPosition.y;
             laterY = laterRect.anchoredPosition.y;
+            artIdle = art.GetComponent<IdleMotion>();
+            boxAccent = artIdle.AccentKind;
         }
 
         public Observable<Unit> OpenClicked => openButton.OnClickAsObservable();
@@ -44,6 +48,9 @@ namespace Nyangjari.App
             art.color = Color.white;
             art.transform.localScale = Vector3.one;
             art.transform.localRotation = Quaternion.identity;
+            artIdle.enabled = false; // a pooled popup may still run the last cat's idle
+            artIdle.AccentKind = boxAccent;
+            artIdle.enabled = true;
             Layout(true);
             confetti.SetActive(false);
             headline.gameObject.SetActive(false);
@@ -57,6 +64,7 @@ namespace Nyangjari.App
         {
             var isCat = cat != null;
             openButton.gameObject.SetActive(false); // no second open while this one plays
+            artIdle.enabled = false; // back at rest before the shake
             var t = art.transform;
             var s = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
             s.Append(t.DOShakeRotation(.5f, new Vector3(0f, 0f, 18f), 25, 90f, false));
@@ -82,7 +90,13 @@ namespace Nyangjari.App
                 }
                 laterLabel.SetKey("common_ok");
             });
-            if (isCat) s.Append(t.DOScale(1f, .35f).From(Vector3.one * .2f, false).SetEase(Ease.OutBack));
+            if (isCat)
+                s.Append(t.DOScale(1f, .35f).From(Vector3.one * .2f, false).SetEase(Ease.OutBack))
+                    .AppendCallback(() =>
+                    {
+                        artIdle.AccentKind = IdleMotion.Accent.Hop;
+                        artIdle.enabled = true;
+                    });
             running = s;
             return s;
         }

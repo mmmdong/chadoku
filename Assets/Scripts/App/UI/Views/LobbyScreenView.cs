@@ -16,6 +16,8 @@ namespace Nyangjari.App
         [SerializeField] GameObject hardBadge;
         [SerializeField] RoomView room;
 
+        int shownCoins = -1;
+
         public Observable<Unit> PlayClicked => playButton.OnClickAsObservable();
         public Observable<Unit> DailyClicked => dailyButton.OnClickAsObservable();
         public Observable<Unit> EventClicked => eventButton.OnClickAsObservable();
@@ -26,7 +28,7 @@ namespace Nyangjari.App
         public Observable<Unit> SettingsClicked => settingsButton.OnClickAsObservable();
         public RoomView Room => room;
 
-        public void SetCoins(int coins) => coinsText.text = coins.ToString("N0");
+        public void SetCoins(int coins) => coinsText.SetCoins(coins, ref shownCoins);
 
         public void SetLevel(int level, bool hard)
         {

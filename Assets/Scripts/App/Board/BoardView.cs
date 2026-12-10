@@ -23,7 +23,8 @@ namespace Nyangjari.App
 
         [SerializeField] RectTransform cellRoot;
         [SerializeField] BoardGraphic lines;
-        [SerializeField] Color xColor = new Color(.30f, .30f, .40f), wrongXColor = new Color(.90f, .25f, .25f), flashColor = new Color(.95f, .35f, .35f), highlightColor = new Color(1f, .85f, .15f, .6f);
+        [SerializeField] Color xColor = new Color(.30f, .30f, .40f), wrongXColor = new Color(.90f, .25f, .25f), flashColor = new Color(.95f, .35f, .35f), highlightColor = new Color(1f, .45f, .1f), conflictColor = new Color(1f, .87f, .25f);
+        [SerializeField] Sprite outline; // 9-slice rounded frame for the Think highlight (drawn without its centre)
 
         readonly List<Image> fills = new List<Image>(), marks = new List<Image>();
         readonly List<int> preview = new List<int>();
@@ -77,6 +78,13 @@ namespace Nyangjari.App
         public Image Fill(int cell) => fills[cell];
         public Image MarkImage(int cell) => marks[cell];
 
+        /// <summary>World position of a cell's centre as drawn now (zoom included).</summary>
+        public Vector3 CellCentre(int cell)
+        {
+            var rt = fills[cell].rectTransform;
+            return rt.TransformPoint(rt.rect.center);
+        }
+
         /// <summary>Lays out and redraws every cell of <paramref name="board"/>, unzoomed.</summary>
         public void Render(Board board, Color[] palette, Sprite xMark, Sprite cat)
         {
@@ -97,19 +105,36 @@ namespace Nyangjari.App
                 fills[i].rectTransform.anchorMin = new Vector2(col / n, 1f - (row + 1) / n);
                 fills[i].rectTransform.anchorMax = new Vector2((col + 1) / n, 1f - row / n);
                 fills[i].DOKill();
+                fills[i].rectTransform.DOKill(true);
+                marks[i].transform.DOKill(true);
                 fills[i].color = palette[board.Grid.Region[i]];
                 RefreshCell(i);
             }
             lines.SetGrid(board.Grid);
         }
 
-        /// <summary>Redraws the marks of <paramref name="cells"/>, e.g. <c>MoveResult.Changed</c>.</summary>
+        /// <summary>Redraws the marks of <paramref name="cells"/>, e.g. <c>MoveResult.Changed</c>. A cat that just appeared pops, a new X scales in.</summary>
         public void RefreshCells(IEnumerable<int> cells)
         {
-            foreach (var cell in cells) RefreshCell(cell);
+            foreach (var cell in cells)
+            {
+                var image = marks[cell];
+                var before = image.enabled && image.color.a >= 1f ? image.sprite : null; // a drag-preview X (faint) counts as nothing yet
+                RefreshCell(cell);
+                var now = image.enabled ? image.sprite : null;
+                if (now == null || now == before) continue;
+                var t = image.transform;
+                t.DOKill(true);
+                if (now == catSprite) t.DOPunchScale(Vector3.one * .35f, .3f, 6).SetUpdate(true).SetLink(image.gameObject);
+                else
+                {
+                    t.localScale = Vector3.one * .6f;
+                    t.DOScale(1f, .15f).SetEase(Ease.OutBack).SetUpdate(true).SetLink(image.gameObject);
+                }
+            }
         }
 
-        /// <summary>Lights up <paramref name="cells"/> (Think hint) with a translucent overlay under the mark, replacing any earlier highlight.</summary>
+        /// <summary>Outlines <paramref name="cells"/> (Think hint) with a pulsing frame, replacing any earlier highlight. The region colour stays visible.</summary>
         public void Highlight(IEnumerable<int> cells)
         {
             ClearHighlight();
@@ -118,26 +143,56 @@ namespace Nyangjari.App
                 if (!highlights.TryGetValue(cell, out var overlay))
                 {
                     overlay = NewImage("Highlight", fills[cell].rectTransform, Vector2.zero, Vector2.one);
-                    overlay.color = highlightColor;
+                    overlay.sprite = outline;
+                    overlay.type = Image.Type.Sliced;
+                    overlay.fillCenter = false;
                     overlay.raycastTarget = false;
                     overlay.transform.SetAsFirstSibling();
                     highlights[cell] = overlay;
                 }
+                overlay.pixelsPerUnitMultiplier = Board.Grid.N / 2.5f; // the frame stays about an eighth of a cell wide
+                overlay.color = highlightColor;
                 overlay.gameObject.SetActive(true);
+                if (!IdleMotion.Still) overlay.DOFade(.3f, .6f).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo).SetUpdate(true).SetLink(overlay.gameObject);
             }
         }
 
         public void ClearHighlight()
         {
-            foreach (var overlay in highlights.Values) overlay.gameObject.SetActive(false);
+            foreach (var overlay in highlights.Values)
+            {
+                overlay.DOKill();
+                overlay.gameObject.SetActive(false);
+            }
         }
 
-        /// <summary>Flashes the cell's fill red and back (wrong cat).</summary>
-        public void Flash(int cell)
+        /// <summary>
+        /// Flashes the cell's fill red and back while the cell shakes (wrong cat), or yellow twice for a <paramref name="conflict"/>
+        /// (a cat the wrong one clashes with).
+        /// </summary>
+        public void Flash(int cell, bool conflict = false)
         {
             var fill = fills[cell];
             fill.DOKill(true);
-            fill.DOColor(flashColor, .12f).SetLoops(2, LoopType.Yoyo).SetUpdate(true).SetLink(fill.gameObject);
+            fill.DOColor(conflict ? conflictColor : flashColor, conflict ? .2f : .12f).SetLoops(conflict ? 4 : 2, LoopType.Yoyo).SetUpdate(true).SetLink(fill.gameObject);
+            if (conflict) return;
+            fill.rectTransform.DOKill(true);
+            fill.rectTransform.DOPunchAnchorPos(new Vector2(fill.rectTransform.rect.width * .12f, 0f), .4f, 12, .5f).SetUpdate(true).SetLink(fill.gameObject);
+        }
+
+        /// <summary>Completed units: their fills glow and their marks pop in a wave spreading from <paramref name="origin"/> (the move's cell).</summary>
+        public void Wave(IEnumerable<int> cells, int origin)
+        {
+            var g = Board.Grid;
+            foreach (var cell in cells)
+            {
+                Image fill = fills[cell], mark = marks[cell];
+                fill.DOKill(true); // a wave or flash still running ends first, so the yoyo comes back to the region colour
+                mark.transform.DOKill(true);
+                var delay = Mathf.Max(Mathf.Abs(g.Row(cell) - g.Row(origin)), Mathf.Abs(g.Col(cell) - g.Col(origin))) * .05f;
+                fill.DOColor(Color.Lerp(fill.color, Color.white, .6f), .12f).SetDelay(delay).SetLoops(2, LoopType.Yoyo).SetUpdate(true).SetLink(fill.gameObject);
+                mark.transform.DOPunchScale(Vector3.one * .3f, .3f, 6).SetDelay(delay).SetUpdate(true).SetLink(mark.gameObject);
+            }
         }
 
         /// <summary>
@@ -154,7 +209,9 @@ namespace Nyangjari.App
                 var at = sweep * (i / n + i % n) / (2f * (n - 1));
                 var glow = Color.Lerp(fills[i].color, Color.white, .65f);
                 s.Insert(at, fills[i].DOColor(glow, duration * .2f).SetLoops(2, LoopType.Yoyo));
-                if (Board.Marks[i] == Mark.Cat) s.Insert(at, marks[i].transform.DOPunchScale(Vector3.one * .4f, duration * .35f, 6));
+                if (Board.Marks[i] != Mark.Cat) continue;
+                marks[i].transform.DOKill(true); // the last cat's pop ends first, so this punch starts (and ends) at rest
+                s.Insert(at, marks[i].transform.DOPunchScale(Vector3.one * .4f, duration * .35f, 6));
             }
             s.InsertCallback(duration, () => { });
             return s;

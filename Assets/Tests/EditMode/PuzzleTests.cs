@@ -303,6 +303,57 @@ namespace Nyangjari.Tests
         }
 
         [Test]
+        public void Completed_UnitWithKCatsAndNoEmptyCell()
+        {
+            var b = new Board(L5());
+            Assert.IsEmpty(b.DoubleTap(0).Completed, "row 0 still has empty cells");
+            Assert.IsEmpty(b.DragX(new[] { 1, 2, 3 }).Completed);
+            CollectionAssert.AreEqual(new[] { 0 }, b.Tap(4).Completed, "the last empty cell of row 0");
+            b.Tap(4);
+            Assert.IsEmpty(b.DoubleTap(4).Completed, "a wrong cat refilling row 0 celebrates nothing");
+            Assert.AreEqual(Mark.WrongX, b.Marks[4]);
+            Assert.IsEmpty(b.Undo().Completed);
+            Assert.IsEmpty(b.DragX(new[] { 10, 11, 12, 13, 14 }).Completed, "row 2 all X but no cat");
+
+            var auto = new Board(L5()) { AutoX = true };
+            CollectionAssert.AreEquivalent(new[] { 1, 5 + 2, 10 + 1 }, auto.DoubleTap(7).Completed, "auto-X fills row 1, column 2 and region B");
+
+            var k2 = new Board(L8K2()) { AutoX = true };
+            Assert.IsEmpty(k2.DoubleTap(1).Completed, "row 0 has 1 of 2 cats");
+            CollectionAssert.AreEqual(new[] { 0 }, k2.DoubleTap(3).Completed, "row 0: 2 cats, the rest X");
+        }
+
+        [Test]
+        public void Conflict_NamesBrokenRuleAndClashingCats()
+        {
+            var g = L5().Grid;
+            var marks = new Mark[25];
+            marks[0] = marks[14] = Mark.Cat; // (0,0) region A, (2,4) region C
+            foreach (var (cell, rule, cats) in new[]
+            {
+                (3, Rule.Line, new[] { 0 }),    // row 0
+                (20, Rule.Line, new[] { 0 }),   // column 0
+                (6, Rule.Region, new[] { 0 }),  // region A (lines before touch)
+                (18, Rule.Touch, new[] { 14 }), // diagonal to (2,4)
+                (21, Rule.None, new int[0]),    // breaks nothing, just not the solution
+            })
+            {
+                var c = Rules.Conflict(g, marks, cell);
+                Assert.AreEqual(rule, c.rule, $"cell {cell}");
+                CollectionAssert.AreEqual(cats, c.cats, $"cell {cell}");
+            }
+
+            var g2 = L8K2().Grid;
+            var m2 = new Mark[64];
+            m2[1] = Mark.Cat;
+            Assert.AreEqual(Rule.None, Rules.Conflict(g2, m2, 6).rule, "row 0 has 1 of 2 cats");
+            m2[3] = Mark.Cat;
+            var full = Rules.Conflict(g2, m2, 6);
+            Assert.AreEqual(Rule.Line, full.rule);
+            CollectionAssert.AreEqual(new[] { 1, 3 }, full.cats);
+        }
+
+        [Test]
         public void AllCatsPlaced_Solved()
         {
             var l = L5();

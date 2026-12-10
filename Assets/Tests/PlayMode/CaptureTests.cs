@@ -1,11 +1,14 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using NUnit.Framework;
 using Nyangjari.App;
 using Nyangjari.Core;
+using TMPro;
 using UIFramework;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
@@ -26,9 +29,27 @@ namespace Nyangjari.Tests
         // 1080x2400 simulates a punch-hole status bar: a 110 px top inset.
         static readonly Rect Notch = new Rect(0f, 0f, 1f, (2400f - 110f) / 2400f);
 
+        // Non-null while NoTextOverflow runs: Snap then checks every language at both sizes instead of writing PNGs.
+        List<string> overflows;
+
         [UnityTest, Explicit("Writes PNGs to .omc/artifacts/screenshots")]
         public IEnumerator CaptureAllScreens()
         {
+            overflows = null;
+            yield return WalkScreens();
+        }
+
+        [UnityTest]
+        public IEnumerator NoTextOverflow()
+        {
+            overflows = new List<string>();
+            yield return WalkScreens();
+            Assert.IsEmpty(overflows, "TMP text drawn past its RectTransform:\n" + string.Join("\n", overflows));
+        }
+
+        IEnumerator WalkScreens()
+        {
+            IdleMotion.Still = true; // idle loops, pulses and count-ups hold still: the same frames every run (ResetSeams clears it)
             yield return Boot();
             // A lived-in save so the Lobby shows coins, a furnished room, cats and mixed lock states.
             var save = Container.Resolve<Game>().Save;
@@ -77,6 +98,7 @@ namespace Nyangjari.Tests
                         if (view == typeof(IMessagePopupView))
                         {
                             Container.Resolve<Game>().Save.coins = 300; // coin button enabled
+                            Container.Resolve<Game>().Save.catHintStock = 0; // the paid popup, not the stock
                             yield return Click("CatHintButton");
                         }
                         if (view == typeof(IBoxPopupView))
@@ -86,6 +108,16 @@ namespace Nyangjari.Tests
                         }
                         yield return Until(() => view.IsInstanceOfType(TopView()), view.Name);
                         yield return Snap(cam, root, lang, view.Name.Substring(1).Replace("View", ""));
+                        if (view == typeof(IResultPopupView))
+                        {
+                            // The lowest grade, whose comment is the longest line.
+                            Navigator.ShowPopupAsync<IResultPopupView, ClearResult, ResultChoice>(new ClearResult
+                            {
+                                Mode = GameMode.Main, TitleKey = "result_title", TitleArgs = new object[] { 20 }, HasNext = true, Coins = 44, Seconds = 222, Mistakes = 2, Hints = 1,
+                            }).Forget();
+                            yield return Until(() => Navigator.PopupCount == 2, "second Result");
+                            yield return Snap(cam, root, lang, "ResultGradeDone");
+                        }
                         if (view == typeof(IShopScreenView))
                         {
                             yield return Click("HintsTab");
@@ -118,14 +150,19 @@ namespace Nyangjari.Tests
                         while (Navigator.ScreenCount > 1) yield return Navigator.PopAsync().ToCoroutine();
                     }
 
-                    // The Puzzle with an active Think highlight and banner (reward path: the test save has no coins).
+                    // The Puzzle with an active Think highlight and banner naming a region (from the stock: no popup), and the
+                    // stock badges counting down.
                     Container.Resolve<Game>().Play = new PlayRequest(GameMode.Main, 20);
                     yield return Navigator.PushAsync<IPuzzleScreenView>().ToCoroutine();
                     yield return Click("ThinkButton");
-                    yield return Until(() => TopView() is IMessagePopupView, "Think message");
-                    yield return Click("RewardButton");
-                    yield return Until(() => TopView() is IPuzzleScreenView, "Think banner");
                     yield return Snap(cam, root, lang, "PuzzleThink");
+                    while (Navigator.ScreenCount > 1) yield return Navigator.PopAsync().ToCoroutine();
+
+                    // A 3-win streak: the level opens with the paw toast.
+                    Container.Resolve<Game>().Save.winStreak = 3;
+                    yield return Navigator.PushAsync<IPuzzleScreenView>().ToCoroutine();
+                    yield return Snap(cam, root, lang, "PuzzleStreak");
+                    Container.Resolve<Game>().Save.winStreak = 0;
                     while (Navigator.ScreenCount > 1) yield return Navigator.PopAsync().ToCoroutine();
 
                     // The colour-blind palette.
@@ -147,6 +184,34 @@ namespace Nyangjari.Tests
                     yield return Snap(cam, root, lang, "PuzzleTutorial");
                     game.Save.tutorialDone = true;
                     while (Navigator.ScreenCount > 1) yield return Navigator.PopAsync().ToCoroutine();
+
+                    // In-game feedback (auto-X on): the half-way toast with "완성!" units and full region icons, then a cat breaking
+                    // the row rule (yellow clash, shaking card), then on a fresh board a wrong cat that breaks nothing (toast).
+                    game.Play = new PlayRequest(GameMode.Main, 20);
+                    yield return Navigator.PushAsync<IPuzzleScreenView>().ToCoroutine();
+                    yield return PlaceCats(4);
+                    yield return Snap(cam, root, lang, "PuzzleMidGame");
+                    yield return new WaitForSecondsRealtime(2f); // toast and floating labels gone
+                    var board = PuzzleBoard.Board;
+                    var cat = board.Level.solution[0];
+                    yield return DoubleTapCell(Enumerable.Range(cat - cat % board.Grid.N, board.Grid.N).First(c => c != cat));
+                    yield return Snap(cam, root, lang, "PuzzleMistake", .2f);
+                    while (Navigator.ScreenCount > 1) yield return Navigator.PopAsync().ToCoroutine();
+                    yield return Navigator.PushAsync<IPuzzleScreenView>().ToCoroutine();
+                    yield return PlaceWrongCats(1);
+                    yield return Snap(cam, root, lang, "PuzzleWrongToast");
+                    while (Navigator.ScreenCount > 1) yield return Navigator.PopAsync().ToCoroutine();
+
+                    // The largest boards: two-cat 10×10 (rule cards say 2) and 11×11.
+                    game.Play = new PlayRequest(GameMode.TwoCat, 1);
+                    yield return Navigator.PushAsync<IPuzzleScreenView>().ToCoroutine();
+                    yield return PlaceCats(4);
+                    yield return Snap(cam, root, lang, "PuzzleTwoCat");
+                    while (Navigator.ScreenCount > 1) yield return Navigator.PopAsync().ToCoroutine();
+                    game.Play = new PlayRequest(GameMode.Main, game.MainPack.levels.FindIndex(l => l.size == 11) + 1);
+                    yield return Navigator.PushAsync<IPuzzleScreenView>().ToCoroutine();
+                    yield return Snap(cam, root, lang, "Puzzle11");
+                    while (Navigator.ScreenCount > 1) yield return Navigator.PopAsync().ToCoroutine();
                 }
             }
             finally
@@ -156,20 +221,40 @@ namespace Nyangjari.Tests
             }
         }
 
-        IEnumerator Snap(Camera cam, string root, string lang, string name)
+        IEnumerator Snap(Camera cam, string root, string lang, string name, float wait = .5f)
         {
-            yield return new WaitForSecondsRealtime(0.5f); // fade-in and string loads
+            yield return new WaitForSecondsRealtime(wait); // fade-in and string loads
             foreach (var size in Sizes)
             {
-                if (lang != "ko" && size.y == 2400) continue;
+                if (overflows == null && lang != "ko" && size.y == 2400) continue;
                 SafeArea.DebugOverride = size.y == 2400 ? Notch : (Rect?)null;
                 var rt = new RenderTexture(size.x, size.y, 24);
                 cam.targetTexture = rt;
                 yield return null; // canvas and safe area re-layout at the new size
                 yield return new WaitForEndOfFrame();
-                WritePng(rt, Path.Combine(root, $"{size.x}x{size.y}", lang, name + ".png"));
+                if (overflows != null) FindOverflows($"{name} {lang} {size.x}x{size.y}");
+                else WritePng(rt, Path.Combine(root, $"{size.x}x{size.y}", lang, name + ".png"));
                 cam.targetTexture = null;
                 Object.Destroy(rt);
+            }
+        }
+
+        // Text bounds (TMP line boxes of visible characters) past the text's own rect by more than 4 px, in screen pixels.
+        void FindOverflows(string where)
+        {
+            var view = ((Component)TopView()).transform;
+            foreach (var text in view.GetComponentsInChildren<TMP_Text>())
+            {
+                var b = text.textBounds;
+                if (!text.enabled || b.size.x <= 0f) continue; // no visible characters
+                var r = text.rectTransform.rect;
+                var canvas = text.canvas.rootCanvas;
+                var px = Mathf.Max(r.xMin - b.min.x, b.max.x - r.xMax, r.yMin - b.min.y, b.max.y - r.yMax)
+                         * canvas.scaleFactor * text.transform.lossyScale.x / canvas.transform.lossyScale.x;
+                if (px <= 4f) continue;
+                var path = text.name;
+                for (var t = text.transform.parent; t != view; t = t.parent) path = t.name + "/" + path;
+                overflows.Add($"{where} {path} {px:F0}px \"{text.text}\"");
             }
         }
 

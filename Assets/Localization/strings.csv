@@ -8,7 +8,15 @@ puzzle_level,레벨 {0},Level {0},レベル{0}
 puzzle_hard,어려움,Hard,ハード
 puzzle_size,{0}×{0} · 고양이 {1}마리,{0}×{0} · {1} cats,{0}×{0} · ネコ{1}匹
 puzzle_size_k2,{0}×{0} · 고양이 {2}마리씩,{0}×{0} · {2} cats each,{0}×{0} · ネコ{2}匹ずつ
-puzzle_progress,고양이 {0}/{1} · 실수 {2},Cats {0}/{1} · Mistakes {2},ネコ {0}/{1} · ミス {2}
+rule_line,가로·세로줄마다 1마리,1 cat per row and column,たて・よこの列ごとに1匹
+rule_line_k2,가로·세로줄마다 2마리,2 cats per row and column,たて・よこの列ごとに2匹
+rule_region,색 구역마다 1마리,1 cat per colour region,色のエリアごとに1匹
+rule_region_k2,색 구역마다 2마리,2 cats per colour region,色のエリアごとに2匹
+rule_touch,대각선으로도 닿으면 안 돼요,"Cats never touch, not even diagonally",ななめでも となり合わない
+fx_clear,완성!,Clear!,クリア!
+toast_half,절반 왔어요!,Halfway there!,あと半分!
+toast_wrong,여기는 고양이 자리가 아니에요,This isn't a cat spot,ここはネコの場所じゃないよ
+toast_streak,{0}연승!,{0} wins in a row!,{0}連勝!
 tool_undo,되돌리기,Undo,戻す
 tool_xhint,X 힌트,X Hint,Xヒント
 tool_cat,고양이,Cat,ネコ
@@ -20,6 +28,14 @@ result_double,광고 보고 2배 받기,Watch Ad for 2x,広告を見て2倍
 result_next,다음 레벨,Next Level,次のレベル
 result_box,고양이 상자까지 {0}레벨,Levels until the cat box: {0},ネコ箱まであと{0}レベル
 result_lobby,로비로 가기,Back to Lobby,ロビーへ
+grade_perfect,완벽해요!,Perfect!,パーフェクト!
+grade_perfect_line,실수도 힌트도 없이 풀었어요,"No mistakes, no hints!",ミスもヒントもなしでクリア!
+grade_clean,깔끔해요!,Neat!,ノーミス!
+grade_clean_line,실수 없이 풀었어요,Solved without a single mistake,ミスなしで解けました
+grade_good,잘했어요!,Well done!,よくできました!
+grade_good_line,실수는 딱 한 번이었어요,Just one slip,ミスは1回だけ!
+grade_done,해냈어요!,You did it!,やったね!
+grade_done_line,끝까지 풀어냈어요. 다음엔 더 잘할 거예요!,You saw it through. Next one will go even better!,最後までがんばりました。次はもっとうまくいくよ!
 fail_title,하트를 모두 잃었어요,Out of Hearts,ハートがなくなりました
 fail_progress,고양이 {0}/{1}마리 찾았어요,Found {0}/{1} cats,ネコを{0}/{1}匹 見つけました
 fail_revive,광고 보고 이어하기,Watch Ad to Continue,広告を見て続ける
@@ -36,12 +52,41 @@ msg_think_title,생각 힌트,Think Hint,考えるヒント
 msg_think_body,다음에 풀 수 있는 단계와 그 이유를 알려줘요.,See the next logical step and why it works.,次に解ける手順とその理由を教えます。
 msg_thinknone_title,논리 단계가 없어요,No Logical Step,論理的な手順がありません
 msg_thinknone_body,지금은 논리로 이어갈 수 있는 단계가 없어요. 힌트는 사용되지 않았어요.,There is no logical step to follow right now. No hint was used.,今は論理で進められる手順がありません。ヒントは消費されていません。
-think_T1,고양이 바로 옆이거나 같은 줄에 있는 칸에는 고양이가 올 수 없어요.,Cells next to a cat or in its row or column cannot hold another cat.,ネコの隣や同じ列・行のマスには ほかのネコは置けません。
-think_T2,한 줄이나 구역에 자리가 하나만 남았어요. 거기에 고양이가 있어요!,Only one spot is left in a row or region. The cat must go there!,行や色のエリアに空きが1つだけです。そこにネコがいます!
-think_T3,한 구역의 후보가 모두 한 줄에 있어요. 그 줄의 다른 칸은 비어 있어요.,All of a region's spots lie in one row or column. The rest of that line is empty.,エリアの候補がすべて1本の線上にあります。その線の他のマスは空きです。
-think_T4,여기에 고양이를 두면 어떤 줄이나 구역에 자리가 없어져요.,A cat here would leave some row or region with no room.,ここにネコを置くと 行やエリアに置く場所がなくなります。
-think_T5,구역 N개가 정확히 N줄에만 들어가요. 그 줄의 다른 구역 칸은 비어 있어요.,N regions fit only in N rows. Other cells in those rows are empty.,N個のエリアがちょうどN本の線にしか入りません。ほかのエリアのマスは空きです。
-think_T6,여기에 고양이를 두면 모순이 생겨요. 그러니 여기는 비어 있어요.,A cat here leads to a contradiction. So this cell is empty.,ここにネコを置くと矛盾します。だからここは空きです。
+think_T1,{0} 고양이 바로 옆이나 같은 줄·구역에는 다른 고양이가 올 수 없어요.,"No other cat can go next to the cat in {0}, or in its row, column or region.",{0}のネコのとなりや 同じ行・列・エリアには ほかのネコは置けません。
+think_T2,{0}에 자리가 하나만 남았어요. 거기에 고양이가 있어요!,Only one spot is left in {0}. The cat must go there!,{0}に空きが1つだけです。そこにネコがいます!
+think_T3,{0}의 후보가 모두 {1}에 있어요. {1}의 나머지 칸은 비어 있어요.,All spots of {0} are in {1}. The rest of {1} is empty.,{0}の候補はすべて{1}にあります。{1}のほかのマスは空きです。
+think_T4,여기에 고양이를 두면 {0}에 놓을 자리가 없어져요.,A cat here would leave {0} with no room.,ここにネコを置くと {0}に置く場所がなくなります。
+think_T5,{0}의 후보가 모두 {1}에 있어요. {1}의 다른 칸은 비어요.,All spots of {0} are in {1}. The rest of {1} is empty.,{0}の候補はすべて{1}にあります。{1}のほかのマスは空きです。
+think_T6,여기에 고양이를 두면 {0}에서 모순이 생겨요. 그러니 여기는 비어 있어요.,A cat here leads to a contradiction in {0}. So this cell is empty.,ここにネコを置くと {0}で矛盾します。だからここは空きです。
+unit_row,{0}번째 가로줄,row {0},{0}行目
+unit_rows,{0}번째 가로줄,rows {0},{0}行目
+unit_col,{0}번째 세로줄,column {0},{0}列目
+unit_cols,{0}번째 세로줄,columns {0},{0}列目
+unit_region,{0} 구역,the {0} region,{0}のエリア
+unit_regions,{0} 구역,the {0} regions,{0}のエリア
+unit_sep,·," & ",・
+color_n0,파랑,blue,青
+color_n1,살구,peach,ピーチ
+color_n2,민트,mint,ミント
+color_n3,분홍,pink,ピンク
+color_n4,회색,gray,グレー
+color_n5,초록,green,緑
+color_n6,보라,purple,紫
+color_n7,노랑,yellow,黄色
+color_n8,하늘,aqua,水色
+color_n9,베이지,beige,ベージュ
+color_n10,연두,lime,黄緑
+color_c0,겨자,mustard,からし
+color_c1,하늘,sky blue,水色
+color_c2,청록,teal,青緑
+color_c3,노랑,yellow,黄色
+color_c4,파랑,blue,青
+color_c5,주황,orange,オレンジ
+color_c6,분홍,pink,ピンク
+color_c7,회색,gray,グレー
+color_c8,진파랑,deep blue,濃い青
+color_c9,연두,light green,うすみどり
+color_c10,살구,peach,ピーチ
 lobby_collection,고양이 방 · 컬렉션 {0}/{1},Cat Room · Collection {0}/{1},ネコ部屋 · コレクション {0}/{1}
 lobby_streak,연속 접속 {0}일째,Day {0} streak,連続ログイン{0}日目
 lobby_daily,데일리,Daily,デイリー
@@ -135,6 +180,8 @@ shop_buy_body,{0}코인으로 구매할까요?,Buy it for {0} coins?,{0}コイ�
 shop_hint_name,X 힌트 +{0},X Hint +{0},Xヒント +{0}
 shop_hint_stock,보유 중 {0}개,{0} in stock,所持 {0}個
 shop_hint_buy,{0} 코인,{0} Coins,{0}コイン
+shop_cathint_name,고양이 힌트 +{0},Cat Hint +{0},ネコヒント +{0}
+shop_thinkhint_name,생각 힌트 +{0},Think Hint +{0},考えるヒント +{0}
 puzzle_daily,데일리 {0}/{1},Daily {0}/{1},デイリー {0}/{1}
 puzzle_event,이벤트 레벨 {0},Event Level {0},イベント レベル{0}
 puzzle_twocat,두 마리 레벨 {0},Two Cats Level {0},2匹モード レベル{0}

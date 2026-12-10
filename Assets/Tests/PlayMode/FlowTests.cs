@@ -245,7 +245,7 @@ namespace Nyangjari.Tests
         [UnityTest]
         public IEnumerator Board_DoubleTapSameCell_Cat()
         {
-            yield return Boot();
+            yield return Boot(new SaveData { autoX = false }); // only the cat: auto-X would add its own marks and undo batch
             yield return OpenPuzzle();
             var board = PuzzleBoard.Board;
             var cell = board.Level.solution[0];
@@ -591,7 +591,7 @@ namespace Nyangjari.Tests
         [UnityTest]
         public IEnumerator CatHint_CoinPath_Minus100_PlacesSolutionCat()
         {
-            yield return Boot(new SaveData { coins = 250 });
+            yield return Boot(new SaveData { coins = 250, catHintStock = 0 }); // no stock: the paid popup
             var game = Container.Resolve<Game>();
             yield return OpenPuzzle();
             var board = PuzzleBoard.Board;
@@ -610,7 +610,7 @@ namespace Nyangjari.Tests
         [UnityTest]
         public IEnumerator CatHint_CantAfford_CoinButtonDisabled()
         {
-            yield return Boot(new SaveData { coins = 99 });
+            yield return Boot(new SaveData { coins = 99, catHintStock = 0 });
             yield return OpenPuzzle();
             yield return Click("CatHintButton");
             yield return Until(() => TopView() is IMessagePopupView, "cat message");
@@ -620,7 +620,7 @@ namespace Nyangjari.Tests
         [UnityTest]
         public IEnumerator CatHint_RewardPath_UsesGate()
         {
-            yield return Boot(new SaveData { coins = 10 });
+            yield return Boot(new SaveData { coins = 10, catHintStock = 0 });
             var game = Container.Resolve<Game>();
             var gate = (InstantRewardGate)Container.Resolve<IRewardGate>();
             yield return OpenPuzzle();
@@ -638,7 +638,7 @@ namespace Nyangjari.Tests
         [UnityTest]
         public IEnumerator ThinkHint_CoinPath_Minus60_HighlightsAndBanner()
         {
-            yield return Boot(new SaveData { coins = 100 });
+            yield return Boot(new SaveData { coins = 100, thinkHintStock = 0 }); // no stock: the paid popup
             var game = Container.Resolve<Game>();
             yield return OpenPuzzle();
             var view = PuzzleBoard;
@@ -653,8 +653,12 @@ namespace Nyangjari.Tests
             var screen = (Component)TopView();
             var banner = screen.GetComponentsInChildren<Transform>(true).Single(t => t.name == "ThinkBanner").gameObject;
             var text = banner.GetComponentInChildren<TMPro.TMP_Text>();
-            var expected = UnityEngine.Localization.Settings.LocalizationSettings.StringDatabase.GetLocalizedString("UI", step.ReasonKey);
-            Assert.IsNotEmpty(expected);
+            // The reason names the step's line or region ("분홍 구역").
+            var db = UnityEngine.Localization.Settings.LocalizationSettings.StringDatabase;
+            var (key, args) = Hints.Reason(step, view.Board.Grid, k => db.GetLocalizedString("UI", k), "color_n");
+            Assert.AreEqual(step.ReasonKey, key);
+            Assert.IsNotEmpty(args);
+            var expected = string.Format(db.GetLocalizedString("UI", key), args);
             Assert.IsTrue(banner.activeSelf);
             yield return Until(() => text.text == expected, "banner text = " + step.ReasonKey);
             var lit = view.GetComponentsInChildren<Image>().Count(i => i.name == "Highlight");
@@ -664,6 +668,82 @@ namespace Nyangjari.Tests
             yield return TapCell(other);
             Assert.IsFalse(banner.activeSelf, "the next move clears the banner");
             Assert.AreEqual(0, view.GetComponentsInChildren<Image>().Count(i => i.name == "Highlight"));
+        }
+
+        // Stocked cat/think hints are used at once (no popup); at 0 the button shows ▶ and the paid popup is back.
+        // A hint makes the clear "깔끔해요!" (no mistakes, hints used).
+        [UnityTest]
+        public IEnumerator CatThinkHints_StockFirst_NoPopup_ThenPaid()
+        {
+            yield return Boot(new SaveData { catHintStock = 1, thinkHintStock = 1 });
+            var game = Container.Resolve<Game>();
+            yield return OpenPuzzle();
+            var board = PuzzleBoard.Board;
+            var screen = (Component)TopView();
+            GameObject Child(string button, string name) =>
+                screen.GetComponentsInChildren<Transform>(true).Single(t => t.parent != null && t.parent.name == button && t.name == name).gameObject;
+            foreach (var button in new[] { "CatHintButton", "ThinkButton" })
+            {
+                Assert.IsTrue(Child(button, "Badge").activeSelf, button);
+                Assert.AreEqual("1", Child(button, "Badge").GetComponentInChildren<TMPro.TMP_Text>().text, button);
+                Assert.IsFalse(Child(button, "Play").activeSelf, button);
+            }
+
+            var cell = Hints.CatHint(board);
+            yield return Click("CatHintButton");
+            Assert.AreEqual(0, Navigator.PopupCount, "a stocked hint opens no popup");
+            Assert.AreEqual(Mark.Cat, board.Marks[cell]);
+            Assert.AreEqual(0, game.Save.catHintStock);
+            Assert.AreEqual(0, SaveStore.Load().catHintStock, "committed");
+            yield return Click("ThinkButton");
+            Assert.AreEqual(0, Navigator.PopupCount);
+            Assert.AreEqual(0, game.Save.thinkHintStock);
+            Assert.IsTrue(Child("ThinkBanner", "Reason").activeInHierarchy, "banner shown");
+            foreach (var button in new[] { "CatHintButton", "ThinkButton" })
+            {
+                Assert.IsFalse(Child(button, "Badge").activeSelf, button);
+                Assert.IsTrue(Child(button, "Play").activeSelf, button + ": orange ▶ at 0");
+            }
+
+            yield return Click("CatHintButton");
+            yield return Until(() => TopView() is IMessagePopupView, "paid popup at 0");
+            yield return Navigator.BackAsync().ToCoroutine();
+            Assert.AreEqual(0, game.Save.coins);
+
+            foreach (var c in board.Level.solution.Where(c => board.Marks[c] != Mark.Cat).ToArray()) yield return DoubleTapCell(c);
+            yield return Until(() => TopView() is IResultPopupView, "Result popup");
+            var grade = UnityEngine.Localization.Settings.LocalizationSettings.StringDatabase.GetLocalizedString("UI", "grade_clean");
+            yield return Until(() => ((Component)TopView()).GetComponentsInChildren<TMPro.TMP_Text>().Any(t => t.text == grade), "grade: no mistakes, hints used");
+        }
+
+        // Main clears count up; the fail popup resets. From 2 wins a level opens with the "N연승!" toast.
+        [UnityTest]
+        public IEnumerator WinStreak_ClearAdds_ToastFrom2_FailResets()
+        {
+            yield return Boot(new SaveData { winStreak = 1, bestWinStreak = 1 });
+            var game = Container.Resolve<Game>();
+            yield return Click("PlayButton");
+            yield return Until(() => TopView() is IPuzzleScreenView, "Puzzle screen");
+            var toast = ((Component)TopView()).GetComponentsInChildren<Toast>(true).Single();
+            Assert.IsFalse(toast.gameObject.activeSelf, "no toast at 1 win");
+            yield return PlaceCats();
+            yield return Until(() => TopView() is IResultPopupView, "Result popup");
+            Assert.AreEqual(2, game.Save.winStreak);
+            Assert.AreEqual(2, game.Save.bestWinStreak);
+            var perfect = UnityEngine.Localization.Settings.LocalizationSettings.StringDatabase.GetLocalizedString("UI", "grade_perfect");
+            yield return Until(() => ((Component)TopView()).GetComponentsInChildren<TMPro.TMP_Text>().Any(t => t.text == perfect), "grade: no mistakes, no hints");
+
+            yield return Click("NextButton");
+            yield return Until(() => Navigator.PopupCount == 0, "Result closed");
+            Assert.IsTrue(toast.gameObject.activeSelf, "level 2 opens with the streak toast");
+            var text = toast.GetComponentInChildren<TMPro.TMP_Text>();
+            yield return Until(() => text.text.Contains("2"), "toast names the streak");
+
+            yield return PlaceWrongCats(3);
+            yield return Until(() => TopView() is IFailPopupView, "Fail popup");
+            Assert.AreEqual(0, game.Save.winStreak);
+            Assert.AreEqual(0, SaveStore.Load().winStreak, "committed");
+            Assert.AreEqual(2, game.Save.bestWinStreak);
         }
 
         // The Result's pick (Lobby or Next) does not matter: a box earned by this clear opens right after it.
@@ -882,10 +962,10 @@ namespace Nyangjari.Tests
         }
 
         [UnityTest]
-        public IEnumerator ShopXHintPack_AddsStock()
+        public IEnumerator ShopHintPacks_AddStock()
         {
             var save = StreakSave(1);
-            save.coins = 100;
+            save.coins = 90 + 250 + 150 + 10;
             save.xHintStock = 1;
             yield return Boot(save);
             var game = Container.Resolve<Game>();
@@ -893,11 +973,21 @@ namespace Nyangjari.Tests
             yield return Until(() => TopView() is IShopScreenView, "Shop screen");
             yield return Click("HintsTab");
             yield return Click("BuyHintsButton");
-            Assert.AreEqual(10, game.Save.coins);
+            Assert.AreEqual(410, game.Save.coins);
             Assert.AreEqual(4, game.Save.xHintStock);
-            Assert.AreEqual(4, SaveStore.Load().xHintStock, "committed");
+            yield return new WaitForSecondsRealtime(.5f); // the buy buttons share one click throttle
+            yield return Click("BuyCatHintsButton");
+            Assert.AreEqual(160, game.Save.coins);
+            Assert.AreEqual(2 + 3, game.Save.catHintStock);
+            yield return new WaitForSecondsRealtime(.5f);
+            yield return Click("BuyThinkHintsButton");
+            Assert.AreEqual(10, game.Save.coins);
+            Assert.AreEqual(3 + 3, game.Save.thinkHintStock);
+            var saved = SaveStore.Load();
+            Assert.AreEqual((4, 5, 6), (saved.xHintStock, saved.catHintStock, saved.thinkHintStock), "committed");
             yield return null;
-            Assert.IsFalse(ButtonOf("BuyHintsButton").interactable, "10 coins cannot buy another pack");
+            foreach (var button in new[] { "BuyHintsButton", "BuyCatHintsButton", "BuyThinkHintsButton" })
+                Assert.IsFalse(ButtonOf(button).interactable, button + ": 10 coins cannot buy another pack");
         }
 
         // ---- S21: Daily calendar, weekly event, two-cat list (all unlocked at level 300)
@@ -1214,23 +1304,23 @@ namespace Nyangjari.Tests
             var names = new[] { "AutoXToggle", "ColorblindToggle", "HapticsToggle", "NotificationsToggle", "SoundToggle" };
             yield return Click("SettingsButton");
             yield return Until(() => TopView() is ISettingsScreenView, "Settings");
-            // Defaults: auto-X and colour-blind off; haptics, notifications and sound on. Flip every one.
+            // Defaults: colour-blind off; auto-X, haptics, notifications and sound on. Flip every one.
             var before = names.Select(n => Named<Toggle>(n).isOn).ToArray();
-            CollectionAssert.AreEqual(new[] { false, false, true, true, true }, before);
+            CollectionAssert.AreEqual(new[] { true, false, true, true, true }, before);
             Assert.IsTrue(((Component)TopView()).GetComponentsInChildren<TMPro.TMP_Text>().Any(t => t.name == "Version_Dyn" && t.text == Application.version));
             foreach (var n in names) Named<Toggle>(n).isOn = !before[Array.IndexOf(names, n)];
             var s = SaveStore.Load();
-            CollectionAssert.AreEqual(new[] { true, true, false, false, false }, new[] { s.autoX, s.colorblind, s.haptics, s.notifications, s.sound }, "committed");
+            CollectionAssert.AreEqual(new[] { false, true, false, false, false }, new[] { s.autoX, s.colorblind, s.haptics, s.notifications, s.sound }, "committed");
             yield return Click("BackButton");
             Assert.IsInstanceOf<ILobbyScreenView>(TopView());
 
             yield return Boot(keepSave: true);
             yield return Click("SettingsButton");
             yield return Until(() => TopView() is ISettingsScreenView, "Settings again");
-            CollectionAssert.AreEqual(new[] { true, true, false, false, false }, names.Select(n => Named<Toggle>(n).isOn).ToArray(), "after reload");
+            CollectionAssert.AreEqual(new[] { false, true, false, false, false }, names.Select(n => Named<Toggle>(n).isOn).ToArray(), "after reload");
             yield return Click("BackButton");
             yield return OpenPuzzle();
-            Assert.IsTrue(PuzzleBoard.Board.AutoX, "the Puzzle reads autoX on load");
+            Assert.IsFalse(PuzzleBoard.Board.AutoX, "the Puzzle reads autoX on load");
         }
 
         [UnityTest]
@@ -1283,7 +1373,7 @@ namespace Nyangjari.Tests
         [UnityTest]
         public IEnumerator SoundToggle_GatesSfx()
         {
-            yield return Boot();
+            yield return Boot(new SaveData { autoX = false }); // the X tap needs a cell auto-X left empty
             var level = Generated(11, 1);
             yield return OpenPuzzle(level);
             var save = Container.Resolve<Game>().Save;
@@ -1315,6 +1405,78 @@ namespace Nyangjari.Tests
             Named<Toggle>("NotificationsToggle").isOn = true;
             Assert.Greater(LocalNotifications.Scheduled, 0, "on");
         }
+
+        // Idle loops, the start-button pulse and a held button move while shown; hiding a view mid-motion leaves every one at rest
+        // (scale 1, no rotation), and a pooled popup closed mid-entrance opens from rest next time.
+        [UnityTest]
+        public IEnumerator Motion_MovesWhileShown_RestsWhenHidden()
+        {
+            yield return Boot(new SaveData { nextLevel = 300 }); // Daily unlocked: its red dot shows
+            var lobby = (Component)TopView();
+            var play = lobby.GetComponentsInChildren<Button>().Single(b => b.name == "PlayButton").transform;
+            var mascot = play.Find("Mascot");
+            yield return Until(() => play.localScale.x > 1.005f && mascot.localScale != Vector3.one, "pulse and breathing");
+            var shop = lobby.GetComponentsInChildren<Button>().Single(b => b.name == "ShopButton").transform;
+            ExecuteEvents.Execute(shop.gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerDownHandler);
+            yield return Until(() => shop.localScale.x < .95f, "pressed");
+            var moving = lobby.GetComponentsInChildren<IdleMotion>().Select(m => m.transform)
+                .Concat(lobby.GetComponentsInChildren<PressScale>().Select(p => p.transform)).ToArray();
+            Assert.That(moving.Any(t => t.name == "Dot"));
+
+            yield return Navigator.PushAsync<ISettingsScreenView>().ToCoroutine(); // hides the Lobby mid-motion
+            Assert.IsFalse(lobby.gameObject.activeSelf);
+            foreach (var t in moving)
+            {
+                Assert.AreEqual(Vector3.one, t.localScale, t.name);
+                Assert.AreEqual(Quaternion.identity, t.localRotation, t.name);
+            }
+
+            Navigator.ShowPopupAsync<IMessagePopupView, MessageArgs, MessageChoice>(new MessageArgs
+            {
+                TitleKey = "msg_thinknone_title", BodyKey = "msg_thinknone_body", Icon = Container.Resolve<Game>().Config.mascotThink,
+            }).Forget();
+            yield return Until(() => TopView() is IMessagePopupView, "message");
+            var popup = (Component)TopView();
+            var icon = popup.GetComponentInChildren<IdleMotion>().transform;
+            var panel = popup.transform.Find("Safe/Panel");
+            Assert.AreNotEqual(Vector3.one, icon.localScale, "the icon pops in");
+            Assert.AreNotEqual(Vector3.one, panel.localScale, "the panel grows in");
+            yield return Navigator.BackAsync().ToCoroutine();
+            Assert.IsFalse(popup.gameObject.activeSelf, "pooled");
+            Assert.AreEqual(Vector3.one, icon.localScale);
+            Assert.AreEqual(Vector3.one, panel.localScale);
+        }
+
+        // A new X scales in from 0.6, a placed cat pops, a wrong cat shakes its cell; all of them end at rest.
+        [UnityTest]
+        public IEnumerator Board_MarkAnimations_SettleAtRest()
+        {
+            yield return Boot();
+            yield return OpenPuzzle();
+            var view = PuzzleBoard;
+            var board = view.Board;
+            var x = Enumerable.Range(0, board.Grid.Cells).First(c => !board.Level.solution.Contains(c));
+            PointerDown(x);
+            yield return null;
+            PointerUp(x);
+            Assert.AreEqual(Mark.X, board.Marks[x]);
+            Assert.AreEqual(.6f, view.MarkImage(x).transform.localScale.x, 1e-4f, "the X starts small");
+            var cat = board.Level.solution[0];
+            yield return new WaitForSecondsRealtime(.4f);
+            yield return DoubleTapCell(cat);
+            Assert.AreEqual(Mark.Cat, board.Marks[cat]);
+            var catMark = view.MarkImage(cat).transform;
+            yield return Until(() => catMark.localScale != Vector3.one, "the cat pops", .3f);
+            var wrong = Enumerable.Range(0, board.Grid.Cells).First(c => board.Marks[c] == Mark.Empty && !board.Level.solution.Contains(c));
+            yield return DoubleTapCell(wrong);
+            Assert.AreEqual(Mark.WrongX, board.Marks[wrong]);
+            var wrongFill = view.Fill(wrong).rectTransform;
+            yield return Until(() => wrongFill.anchoredPosition != Vector2.zero, "the wrong cell shakes", .4f);
+
+            yield return new WaitForSecondsRealtime(.8f);
+            foreach (var cell in new[] { x, cat, wrong }) Assert.AreEqual(Vector3.one, view.MarkImage(cell).transform.localScale, $"mark {cell}");
+            Assert.Less(wrongFill.anchoredPosition.magnitude, 1e-3f, "the cell is back in place");
+        }
     }
 
     /// <summary>Shared by FlowTests and CaptureTests: boots Main with an isolated save and a fixed clock.</summary>
@@ -1332,6 +1494,7 @@ namespace Nyangjari.Tests
             SaveStore.Path = null;
             Game.Clock = () => DateTime.Now;
             BoardView.DpiOverride = 0f;
+            IdleMotion.Still = false;
             Haptics.Fired = 0;
             LocalNotifications.Scheduled = 0;
             Sfx.LastPlayed = null;

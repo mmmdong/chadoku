@@ -39,18 +39,30 @@ namespace Nyangjari.App
         BoardView Board { get; }
         /// <summary>Title by mode: <paramref name="key"/> is a UI-table key ("puzzle_level", "puzzle_daily", ...), <paramref name="args"/> its arguments.</summary>
         void SetLevel(string key, object[] args, bool hard);
+        /// <summary>Also words the rule cards for <paramref name="k"/> cats per unit.</summary>
         void SetSize(int size, int k);
         void SetHearts(int hearts);
-        void SetProgress(int cats, int total, int mistakes);
-        void SetXHintBadge(int count);
-        /// <summary>Shows the localized one-line Think reason (<paramref name="key"/> = "think_T&lt;n&gt;"); null hides it.</summary>
-        void SetThinkBanner(string key);
+        /// <summary>Count badges of the X, cat and think tool buttons; 0 shows the orange ▶ instead.</summary>
+        void SetHintBadges(int x, int cat, int think);
+        /// <summary>Shows the localized one-line Think reason (<paramref name="key"/> = "think_T&lt;n&gt;", <paramref name="args"/> its unit names); null hides it.</summary>
+        void SetThinkBanner(string key, params object[] args);
+        /// <summary>One cat-head icon per region, tinted with its board colour (index = region).</summary>
+        void SetRegions(IReadOnlyList<Color> colours, Sprite cat);
+        /// <summary>A full region (K cats) shows <c>SetRegions</c>' cat instead of the head, popping when it fills.</summary>
+        void SetRegionFull(int region, bool full);
+        /// <summary>A floating "완성!" over a completed unit: at its last cell (a row's right end, a column's bottom), or at the cells' centre (<paramref name="centre"/>, regions).</summary>
+        void FloatClear(IReadOnlyList<int> cells, bool centre);
+        /// <summary>Removes the "완성!" labels still floating, e.g. before an end popup opens over the board.</summary>
+        void ClearFloats();
+        /// <summary>Shakes and red-tints the rule card a wrong cat broke.</summary>
+        void ShakeRule(Nyangjari.Core.Rule rule);
+        void ShowToast(Sprite icon, string key, params object[] args);
     }
 
     /// <summary>Result popup arg: one cleared level.</summary>
     public sealed class ClearResult
     {
-        public int Coins, Seconds, Mistakes;
+        public int Coins, Seconds, Mistakes, Hints;
         public GameMode Mode;
         /// <summary>Result title (UI-table key + arguments), by mode.</summary>
         public string TitleKey;
@@ -69,6 +81,8 @@ namespace Nyangjari.App
         Observable<Unit> NextClicked { get; }
         Observable<Unit> LobbyClicked { get; }
         void SetTitle(string key, object[] args);
+        /// <summary>The clear grade under the title: its name and one-line comment (UI-table keys).</summary>
+        void SetGrade(string titleKey, string lineKey);
         void SetCat(Sprite cat);
         void SetCoins(int coins);
         void SetStats(string time, int mistakes);
@@ -178,18 +192,18 @@ namespace Nyangjari.App
 
     public enum ShopTab { Furniture, Hints }
 
-    /// <summary>Furniture tab = a ListView of 24 tiles; hints tab = one buy row for the X hint pack. Coins only.</summary>
+    /// <summary>Furniture tab = a ListView of 24 tiles; hints tab = one buy row per hint pack (X, cat, think). Coins only.</summary>
     public interface IShopScreenView : IScreenView
     {
         Observable<Unit> BackClicked { get; }
         Observable<ShopTab> TabClicked { get; }
         Observable<TileData> TileClicked { get; }
-        Observable<Unit> BuyHintsClicked { get; }
+        Observable<Nyangjari.Core.HintKind> BuyHintsClicked { get; }
         IDisposable BindTiles(ReactiveList<TileData> tiles);
         void SetCoins(int coins);
         void SetTab(ShopTab tab);
-        /// <summary>Pack size/cost for the row, current stock, and whether the buy button is enabled.</summary>
-        void SetHints(int packSize, int cost, int stock, bool affordable);
+        /// <summary>Pack size/cost for that kind's row, current stock, and whether its buy button is enabled.</summary>
+        void SetHints(Nyangjari.Core.HintKind kind, int packSize, int cost, int stock, bool affordable);
     }
 
     /// <summary>Live RoomView on top, 8 slot tabs, then 3 fixed item tiles for the selected slot.</summary>

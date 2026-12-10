@@ -292,7 +292,7 @@ namespace Nyangjari.App
         }
     }
 
-    /// <summary>Furniture tab (24 tiles: tap = buy with confirm, or equip when owned) and hints tab (X hint pack for coins).</summary>
+    /// <summary>Furniture tab (24 tiles: tap = buy with confirm, or equip when owned) and hints tab (X, cat and think hint packs for coins).</summary>
     public sealed class ShopScreenPresenter : FurniturePresenter
     {
         readonly IShopScreenView view;
@@ -314,9 +314,9 @@ namespace Nyangjari.App
             OnClick(view.BackClicked, _ => navigator.PopAsync(Ct).Forget());
             Disposables.Add(view.TabClicked.Subscribe(view.SetTab));
             Disposables.Add(view.TileClicked.Subscribe(tile => TileAsync(tile.Id).Forget()));
-            OnClick(view.BuyHintsClicked, _ =>
+            OnClick(view.BuyHintsClicked, kind =>
             {
-                if (FreeHints.BuyPack(game.Save, game.Config.tuning)) game.Commit();
+                if (HintStock.BuyPack(game.Save, kind, game.Config.tuning)) game.Commit();
             });
         }
 
@@ -337,9 +337,12 @@ namespace Nyangjari.App
         void RefreshHeader()
         {
             var save = game.Save;
-            var t = game.Config.tuning;
             view.SetCoins(save.coins);
-            view.SetHints(t.xHintPackSize, t.xHintPackCost, save.xHintStock, save.coins >= t.xHintPackCost);
+            foreach (HintKind kind in Enum.GetValues(typeof(HintKind)))
+            {
+                var (size, cost) = HintStock.Pack(game.Config.tuning, kind);
+                view.SetHints(kind, size, cost, HintStock.Of(save, kind), save.coins >= cost);
+            }
         }
     }
 

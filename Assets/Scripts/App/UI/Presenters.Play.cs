@@ -23,6 +23,8 @@ namespace Nyangjari.App
         string tutorialKey;
         int playDate; // the day the level was loaded: an event level started before the weekly rollover still credits its own week
         double started;
+        bool halfToast; // "절반 왔어요!" shown for this attempt
+        int hintsUsed;  // this attempt's hints, for the Result grade
 
         public PuzzleScreenPresenter(IPuzzleScreenView view, Game game, Navigator navigator, IRewardGate gate)
         {
@@ -49,15 +51,20 @@ namespace Nyangjari.App
         // T6 only where the level allows it: two-cat levels and main level 151+.
         bool AllowT6 => board.Grid.K == 2 || (game.Play.Mode == GameMode.Main && game.Play.Index >= 151);
 
-        void RefreshXBadge() =>
-            view.SetXHintBadge(FreeHints.Remaining(game.Save, Meta.ToInt(Game.Clock()), game.Config.tuning) + game.Save.xHintStock);
+        void RefreshHints()
+        {
+            var save = game.Save;
+            view.SetHintBadges(FreeHints.Remaining(save, Meta.ToInt(Game.Clock()), game.Config.tuning) + save.xHintStock, save.catHintStock, save.thinkHintStock);
+        }
 
         UniTask<MessageChoice> AskAsync(MessageArgs message) =>
             navigator.ShowPopupAsync<IMessagePopupView, MessageArgs, MessageChoice>(message, Ct);
 
-        // Paid tool confirm: true once the reward gate passed or the coins were spent.
-        async UniTask<bool> PayAsync(string titleKey, string bodyKey, int cost)
+        // Cat/think hint: a stocked one is used at once; with none left the paid confirm buys one use.
+        // True once the stock, the reward gate or the coins paid for it.
+        async UniTask<bool> PayAsync(HintKind kind, string titleKey, string bodyKey, int cost)
         {
+            if (HintStock.TryUse(game.Save, kind)) return true;
             var choice = await AskAsync(new MessageArgs
             {
                 TitleKey = titleKey, BodyKey = bodyKey,
@@ -79,18 +86,21 @@ namespace Nyangjari.App
             }
             if (!FreeHints.TryConsume(game.Save, Meta.ToInt(Game.Clock()), game.Config.tuning)
                 && !await gate.ShowAsync(RewardPlacement.Hint, Ct)) return;
+            hintsUsed++;
             OnMove(board.DragX(cells));
             game.Commit();
-            RefreshXBadge();
+            RefreshHints();
         }
 
         async UniTaskVoid CatHintAsync()
         {
             if (board.Status != BoardStatus.Playing) return;
             var cell = Hints.CatHint(board);
-            if (cell < 0 || !await PayAsync("msg_cat_title", "msg_cat_body", game.Config.tuning.catHintCost)) return;
+            if (cell < 0 || !await PayAsync(HintKind.Cat, "msg_cat_title", "msg_cat_body", game.Config.tuning.catHintCost)) return;
+            hintsUsed++; // before the move: the hinted cat may solve the board
             OnMove(board.DoubleTap(cell));
             game.Commit();
+            RefreshHints();
         }
 
         async UniTaskVoid ThinkAsync()
@@ -102,10 +112,15 @@ namespace Nyangjari.App
                 await AskAsync(new MessageArgs { TitleKey = "msg_thinknone_title", BodyKey = "msg_thinknone_body", Icon = game.Config.mascotThink });
                 return;
             }
-            if (!await PayAsync("msg_think_title", "msg_think_body", game.Config.tuning.thinkHintCost)) return;
+            if (!await PayAsync(HintKind.Think, "msg_think_title", "msg_think_body", game.Config.tuning.thinkHintCost)) return;
+            hintsUsed++;
             view.Board.Highlight(step.Highlight);
-            view.SetThinkBanner(step.ReasonKey);
+            // The UI table is preloaded, so the unit names resolve synchronously.
+            var (key, args) = Hints.Reason(step, board.Grid, k => LocalizationSettings.StringDatabase.GetLocalizedString("UI", k),
+                game.Save.colorblind ? "color_c" : "color_n");
+            view.SetThinkBanner(key, args);
             game.Commit();
+            RefreshHints();
         }
 
         /// <summary>Plays <c>game.Play</c> on this screen: on open, and in place for "Next".</summary>
@@ -128,8 +143,10 @@ namespace Nyangjari.App
             var (titleKey, titleArgs) = PlayTitle(play);
             view.SetLevel(titleKey, titleArgs, hard);
             view.SetSize(level.size, level.k);
-            RefreshXBadge();
+            RefreshHints();
             RefreshHud();
+            if (play.Mode == GameMode.Main && game.Save.winStreak >= 2)
+                view.ShowToast(game.Config.icons.stamp, "toast_streak", game.Save.winStreak); // the paw stamp
             if (tutorialKey != null)
                 AskAsync(new MessageArgs { TitleKey = $"tut{play.Index}_title", BodyKey = $"tut{play.Index}_body", Icon = game.Config.mascotThink }).Forget();
         }
@@ -168,9 +185,14 @@ namespace Nyangjari.App
         void RenderBoard()
         {
             var config = game.Config;
-            view.Board.Render(board, game.Save.colorblind ? config.paletteCvd : config.paletteNormal, config.icons.xMark, config.catSprites[Math.Max(0, game.Save.selectedSkin)]);
+            var palette = game.Save.colorblind ? config.paletteCvd : config.paletteNormal;
+            var cat = config.catSprites[Math.Max(0, game.Save.selectedSkin)];
+            view.Board.Render(board, palette, config.icons.xMark, cat);
+            view.SetRegions(palette.Take(board.Grid.Units.Length - 2 * board.Grid.N).ToArray(), cat);
             view.SetThinkBanner(tutorialKey);
             started = Time.realtimeSinceStartupAsDouble;
+            halfToast = false;
+            hintsUsed = 0;
         }
 
         /// <summary>Every MoveResult lands here: board input, undo and hints.</summary>
@@ -185,8 +207,16 @@ namespace Nyangjari.App
             {
                 Haptics.Error(save.haptics);
                 Sfx.Play(config.sfxWrong, save.sound);
-                foreach (var cell in r.Changed)
-                    if (board.Marks[cell] == Mark.WrongX) view.Board.Flash(cell);
+                var wrong = r.Changed.First(c => board.Marks[c] == Mark.WrongX);
+                view.Board.Flash(wrong);
+                // Point at the rule the cat breaks against the cats already placed; if none, it just isn't the solution.
+                var (rule, cats) = Rules.Conflict(board.Grid, board.Marks, wrong);
+                if (rule == Rule.None) view.ShowToast(config.mascotThink, "toast_wrong");
+                else
+                {
+                    foreach (var cat in cats) view.Board.Flash(cat, conflict: true);
+                    view.ShakeRule(rule);
+                }
             }
             else if (r.Changed.Any(c => board.Marks[c] == Mark.Cat))
             {
@@ -194,6 +224,21 @@ namespace Nyangjari.App
                 Sfx.Play(r.Solved ? config.sfxClear : config.sfxPlace, save.sound);
             }
             else if (r.Changed.Any(c => board.Marks[c] == Mark.X)) Sfx.Play(config.sfxX, save.sound); // tap, drag commit, hint, redo
+            if (!r.Solved) // the clear celebration covers the whole board
+            {
+                var g = board.Grid;
+                if (r.Completed.Count > 0)
+                {
+                    view.Board.Wave(r.Completed.SelectMany(u => g.Units[u]).Distinct(), r.Changed[0]);
+                    var unit = r.Completed.Max(); // one "완성!" per move (auto-X completes a cat's row, column and region at once): region, else column, else row
+                    view.FloatClear(g.Units[unit], unit >= 2 * g.N);
+                }
+                if (!halfToast && board.Marks.Count(m => m == Mark.Cat) * 2 >= g.N * g.K)
+                {
+                    halfToast = true;
+                    view.ShowToast(config.mascotCheer, "toast_half");
+                }
+            }
             RefreshHud();
             // End states are the only popups that open without a tool tap (U1).
             if (r.Solved) ClearAsync().Forget();
@@ -229,6 +274,7 @@ namespace Nyangjari.App
             // The last tutorial level ends the tutorial: no "다음 레벨", the Result's Lobby button leads out.
             var lastTutorial = tutorialKey != null && play.Index >= TutorialLevels;
             if (lastTutorial) save.tutorialDone = true;
+            if (play.Mode == GameMode.Main) WinStreak.Win(save);
             var boxesBefore = save.boxesPending;
             if (play.Mode == GameMode.Main && play.Index >= save.nextLevel)
             {
@@ -247,11 +293,13 @@ namespace Nyangjari.App
                 Coins = coins,
                 Seconds = (int)(Time.realtimeSinceStartupAsDouble - started),
                 Mistakes = board.Mistakes,
+                Hints = hintsUsed,
             };
 
             // The sweep lasts clearDelay. Ct is cancelled when Back pops this screen (Navigator disposes the scope), so no Result over the Lobby.
             var celebration = view.Board.Celebrate(game.Config.clearDelay);
             await UniTask.WaitWhile(() => celebration.IsActive(), cancellationToken: Ct);
+            view.ClearFloats();
             var choice = await navigator.ShowPopupAsync<IResultPopupView, ClearResult, ResultChoice>(clear, Ct);
             // A box earned by this clear comes right after the Result, whatever was picked; "later" keeps it pending.
             if (earnedBox) await navigator.ShowPopupAsync<IBoxPopupView, BoxChoice>(Ct);
@@ -281,6 +329,12 @@ namespace Nyangjari.App
 
         async UniTaskVoid FailAsync()
         {
+            if (game.Play.Mode == GameMode.Main && game.Save.winStreak > 0)
+            {
+                game.Save.winStreak = 0; // the fail popup ends the streak, whatever is picked
+                game.Commit();
+            }
+            view.ClearFloats();
             if (await navigator.ShowPopupAsync<IFailPopupView, Board, FailChoice>(board, Ct) == FailChoice.Restart)
             {
                 board.Restart();
@@ -293,7 +347,9 @@ namespace Nyangjari.App
         void RefreshHud()
         {
             view.SetHearts(board.Hearts);
-            view.SetProgress(board.Marks.Count(m => m == Mark.Cat), board.Grid.N * board.Grid.K, board.Mistakes);
+            var g = board.Grid;
+            for (var region = 0; region < g.Units.Length - 2 * g.N; region++)
+                view.SetRegionFull(region, g.Units[2 * g.N + region].Count(c => board.Marks[c] == Mark.Cat) == g.K);
         }
     }
 
@@ -321,6 +377,8 @@ namespace Nyangjari.App
             var left = every - (game.Save.nextLevel - 1) % every; // main levels cleared = nextLevel - 1
             var main = clear.Mode == GameMode.Main;
             view.SetTitle(clear.TitleKey, clear.TitleArgs);
+            var grade = "grade_" + Grade.Of(clear.Mistakes, clear.Hints).ToString().ToLowerInvariant();
+            view.SetGrade(grade, grade + "_line");
             view.SetMode(main, clear.HasNext, main ? null : "result_back_" + clear.Mode.ToString().ToLowerInvariant());
             var skin = Math.Max(0, game.Save.selectedSkin);
             view.SetCat(skin == 0 ? game.Config.mascotCheer : game.Config.catSprites[skin]); // skin 0 is the mascot: show its cheer pose

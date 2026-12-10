@@ -347,14 +347,59 @@ namespace Nyangjari.Tests
         {
             var s = new SaveData { coins = 100 };
             var d = D(2026, 3, 2);
-            Assert.IsTrue(FreeHints.BuyPack(s));
+            Assert.IsTrue(HintStock.BuyPack(s, HintKind.X));
             Assert.AreEqual(10, s.coins);
             Assert.AreEqual(3, s.xHintStock);
-            Assert.IsFalse(FreeHints.BuyPack(s), "not enough coins");
+            Assert.IsFalse(HintStock.BuyPack(s, HintKind.X), "not enough coins");
             for (var i = 0; i < 3; i++) FreeHints.TryConsume(s, d);
             Assert.AreEqual(3, s.xHintStock, "free hints go first");
             Assert.IsTrue(FreeHints.TryConsume(s, d));
             Assert.AreEqual(2, s.xHintStock);
+        }
+
+        [Test]
+        public void HintStock_StartingGift_UseThenBuyPacks()
+        {
+            var s = new SaveData { coins = 400 };
+            Assert.AreEqual(2, s.catHintStock, "starting cat hints");
+            Assert.AreEqual(3, s.thinkHintStock, "starting think hints");
+            Assert.IsTrue(HintStock.TryUse(s, HintKind.Cat));
+            Assert.IsTrue(HintStock.TryUse(s, HintKind.Cat));
+            Assert.IsFalse(HintStock.TryUse(s, HintKind.Cat), "none left: the paid popup takes over");
+            Assert.AreEqual(0, s.catHintStock);
+            Assert.AreEqual(3, s.thinkHintStock, "kinds are separate");
+
+            Assert.AreEqual((3, 250), HintStock.Pack(C, HintKind.Cat));
+            Assert.AreEqual((3, 150), HintStock.Pack(C, HintKind.Think));
+            Assert.IsTrue(HintStock.BuyPack(s, HintKind.Cat));
+            Assert.IsTrue(HintStock.BuyPack(s, HintKind.Think));
+            Assert.AreEqual(0, s.coins);
+            Assert.AreEqual(3, s.catHintStock);
+            Assert.AreEqual(6, s.thinkHintStock);
+            Assert.IsFalse(HintStock.BuyPack(s, HintKind.Think), "too poor");
+            Assert.AreEqual(6, s.thinkHintStock);
+        }
+
+        [TestCase(0, 0, ClearGrade.Perfect)]
+        [TestCase(0, 1, ClearGrade.Clean)]
+        [TestCase(0, 5, ClearGrade.Clean)]
+        [TestCase(1, 0, ClearGrade.Good)]
+        [TestCase(1, 3, ClearGrade.Good)]
+        [TestCase(2, 0, ClearGrade.Done)]
+        [TestCase(5, 2, ClearGrade.Done)]
+        public void Grade_MistakesThenHints(int mistakes, int hints, ClearGrade expected) =>
+            Assert.AreEqual(expected, Grade.Of(mistakes, hints));
+
+        [Test]
+        public void WinStreak_CountsAndKeepsBest()
+        {
+            var s = new SaveData();
+            for (var i = 0; i < 3; i++) WinStreak.Win(s);
+            Assert.AreEqual(3, s.winStreak);
+            s.winStreak = 0; // the fail popup
+            WinStreak.Win(s);
+            Assert.AreEqual(1, s.winStreak);
+            Assert.AreEqual(3, s.bestWinStreak);
         }
 
         static SaveData Unlocked(int lastLogin = 0) => new SaveData { nextLevel = 15, lastLoginDate = lastLogin };

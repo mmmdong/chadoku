@@ -39,17 +39,21 @@ namespace Nyangjari.Tests
             ownedFurniture = { 0, 4, 23 },
             equippedFurniture = new[] { 1, 0, 2, 0, 1, 2, 0, 1 },
             xHintStock = 6,
+            catHintStock = 5,
+            thinkHintStock = 7,
             freeHintsUsed = 2,
             freeHintsDate = 20260302,
             streakDays = 9,
             lastLoginDate = 20260301,
+            winStreak = 4,
+            bestWinStreak = 11,
             dailyStamps = { 20260301, 20260302 },
             eventIndex = 2,
             eventWeek = 11,
             eventCleared = { 1, 2, 7 },
             eventCompleted = true,
             twoCatNextLevel = 17,
-            autoX = true,
+            autoX = false,
             colorblind = true,
             haptics = false,
             notifications = false,
@@ -64,7 +68,7 @@ namespace Nyangjari.Tests
             SaveStore.Save(a);
             var b = SaveStore.Load();
             var fields = typeof(SaveData).GetFields(BindingFlags.Public | BindingFlags.Instance);
-            Assert.AreEqual(26, fields.Length, "new SaveData field: add it to Filled() so the round trip covers it");
+            Assert.AreEqual(30, fields.Length, "new SaveData field: add it to Filled() so the round trip covers it");
             foreach (var f in fields)
             {
                 var x = f.GetValue(a);
@@ -117,7 +121,20 @@ namespace Nyangjari.Tests
             Assert.AreEqual(1, d.nextLevel);
             Assert.IsNotNull(d.ownedCats);
             Assert.AreEqual(8, d.equippedFurniture.Length);
+            Assert.IsTrue(d.autoX, "auto-X is on for new players");
             Assert.IsFalse(File.Exists(SaveStore.Path), "loading must not create a file");
+        }
+
+        [Test]
+        public void OldSave_GetsStartingHintStock()
+        {
+            File.WriteAllText(SaveStore.Path, "{\"version\":1,\"coins\":70,\"nextLevel\":12,\"xHintStock\":1}"); // from before cat/think stocks and streaks
+            var d = SaveStore.Load();
+            Assert.AreEqual(70, d.coins);
+            Assert.AreEqual(1, d.xHintStock);
+            Assert.AreEqual(2, d.catHintStock);
+            Assert.AreEqual(3, d.thinkHintStock);
+            Assert.AreEqual(0, d.winStreak);
         }
     }
 }

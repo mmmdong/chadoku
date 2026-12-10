@@ -31,6 +31,10 @@ namespace Nyangjari.Core
         public int reviveCost = 150;
         public int xHintPackSize = 3;
         public int xHintPackCost = 90;
+        public int catHintPackSize = 3;
+        public int catHintPackCost = 250;
+        public int thinkHintPackSize = 3;
+        public int thinkHintPackCost = 150;
 
         /// <summary>Index = slot * 3 + item; slots: wallpaper, floor, window, sofa, cattower, rug, plant, lamp.</summary>
         public int[] furniturePrices =
@@ -69,11 +73,19 @@ namespace Nyangjari.Core
         public int[] equippedFurniture = { -1, -1, -1, -1, -1, -1, -1, -1 };
 
         public int xHintStock;
+        /// <summary>Stocked cat/think hints, used before the paid popup. The initialisers are the starting gift, for saves from
+        /// before stocks too (JsonUtility keeps them for missing fields).</summary>
+        public int catHintStock = 2;
+        public int thinkHintStock = 3;
         public int freeHintsUsed;
         public int freeHintsDate;
 
         public int streakDays;
         public int lastLoginDate;
+
+        /// <summary>Main levels cleared in a row; the fail popup resets it.</summary>
+        public int winStreak;
+        public int bestWinStreak;
 
         public List<int> dailyStamps = new List<int>();
 
@@ -87,7 +99,7 @@ namespace Nyangjari.Core
         /// <summary>Next two-cat level to play (1-based).</summary>
         public int twoCatNextLevel = 1;
 
-        public bool autoX;
+        public bool autoX = true;
         public bool colorblind;
         public bool haptics = true;
         public bool notifications = true;

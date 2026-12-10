@@ -36,6 +36,7 @@ namespace Nyangjari.EditorTools
             Gen($"{Root}/Room/room_base.png", 1024, 1024, 1024, DrawRoom);
             for (var i = 0; i < 3; i++) Gen($"{Root}/Events/event_banner_{i}.png", 1024, 512, 1024, () => DrawBanner(i));
             foreach (var icon in Icons) Gen($"{Root}/Icons/{icon[0]}.png", 128, 128, 256, () => DrawIcon(icon[0]));
+            Gen($"{Root}/Icons/cat_head.png", 128, 128, 256, () => DrawIcon("cat_head")); // referenced by the PuzzleScreen prefab, not the config
             Gen($"{Root}/AppIcon/app_icon.png", 1024, 1024, 1024, DrawAppIcon);
 
             AssignConfig();
@@ -518,6 +519,15 @@ namespace Nyangjari.EditorTools
                     else if (name == "hint_cat") PlainCat(c, .5f, .5f, .62f, ink);
                     else c.Fill(Union(Circle(.30f, .5f, .06f), Circle(.5f, .5f, .06f), Circle(.70f, .5f, .06f)), ink);
                     break;
+                case "cat_head": // white face, dark outline: the Puzzle's region row tints it with the region colour
+                {
+                    var head = Union(Ellipse(.5f, .44f, .34f, .29f), Tri(.20f, .52f, .22f, .90f, .46f, .66f), Tri(.80f, .52f, .78f, .90f, .54f, .66f));
+                    var ink2 = Rgb(.35f, .23f, .16f);
+                    c.Fill((x, y) => head(x, y) - .05f, ink2);
+                    c.Fill(head, Color.white);
+                    c.Fill(Union(Ellipse(.38f, .46f, .035f, .05f), Ellipse(.62f, .46f, .035f, .05f), Tri(.46f, .37f, .54f, .37f, .50f, .32f)), ink2);
+                    break;
+                }
                 case "play_triangle": // white: tinted per use (orange on tool tiles)
                     c.Fill(Tri(.32f, .20f, .32f, .80f, .80f, .50f), Color.white);
                     break;

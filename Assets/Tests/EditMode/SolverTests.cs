@@ -1,6 +1,9 @@
 using System.Linq;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
 using Nyangjari.Core;
+using UnityEditor.Localization;
+using UnityEngine.Localization.Tables;
 
 namespace Nyangjari.Tests
 {
@@ -159,6 +162,58 @@ namespace Nyangjari.Tests
             Assert.IsEmpty(st.Placed);
             Assert.AreEqual(1, st.Units.Count, "the unit the hypothetical cat breaks");
             Assert.AreEqual(st.Eliminated[0], st.Highlight[0]);
+        }
+
+        // ---- Think banner ----
+
+        [Test]
+        public void ThinkReason_NamesItsUnits()
+        {
+            string Text(string key) => key == "unit_sep" ? "+" : key.StartsWith("unit_") ? key + "({0})" : key;
+            var g = PuzzleTests.L5().Grid;
+            var t1 = TechniqueSolver.NextStep(L5(cats: new[] { 0 }), true);
+            Assert.AreEqual(new object[] { "unit_region(color_c0)" }, Hints.Reason(t1, g, Text, "color_c").args, "T1: the cat's region (A)");
+            var t3 = TechniqueSolver.NextStep(L5(empties: new[] { 7, 8, 12 }), true);
+            var (key, args) = Hints.Reason(t3, g, Text, "color_n");
+            Assert.AreEqual("think_T3", key);
+            Assert.AreEqual(new object[] { "unit_region(color_n1)", "unit_row(1)" }, args, "region B, then row 0 (1-based)");
+            var t5 = TechniqueSolver.Find(L5(empties: new[] { 10, 21, 23, 24 }), 5);
+            Assert.AreEqual(new object[] { "unit_regions(color_n3+color_n4)", "unit_rows(4+5)" }, Hints.Reason(t5, g, Text, "color_n").args);
+        }
+
+        [Test]
+        public void ThinkReason_EveryTechnique_FormatsInKoEnJa()
+        {
+            // Every step of the fixture solves, plus L5's T5 (no fixture solve needs one).
+            var steps = new[] { Logic6(), Logic7(), NeedsT6(), K2Logic(), K2NeedsT6() }
+                .SelectMany(l => TechniqueSolver.SolveLogically(l.Grid, true).Steps.Select(st => (grid: l.Grid, st: st)))
+                .Append((grid: PuzzleTests.L5().Grid, st: TechniqueSolver.Find(L5(empties: new[] { 10, 21, 23, 24 }), 5)))
+                .ToList();
+            CollectionAssert.IsSubsetOf(Enumerable.Range(1, 6), steps.Select(x => x.st.Technique), "every technique covered");
+
+            var collection = LocalizationEditorSettings.GetStringTableCollection("UI");
+            foreach (var code in new[] { "ko", "en", "ja" })
+            {
+                var table = (StringTable)collection.GetTable(code);
+                string Text(string key)
+                {
+                    var entry = table.GetEntry(key);
+                    Assert.IsNotNull(entry, $"{code}: {key} missing; run Nyangjari/Localization/Import CSV");
+                    return entry.Value;
+                }
+                foreach (var palette in new[] { "color_n", "color_c" })
+                {
+                    Assert.AreEqual(11, Enumerable.Range(0, 11).Select(i => Text(palette + i)).Distinct().Count(), $"{code} {palette}: 11 distinct names");
+                    foreach (var (grid, st) in steps)
+                    {
+                        var (key, args) = Hints.Reason(st, grid, Text, palette);
+                        var pattern = Text(key);
+                        var used = Regex.Matches(pattern, @"\{(\d+)\}").Select(m => int.Parse(m.Groups[1].Value)).Distinct().ToList();
+                        CollectionAssert.AreEquivalent(Enumerable.Range(0, args.Length), used, $"{code} {key}: every unit name shown, none missing");
+                        StringAssert.DoesNotContain("{", string.Format(pattern, args), $"{code} {key}");
+                    }
+                }
+            }
         }
 
         // ---- Logic solve ----

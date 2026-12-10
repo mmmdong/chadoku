@@ -4,8 +4,8 @@ using UnityEngine;
 namespace Nyangjari.App
 {
     /// <summary>
-    /// Fades a view in whenever it is shown: screens also slide up a little, popups (<see cref="panel"/> set) scale their panel 0.9 → 1.
-    /// No exit animation: the loader destroys or pools views at once.
+    /// Fades a view in whenever it is shown: screens also slide up a little, popups (<see cref="panel"/> set) grow their panel 0.85 → 1
+    /// (OutBack). No exit animation: the loader destroys or pools views at once; a hidden view ends its fade at rest.
     /// </summary>
     [RequireComponent(typeof(CanvasGroup))]
     public sealed class ScreenFadeIn : MonoBehaviour
@@ -33,7 +33,7 @@ namespace Nyangjari.App
             s.Join(group.DOFade(1f, duration));
             if (panel != null)
             {
-                panel.localScale = Vector3.one * .9f;
+                panel.localScale = Vector3.one * .85f;
                 s.Join(panel.DOScale(1f, duration).SetEase(Ease.OutBack));
             }
             else
@@ -43,5 +43,7 @@ namespace Nyangjari.App
             }
             tween = s;
         }
+
+        void OnDisable() => tween?.Kill(true);
     }
 }

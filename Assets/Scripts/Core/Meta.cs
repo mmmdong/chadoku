@@ -230,18 +230,68 @@ namespace Nyangjari.Core
         public static bool TryConsume(SaveData s, int today, GameConfig c = null)
         {
             if (Remaining(s, today, c) > 0) { s.freeHintsUsed++; return true; }
-            if (s.xHintStock <= 0) return false;
-            s.xHintStock--;
+            return HintStock.TryUse(s, HintKind.X);
+        }
+    }
+
+    public enum HintKind { X, Cat, Think }
+
+    /// <summary>Stocked hints per kind (the X hint also has its daily free ones, see <see cref="FreeHints"/>) and the shop packs.</summary>
+    public static class HintStock
+    {
+        public static ref int Of(SaveData s, HintKind kind)
+        {
+            switch (kind)
+            {
+                case HintKind.X: return ref s.xHintStock;
+                case HintKind.Cat: return ref s.catHintStock;
+                default: return ref s.thinkHintStock;
+            }
+        }
+
+        /// <summary>Uses one stocked hint; false when none is left.</summary>
+        public static bool TryUse(SaveData s, HintKind kind)
+        {
+            ref var stock = ref Of(s, kind);
+            if (stock <= 0) return false;
+            stock--;
             return true;
         }
 
-        /// <summary>Shop: +xHintPackSize X hints for xHintPackCost coins.</summary>
-        public static bool BuyPack(SaveData s, GameConfig c = null)
+        public static (int size, int cost) Pack(GameConfig c, HintKind kind) => kind switch
         {
-            c = c ?? Meta.Defaults;
-            if (!Wallet.TrySpend(s, c.xHintPackCost)) return false;
-            s.xHintStock += c.xHintPackSize;
+            HintKind.X => (c.xHintPackSize, c.xHintPackCost),
+            HintKind.Cat => (c.catHintPackSize, c.catHintPackCost),
+            _ => (c.thinkHintPackSize, c.thinkHintPackCost),
+        };
+
+        /// <summary>Shop: spends the pack's coins and adds its hints; false when too poor.</summary>
+        public static bool BuyPack(SaveData s, HintKind kind, GameConfig c = null)
+        {
+            var (size, cost) = Pack(c ?? Meta.Defaults, kind);
+            if (!Wallet.TrySpend(s, cost)) return false;
+            Of(s, kind) += size;
             return true;
+        }
+    }
+
+    /// <summary>The Result popup's title for a cleared board.</summary>
+    public enum ClearGrade { Perfect, Clean, Good, Done }
+
+    public static class Grade
+    {
+        /// <summary>No mistake and no hint = Perfect, no mistake = Clean, one mistake = Good, more = Done.</summary>
+        public static ClearGrade Of(int mistakes, int hints) =>
+            mistakes == 0 ? hints == 0 ? ClearGrade.Perfect : ClearGrade.Clean : mistakes == 1 ? ClearGrade.Good : ClearGrade.Done;
+    }
+
+    /// <summary>Main levels cleared in a row. The fail popup sets winStreak back to 0.</summary>
+    public static class WinStreak
+    {
+        public static void Win(SaveData s)
+        {
+            s.winStreak++;
+            s.bestWinStreak = Math.Max(s.bestWinStreak, s.winStreak);
         }
     }
 

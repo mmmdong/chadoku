@@ -73,8 +73,26 @@ namespace Nyangjari.Core
         }
     }
 
+    /// <summary>The three rules, in rule-card order.</summary>
+    public enum Rule { None = -1, Line, Region, Touch }
+
     public static class Rules
     {
+        /// <summary>
+        /// Which rule a cat on <paramref name="cell"/> breaks against the cats already on the board, and the cats it clashes with:
+        /// its row or column (Line) or region already holding K cats, else touching cats. None = no rule broken, the cell is just not in the solution.
+        /// </summary>
+        public static (Rule rule, int[] cats) Conflict(Grid g, IReadOnlyList<Mark> marks, int cell)
+        {
+            foreach (var u in g.UnitsOf(cell))
+            {
+                var cats = g.Units[u].Where(c => c != cell && marks[c] == Mark.Cat).ToArray();
+                if (cats.Length >= g.K) return (u < 2 * g.N ? Rule.Line : Rule.Region, cats);
+            }
+            var touching = g.Neighbours(cell).Where(c => marks[c] == Mark.Cat).ToArray();
+            return (touching.Length > 0 ? Rule.Touch : Rule.None, touching);
+        }
+
         /// <summary>Exactly K cats in every row, column and region, and no two cats touching in any of 8 directions.</summary>
         public static bool IsValidSolution(Grid g, IReadOnlyCollection<int> cats)
         {

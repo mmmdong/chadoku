@@ -19,6 +19,7 @@ namespace Nyangjari.App
 
         readonly Subject<TileData> tileClicked = new Subject<TileData>();
         readonly TileData[] shown = new TileData[GameConfigAsset.ItemsPerSlot];
+        int shownCoins = -1;
 
         public Observable<Unit> BackClicked => backButton.OnClickAsObservable();
         public Observable<int> SlotClicked => Observable.Merge(slotTabs.Select((b, i) => b.OnClickAsObservable().Select(_ => i)));
@@ -36,7 +37,7 @@ namespace Nyangjari.App
 
         void OnDestroy() => tileClicked.Dispose();
 
-        public void SetCoins(int coins) => coinsText.text = coins.ToString("N0");
+        public void SetCoins(int coins) => coinsText.SetCoins(coins, ref shownCoins);
 
         public void SetSlot(int slot)
         {
