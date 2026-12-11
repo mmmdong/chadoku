@@ -43,6 +43,7 @@ namespace UIFramework.Samples
             {
                 model.Add();
                 view.ScrollTo(model.Items.Count - 1);
+                view.PlayAddEffect();
             }));
             Disposables.Add(view.RemoveClicked.Subscribe(_ => model.RemoveFirst()));
             Disposables.Add(view.ItemClicked.Subscribe(e =>

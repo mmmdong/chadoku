@@ -1,24 +1,32 @@
+using Cysharp.Threading.Tasks;
 using R3;
+using StatefulUI.Runtime.Core;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace UIFramework.Samples
 {
+    /// <summary>The same contract as before, implemented on a StatefulComponent: the presenter did not change.</summary>
     public sealed class ItemDetailPopupView : MonoBehaviour, IItemDetailPopupView
     {
-        [SerializeField] Text nameText;
-        [SerializeField] Text quantityText;
-        [SerializeField] Toggle favoriteToggle;
-        [SerializeField] Button deleteButton;
-        [SerializeField] Button closeButton;
+        [SerializeField] StatefulComponent stateful;
 
-        // Not Toggle.OnValueChangedAsObservable: that one emits the current value on subscribe.
-        public Observable<bool> FavoriteChanged => favoriteToggle.onValueChanged.AsObservable();
-        public Observable<Unit> DeleteClicked => deleteButton.OnClickAsObservable();
-        public Observable<Unit> CloseClicked => closeButton.OnClickAsObservable();
+        public Observable<bool> FavoriteChanged => stateful.OnToggleAsObservable(ItemDetailRoles.Toggles.Favorite);
+        public Observable<Unit> DeleteClicked => stateful.OnClickAsObservable(ItemDetailRoles.Buttons.Delete);
+        public Observable<Unit> CloseClicked => stateful.OnClickAsObservable(ItemDetailRoles.Buttons.Close);
 
-        public void SetName(string name) => nameText.text = name;
-        public void SetQuantity(int quantity) => quantityText.text = "Quantity: " + quantity;
-        public void SetFavorite(bool favorite) => favoriteToggle.SetIsOnWithoutNotify(favorite);
+        // Presentational only, like a toggle's checkmark: the star follows the toggle.
+        void Awake() => stateful.OnToggleAsObservable(ItemDetailRoles.Toggles.Favorite).Subscribe(ApplyFavorite).AddTo(this);
+
+        public void SetName(string name) => stateful.SetTextByRole(ItemDetailRoles.Texts.Name, name);
+        public void SetQuantity(int quantity) => stateful.SetTextByRole(ItemDetailRoles.Texts.Quantity, "Quantity: " + quantity);
+
+        public void SetFavorite(bool favorite)
+        {
+            stateful.GetToggleByRole(ItemDetailRoles.Toggles.Favorite).SetIsOnWithoutNotify(favorite);
+            ApplyFavorite(favorite);
+        }
+
+        void ApplyFavorite(bool favorite) =>
+            stateful.SetStateAsync(favorite ? ItemDetailRoles.States.Favorite : ItemDetailRoles.States.NotFavorite).Forget();
     }
 }

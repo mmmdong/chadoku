@@ -19,6 +19,7 @@ namespace UIFramework.Samples
         IDisposable BindItems(ReactiveList<ItemData> items);
 
         void ScrollTo(int index);
+        void PlayAddEffect();
     }
 
     public interface IItemDetailPopupView : IPopupView
