@@ -35,8 +35,7 @@ namespace Nyangjari.App
         public void SetCat(Sprite sprite)
         {
             stateful.SetImageByRole(ImageRole.Cat, sprite);
-            cheerBurst.Clear(); // a pooled popup closed mid-burst is only paused: Play() alone would resume the old tail
-            cheerBurst.Play();
+            cheerBurst.Play(); // once per open: closing the pooled popup stops and clears the burst
         }
 
         /// <summary>Counts up to <paramref name="value"/>: from 0 when the popup opens, from the old amount when doubled.</summary>

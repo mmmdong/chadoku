@@ -66,7 +66,7 @@ namespace Nyangjari.App
                     t.localScale = Vector3.one * .2f;
                     stateful.Label(TextRole.CatName).SetKey(catKey);
                     stateful.Label(TextRole.Rarity).SetKey(rarityKey);
-                    revealBurst.Clear(); // a pooled popup closed mid-burst is only paused: Play() alone would resume the old tail
+                    revealBurst.Clear(); // the next box can open while the last burst still flies; Play() alone only restarts a stopped one
                     revealBurst.Play();
                 }
                 stateful.Label(TextRole.LaterLabel).SetKey("common_ok");
