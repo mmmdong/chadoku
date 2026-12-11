@@ -1,63 +1,51 @@
+using Cysharp.Threading.Tasks;
 using R3;
-using TMPro;
+using StatefulUI.Runtime.Core;
+using StatefulUISupport.Scripts.Components;
+using UIFramework;
 using UnityEngine;
-using UnityEngine.Localization.Components;
-using UnityEngine.UI;
 
 namespace Nyangjari.App
 {
     public sealed class LobbyScreenView : MonoBehaviour, ILobbyScreenView
     {
-        [SerializeField] TMP_Text coinsText;
-        [SerializeField] Button playButton, dailyButton, eventButton, twoCatButton, collectionButton, shopButton, roomButton, settingsButton;
-        [SerializeField] LocalizeStringEvent playLabel;       // "lobby_play": 레벨 {0} 시작
-        [SerializeField] LocalizeStringEvent collectionLabel; // "lobby_collection": 고양이 방 · 컬렉션 {0}/{1}
-        [SerializeField] LocalizeStringEvent streakLabel;     // "lobby_streak": 연속 접속 {0}일째
-        [SerializeField] GameObject hardBadge;
+        [SerializeField] StatefulComponent stateful;
         [SerializeField] RoomView room;
 
         int shownCoins = -1;
 
-        public Observable<Unit> PlayClicked => playButton.OnClickAsObservable();
-        public Observable<Unit> DailyClicked => dailyButton.OnClickAsObservable();
-        public Observable<Unit> EventClicked => eventButton.OnClickAsObservable();
-        public Observable<Unit> TwoCatClicked => twoCatButton.OnClickAsObservable();
-        public Observable<Unit> CollectionClicked => collectionButton.OnClickAsObservable();
-        public Observable<Unit> ShopClicked => shopButton.OnClickAsObservable();
-        public Observable<Unit> RoomClicked => roomButton.OnClickAsObservable();
-        public Observable<Unit> SettingsClicked => settingsButton.OnClickAsObservable();
+        public Observable<Unit> PlayClicked => stateful.OnClickAsObservable(ButtonRole.Play);
+        public Observable<Unit> DailyClicked => stateful.OnClickAsObservable(ButtonRole.Daily);
+        public Observable<Unit> EventClicked => stateful.OnClickAsObservable(ButtonRole.Event);
+        public Observable<Unit> TwoCatClicked => stateful.OnClickAsObservable(ButtonRole.TwoCat);
+        public Observable<Unit> CollectionClicked => stateful.OnClickAsObservable(ButtonRole.Collection);
+        public Observable<Unit> ShopClicked => stateful.OnClickAsObservable(ButtonRole.Shop);
+        public Observable<Unit> RoomClicked => stateful.OnClickAsObservable(ButtonRole.Room);
+        public Observable<Unit> SettingsClicked => stateful.OnClickAsObservable(ButtonRole.Settings);
         public RoomView Room => room;
 
-        public void SetCoins(int coins) => coinsText.SetCoins(coins, ref shownCoins);
+        public void SetCoins(int coins) => stateful.GetText(TextRole.Coins).TMP.SetCoins(coins, ref shownCoins);
 
         public void SetLevel(int level, bool hard)
         {
-            playLabel.Format(level);
-            hardBadge.SetActive(hard);
+            stateful.Label(TextRole.PlayLabel).Format(level); // "lobby_play": 레벨 {0} 시작
+            stateful.GetObject(ObjectRole.HardBadge).Object.SetActive(hard);
         }
 
-        public void SetCollection(int owned, int total) => collectionLabel.Format(owned, total);
+        public void SetCollection(int owned, int total) => stateful.Label(TextRole.CollectionLabel).Format(owned, total); // "lobby_collection": 고양이 방 · 컬렉션 {0}/{1}
 
-        public void SetStreak(int days) => streakLabel.Format(days);
+        public void SetStreak(int days) => stateful.Label(TextRole.StreakLabel).Format(days); // "lobby_streak": 연속 접속 {0}일째
 
-        // Tiles are built as Tile(Button, CanvasGroup) > Icon, Label, Lock, [Dot].
+        // A locked tile is faded, shows its Lock instead of its Icon and drops its outline (it would show through the fade).
         public void SetLocks(bool daily, bool eventMode, bool twoCat)
         {
-            SetLock(dailyButton, daily);
-            SetLock(eventButton, eventMode);
-            SetLock(twoCatButton, twoCat);
+            stateful.SetStateAsync(daily ? StateRole.DailyLocked : StateRole.DailyUnlocked).Forget();
+            stateful.SetStateAsync(eventMode ? StateRole.EventLocked : StateRole.EventUnlocked).Forget();
+            stateful.SetStateAsync(twoCat ? StateRole.TwoCatLocked : StateRole.TwoCatUnlocked).Forget();
         }
 
-        public void SetDailyDot(bool visible) => dailyButton.transform.Find("Dot").gameObject.SetActive(visible);
+        public void SetDailyDot(bool visible) => stateful.GetObject(ObjectRole.DailyDot).Object.SetActive(visible);
 
-        public void SetCollectionDot(bool visible) => collectionButton.transform.Find("Dot").gameObject.SetActive(visible);
-
-        static void SetLock(Button tile, bool locked)
-        {
-            tile.GetComponent<CanvasGroup>().alpha = locked ? 0.6f : 1f;
-            tile.GetComponent<Outline>().enabled = !locked; // faded, the outline would show through the tile
-            tile.transform.Find("Lock").gameObject.SetActive(locked);
-            tile.transform.Find("Icon").gameObject.SetActive(!locked);
-        }
+        public void SetCollectionDot(bool visible) => stateful.GetObject(ObjectRole.CollectionDot).Object.SetActive(visible);
     }
 }

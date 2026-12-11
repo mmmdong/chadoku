@@ -15,7 +15,11 @@
         "Unity.Localization",
         "Unity.ResourceManager",
         "Unity.Notifications.Android",
-        "DOTween.Modules"
+        "DOTween.Modules",
+        "StatefulUI.Runtime",
+        "StatefulUISupport",
+        "UIFramework.StatefulUI",
+        "Coffee.UIParticle"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

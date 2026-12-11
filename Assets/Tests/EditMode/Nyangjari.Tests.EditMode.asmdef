@@ -13,7 +13,9 @@
         "Unity.Localization.Editor",
         "Unity.ResourceManager",
         "Unity.TextMeshPro",
-        "DOTween.Modules"
+        "DOTween.Modules",
+        "StatefulUI.Runtime",
+        "StatefulUISupport"
     ],
     "includePlatforms": [
         "Editor"

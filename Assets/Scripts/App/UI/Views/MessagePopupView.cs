@@ -1,60 +1,60 @@
+using Cysharp.Threading.Tasks;
 using R3;
+using StatefulUI.Runtime.Core;
+using StatefulUISupport.Scripts.Components;
 using TMPro;
+using UIFramework;
 using UnityEngine;
-using UnityEngine.Localization.Components;
-using UnityEngine.UI;
 
 namespace Nyangjari.App
 {
     public sealed class MessagePopupView : MonoBehaviour, IMessagePopupView
     {
-        [SerializeField] Button coinsButton, rewardButton, cancelButton;
-        [SerializeField] LocalizeStringEvent title, body;
-        [SerializeField] LocalizeStringEvent coinLabel;   // "msg_coins": 코인 {0}
-        [SerializeField] LocalizeStringEvent cancelLabel; // "common_cancel", or "common_ok" for an info box
-        [SerializeField] Image icon; // optional picture (MessageArgs.Icon)
+        [SerializeField] StatefulComponent stateful;
 
+        TMP_Text body;
         RectTransform panel, cancelRect, bodyRect;
         float panelHeight, cancelY, bodyHeight;
 
         void Awake()
         {
-            panel = (RectTransform)cancelButton.transform.parent;
-            cancelRect = (RectTransform)cancelButton.transform;
-            bodyRect = (RectTransform)body.transform;
+            var cancel = stateful.GetButton(ButtonRole.Cancel).Button;
+            panel = (RectTransform)cancel.transform.parent;
+            cancelRect = (RectTransform)cancel.transform;
+            body = stateful.GetText(TextRole.Body).TMP;
+            bodyRect = body.rectTransform;
             panelHeight = panel.sizeDelta.y;
             cancelY = cancelRect.anchoredPosition.y;
             bodyHeight = bodyRect.sizeDelta.y;
         }
 
-        public Observable<Unit> CoinsClicked => coinsButton.OnClickAsObservable();
-        public Observable<Unit> RewardClicked => rewardButton.OnClickAsObservable();
-        public Observable<Unit> CancelClicked => cancelButton.OnClickAsObservable();
+        public Observable<Unit> CoinsClicked => stateful.OnClickAsObservable(ButtonRole.Coins);
+        public Observable<Unit> RewardClicked => stateful.OnClickAsObservable(ButtonRole.Reward);
+        public Observable<Unit> CancelClicked => stateful.OnClickAsObservable(ButtonRole.Cancel);
 
         public void Show(MessageArgs m)
         {
-            title.SetKey(m.TitleKey);
-            body.SetKey(m.BodyKey, m.Args);
-            coinsButton.gameObject.SetActive(m.CoinCost > 0);
-            coinsButton.interactable = m.CanAfford;
-            coinsButton.GetComponent<Outline>().enabled = m.CanAfford; // the disabled tint is see-through
-            coinLabel.Format(m.CoinCost);
-            rewardButton.gameObject.SetActive(m.ShowReward);
-            icon.gameObject.SetActive(m.Icon != null);
-            icon.sprite = m.Icon;
-            cancelLabel.SetKey(m.CoinCost > 0 || m.ShowReward ? "common_cancel" : "common_ok");
+            stateful.Label(TextRole.Title).SetKey(m.TitleKey);
+            stateful.Label(TextRole.Body).SetKey(m.BodyKey, m.Args);
+            stateful.GetButton(ButtonRole.Coins).Button.gameObject.SetActive(m.CoinCost > 0);
+            // Unaffordable also drops the outline: the disabled tint is see-through.
+            stateful.SetStateAsync(m.CanAfford ? StateRole.CoinsAffordable : StateRole.CoinsUnaffordable).Forget();
+            stateful.Label(TextRole.CoinLabel).Format(m.CoinCost); // "msg_coins": 코인 {0}
+            stateful.GetButton(ButtonRole.Reward).Button.gameObject.SetActive(m.ShowReward);
+            stateful.GetImage(ImageRole.Icon).Image.gameObject.SetActive(m.Icon != null); // optional picture
+            stateful.SetImageByRole(ImageRole.Icon, m.Icon);
+            stateful.Label(TextRole.CancelLabel).SetKey(m.CoinCost > 0 || m.ShowReward ? "common_cancel" : "common_ok"); // "common_ok" for an info box
             FitInfoBox(m.CoinCost <= 0 && !m.ShowReward && m.Icon == null);
         }
 
         // An OK-only box without a picture: the Panel shrinks to the text so OK sits right under it; every other layout keeps the prefab's.
         void FitInfoBox(bool tight)
         {
-            var text = body.GetComponent<TMP_Text>();
             var height = bodyHeight;
             if (tight)
             {
-                text.ForceMeshUpdate();
-                height = Mathf.Clamp(text.preferredHeight, 80f, bodyHeight);
+                body.ForceMeshUpdate();
+                height = Mathf.Clamp(body.preferredHeight, 80f, bodyHeight);
             }
             bodyRect.sizeDelta = new Vector2(bodyRect.sizeDelta.x, height);
             var y = tight ? -170f - height - 60f : cancelY;

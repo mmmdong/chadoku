@@ -1,34 +1,30 @@
 using System.Collections.Generic;
+using Coffee.UIExtensions;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using Nyangjari.Core;
 using R3;
-using TMPro;
+using StatefulUI.Runtime.Core;
+using StatefulUISupport.Scripts.Components;
+using UIFramework;
 using UnityEngine;
-using UnityEngine.Localization.Components;
 using UnityEngine.UI;
 
 namespace Nyangjari.App
 {
     public sealed class PuzzleScreenView : MonoBehaviour, IPuzzleScreenView
     {
-        [SerializeField] Button backButton, undoButton, xHintButton, catHintButton, thinkButton;
+        static readonly ImageRole[] Hearts = { ImageRole.Heart0, ImageRole.Heart1, ImageRole.Heart2 };
+        static readonly ImageRole[] RuleCards = { ImageRole.RuleLine, ImageRole.RuleRegion, ImageRole.RuleTouch }; // Rule order
+        // X, cat, think tool buttons (HintKind order): the count, and the state that shows its badge, or the orange ▶ at 0.
+        static readonly TextRole[] HintCounts = { TextRole.XHintCount, TextRole.CatHintCount, TextRole.ThinkCount };
+        static readonly StateRole[] HintStocked = { StateRole.XHintStocked, StateRole.CatHintStocked, StateRole.ThinkStocked };
+        static readonly StateRole[] HintEmpty = { StateRole.XHintEmpty, StateRole.CatHintEmpty, StateRole.ThinkEmpty };
+
+        [SerializeField] StatefulComponent stateful;
         [SerializeField] BoardView board;
-        [SerializeField] LocalizeStringEvent levelLabel;    // "puzzle_level" (set per mode by SetLevel): 레벨 {0}
-        [SerializeField] LocalizeStringEvent sizeLabel;     // "puzzle_size" / "puzzle_size_k2": {0}×{0} · 고양이 {1}마리 / {2}마리씩
-        [SerializeField] GameObject hardBadge;
-        [SerializeField] Image[] hearts;
         [SerializeField] Sprite heartFull, heartEmpty;
-        // X, cat, think tool buttons: the count badge, its number, and the orange ▶ shown instead at 0.
-        [SerializeField] GameObject[] hintBadges;
-        [SerializeField] TMP_Text[] hintCounts;
-        [SerializeField] GameObject[] hintPlays;
-        [SerializeField] GameObject thinkBanner;
-        [SerializeField] LocalizeStringEvent thinkText;     // "think_T<n>"
-        [SerializeField] Image[] ruleCards;                 // Rule order: line, region, touch
-        [SerializeField] LocalizeStringEvent lineRule, regionRule; // "rule_line(_k2)", "rule_region(_k2)"
-        [SerializeField] Image regionIcon;                  // inactive template in the region row
         [SerializeField] Sprite catHead;
-        [SerializeField] RectTransform clearFx;             // inactive template: pill + "fx_clear"
         [SerializeField] Toast toast;
         [SerializeField] Color ruleBrokenColor = new Color(1f, .62f, .58f);
 
@@ -37,29 +33,30 @@ namespace Nyangjari.App
         IReadOnlyList<Color> regionColours;
         Sprite fullCat;
 
-        public Observable<Unit> BackClicked => backButton.OnClickAsObservable();
-        public Observable<Unit> UndoClicked => undoButton.OnClickAsObservable();
-        public Observable<Unit> XHintClicked => xHintButton.OnClickAsObservable();
-        public Observable<Unit> CatHintClicked => catHintButton.OnClickAsObservable();
-        public Observable<Unit> ThinkClicked => thinkButton.OnClickAsObservable();
+        public Observable<Unit> BackClicked => stateful.OnClickAsObservable(ButtonRole.Back);
+        public Observable<Unit> UndoClicked => stateful.OnClickAsObservable(ButtonRole.Undo);
+        public Observable<Unit> XHintClicked => stateful.OnClickAsObservable(ButtonRole.XHint);
+        public Observable<Unit> CatHintClicked => stateful.OnClickAsObservable(ButtonRole.CatHint);
+        public Observable<Unit> ThinkClicked => stateful.OnClickAsObservable(ButtonRole.Think);
         public BoardView Board => board;
 
         public void SetLevel(string key, object[] args, bool hard)
         {
-            levelLabel.SetKey(key, args);
-            hardBadge.SetActive(hard);
+            stateful.Label(TextRole.LevelLabel).SetKey(key, args); // "puzzle_level" (set per mode): 레벨 {0}
+            stateful.GetObject(ObjectRole.HardBadge).Object.SetActive(hard);
         }
 
         public void SetSize(int size, int k)
         {
-            sizeLabel.SetKey(k == 2 ? "puzzle_size_k2" : "puzzle_size", size, size * k, k);
-            lineRule.SetKey(k == 2 ? "rule_line_k2" : "rule_line");
-            regionRule.SetKey(k == 2 ? "rule_region_k2" : "rule_region");
+            // "puzzle_size" / "puzzle_size_k2": {0}×{0} · 고양이 {1}마리 / {2}마리씩
+            stateful.Label(TextRole.SizeLabel).SetKey(k == 2 ? "puzzle_size_k2" : "puzzle_size", size, size * k, k);
+            stateful.Label(TextRole.LineRule).SetKey(k == 2 ? "rule_line_k2" : "rule_line");
+            stateful.Label(TextRole.RegionRule).SetKey(k == 2 ? "rule_region_k2" : "rule_region");
         }
 
         public void SetHearts(int count)
         {
-            for (var i = 0; i < hearts.Length; i++) hearts[i].sprite = i < count ? heartFull : heartEmpty;
+            for (var i = 0; i < Hearts.Length; i++) stateful.SetImageByRole(Hearts[i], i < count ? heartFull : heartEmpty);
         }
 
         public void SetHintBadges(int x, int cat, int think)
@@ -67,23 +64,23 @@ namespace Nyangjari.App
             var counts = new[] { x, cat, think };
             for (var i = 0; i < counts.Length; i++)
             {
-                hintBadges[i].SetActive(counts[i] > 0);
-                hintPlays[i].SetActive(counts[i] <= 0);
-                hintCounts[i].text = counts[i].ToString();
+                stateful.SetStateAsync(counts[i] > 0 ? HintStocked[i] : HintEmpty[i]).Forget();
+                stateful.SetTextByRole(HintCounts[i], counts[i]);
             }
         }
 
         public void SetThinkBanner(string key, params object[] args)
         {
-            thinkBanner.SetActive(key != null);
-            if (key != null) thinkText.SetKey(key, args);
+            stateful.GetObject(ObjectRole.ThinkBanner).Object.SetActive(key != null);
+            if (key != null) stateful.Label(TextRole.ThinkReason).SetKey(key, args); // "think_T<n>"
         }
 
         public void SetRegions(IReadOnlyList<Color> colours, Sprite cat)
         {
             regionColours = colours;
             fullCat = cat;
-            while (regionIcons.Count < colours.Count) regionIcons.Add(Instantiate(regionIcon, regionIcon.transform.parent));
+            var template = stateful.GetImage(ImageRole.RegionIcon).Image; // inactive template in the region row
+            while (regionIcons.Count < colours.Count) regionIcons.Add(Instantiate(template, template.transform.parent));
             for (var i = 0; i < regionIcons.Count; i++)
             {
                 regionIcons[i].gameObject.SetActive(i < colours.Count);
@@ -111,12 +108,14 @@ namespace Nyangjari.App
                 foreach (var cell in cells) at += board.CellCentre(cell);
                 at /= cells.Count;
             }
-            var fx = Instantiate(clearFx, clearFx.parent);
+            var template = (RectTransform)stateful.GetObject(ObjectRole.ClearFx).Object.transform; // inactive: pill + "fx_clear" + sparkle burst
+            var fx = Instantiate(template, template.parent);
             fx.gameObject.SetActive(true);
             fx.position = at;
             var limit = (((RectTransform)fx.parent).rect.width - fx.rect.width) / 2f - 20f; // a row's end label stays on screen
             fx.anchoredPosition = new Vector2(Mathf.Clamp(fx.anchoredPosition.x, -limit, limit), fx.anchoredPosition.y);
             fx.localScale = Vector3.one * .5f;
+            fx.GetComponentInChildren<UIParticle>().Play();
             floats.Add(fx.gameObject);
             var group = fx.GetComponent<CanvasGroup>();
             DOTween.Sequence().SetUpdate(true).SetLink(fx.gameObject).OnUpdate(() => ScreenFadeIn.FadeOutlines(fx, group.alpha))
@@ -138,7 +137,7 @@ namespace Nyangjari.App
 
         public void ShakeRule(Rule rule)
         {
-            var card = ruleCards[(int)rule];
+            var card = stateful.GetImage(RuleCards[(int)rule]).Image;
             card.DOKill(true);
             card.rectTransform.DOKill(true);
             card.DOColor(ruleBrokenColor, .15f).SetLoops(4, LoopType.Yoyo).SetUpdate(true).SetLink(card.gameObject);

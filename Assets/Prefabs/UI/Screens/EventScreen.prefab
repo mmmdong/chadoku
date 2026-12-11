@@ -1599,6 +1599,7 @@ GameObject:
   - component: {fileID: 1436373137869228265}
   - component: {fileID: 6596838115329941401}
   - component: {fileID: 1889629294809478191}
+  - component: {fileID: 1662240742145346938}
   m_Layer: 0
   m_Name: EventScreen
   m_TagString: Untagged
@@ -1675,11 +1676,76 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c12d3a3254a0cf445a3a8da546e58b23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.EventScreenView
-  backButton: {fileID: 254205817793884429}
+  stateful: {fileID: 1662240742145346938}
   tileList: {fileID: 567681115131953102}
-  banner: {fileID: 6259429743337414074}
-  rewardCat: {fileID: 6184029439819773881}
-  theme: {fileID: 981953051811219300}
-  daysLeft: {fileID: 3160623825926732590}
-  progress: {fileID: 2695677736811432329}
-  rewardName: {fileID: 7994820004845066621}
+--- !u!114 &1662240742145346938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9120677789650835401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4555e006608b44b06b593d420ba1547a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: StatefulUI.Runtime::StatefulUI.Runtime.Core.StatefulComponent
+  Buttons:
+  - Comment: 
+    Role: 1
+    Button: {fileID: 254205817793884429}
+  Texts:
+  - Comment: 
+    Role: 19
+    Identificator: EventScreen_Theme_00
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 6861815387509227708}
+    Localize: 0
+  - Comment: 
+    Role: 20
+    Identificator: EventScreen_DaysLeft_01
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 3668752131348857388}
+    Localize: 0
+  - Comment: 
+    Role: 7
+    Identificator: EventScreen_Progress_02
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 6195172099533480359}
+    Localize: 0
+  - Comment: 
+    Role: 21
+    Identificator: EventScreen_RewardName_03
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 7375583809608844995}
+    Localize: 0
+  Animators: []
+  Containers: []
+  Sliders: []
+  Toggles: []
+  InnerComponents: []
+  Images:
+  - Comment: 
+    Role: 4
+    Image: {fileID: 6259429743337414074}
+  - Comment: 
+    Role: 5
+    Image: {fileID: 6184029439819773881}
+  VideoPlayers: []
+  Dropdowns: []
+  TextsInputs: []
+  Objects: []
+  States: []
+  LocalizeOnEnable: 0
+  ApplyInitialStateOnEnable: 0
+  _initialState:
+    Comment: 
+    Role: -1
+    NodeData:
+      Position: {x: 0, y: 0}
+      ParentRoles: 
+    Description: []

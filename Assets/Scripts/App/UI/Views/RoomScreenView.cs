@@ -1,48 +1,34 @@
 using System.Collections.Generic;
 using System.Linq;
+using Cysharp.Threading.Tasks;
 using R3;
-using TMPro;
+using StatefulUI.Runtime.Core;
+using StatefulUISupport.Scripts.Components;
+using UIFramework;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Nyangjari.App
 {
     public sealed class RoomScreenView : MonoBehaviour, IRoomScreenView
     {
-        static readonly Color TabOn = new Color(1f, 0.78f, 0.35f, 1f);
-
-        [SerializeField] Button backButton;
+        // Roles run in order: Slot0.. / SlotSelected0.. per furniture slot, Item0.. per item tile.
+        [SerializeField] StatefulComponent stateful;
         [SerializeField] RoomView room;
-        [SerializeField] TMP_Text coinsText;
-        [SerializeField] Button[] slotTabs = new Button[GameConfigAsset.FurnitureSlots];
-        [SerializeField] TileItemView[] tiles = new TileItemView[GameConfigAsset.ItemsPerSlot]; // fixed Tile instances (Button + TileItemView)
+        [SerializeField] TileItemView[] tiles = new TileItemView[GameConfigAsset.ItemsPerSlot]; // fixed Tile instances, clicked as Item0..2
 
-        readonly Subject<TileData> tileClicked = new Subject<TileData>();
         readonly TileData[] shown = new TileData[GameConfigAsset.ItemsPerSlot];
         int shownCoins = -1;
 
-        public Observable<Unit> BackClicked => backButton.OnClickAsObservable();
-        public Observable<int> SlotClicked => Observable.Merge(slotTabs.Select((b, i) => b.OnClickAsObservable().Select(_ => i)));
-        public Observable<TileData> TileClicked => tileClicked;
+        public Observable<Unit> BackClicked => stateful.OnClickAsObservable(ButtonRole.Back);
+        public Observable<int> SlotClicked => Observable.Merge(Enumerable.Range(0, GameConfigAsset.FurnitureSlots)
+            .Select(i => stateful.OnClickAsObservable(ButtonRole.Slot0 + i).Select(_ => i)));
+        public Observable<TileData> TileClicked => Observable.Merge(Enumerable.Range(0, GameConfigAsset.ItemsPerSlot)
+            .Select(i => stateful.OnClickAsObservable(ButtonRole.Item0 + i).Select(_ => shown[i])));
         public RoomView Room => room;
 
-        void Awake()
-        {
-            for (var i = 0; i < tiles.Length; i++)
-            {
-                var index = i;
-                tiles[i].GetComponent<Button>().onClick.AddListener(() => tileClicked.OnNext(shown[index]));
-            }
-        }
+        public void SetCoins(int coins) => stateful.GetText(TextRole.Coins).TMP.SetCoins(coins, ref shownCoins);
 
-        void OnDestroy() => tileClicked.Dispose();
-
-        public void SetCoins(int coins) => coinsText.SetCoins(coins, ref shownCoins);
-
-        public void SetSlot(int slot)
-        {
-            for (var i = 0; i < slotTabs.Length; i++) slotTabs[i].image.color = i == slot ? TabOn : Color.white;
-        }
+        public void SetSlot(int slot) => stateful.SetStateAsync(StateRole.SlotSelected0 + slot).Forget(); // the chosen tab is orange
 
         public void SetItems(IReadOnlyList<TileData> items)
         {

@@ -6,6 +6,7 @@ using DG.Tweening;
 using NUnit.Framework;
 using Nyangjari.App;
 using Nyangjari.Core;
+using StatefulUI.Runtime.Core;
 using TMPro;
 using UIFramework;
 using UnityEditor;
@@ -108,6 +109,37 @@ namespace Nyangjari.Tests
             Assert.IsNotEmpty(contracts);
             foreach (var contract in contracts)
                 Assert.IsNotNull(registry.Find(contract), $"No prefab in ViewRegistry has a {contract.Name} on its root");
+        }
+
+        /// <summary>Every View reaches its buttons, texts, images, toggles, objects and states through its root StatefulComponent (UIFramework.StatefulUI roles).</summary>
+        [Test]
+        public void ViewPrefabs_UseStatefulComponent()
+        {
+            var views = typeof(Game).Assembly.GetTypes()
+                .Where(t => !t.IsAbstract && typeof(MonoBehaviour).IsAssignableFrom(t) && (typeof(IScreenView).IsAssignableFrom(t) || typeof(IPopupView).IsAssignableFrom(t)))
+                .Append(typeof(DayCellView))
+                .ToHashSet();
+            foreach (var path in AssetDatabase.FindAssets("t:Prefab", new[] { UiPrefabs }).Select(AssetDatabase.GUIDToAssetPath))
+            {
+                var root = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                foreach (var view in root.GetComponents<MonoBehaviour>().Where(v => v != null && views.Contains(v.GetType())))
+                {
+                    views.Remove(view.GetType());
+                    var c = root.GetComponent<StatefulComponent>();
+                    Assert.IsNotNull(c, $"{path}: no StatefulComponent on the root");
+                    Assert.AreSame(c, new SerializedObject(view).FindProperty("stateful")?.objectReferenceValue, $"{path}: {view.GetType().Name}.stateful");
+                    Assert.IsFalse(c.LocalizeOnEnable, $"{path}: Unity Localization fills the labels (StatefulUI's own would write ---)");
+                    // Role 0 (Unknown) entries are StatefulUI's editor auto-collect of unreferenced children: harmless, skipped.
+                    void Check(bool ok, string what) => Assert.IsTrue(ok, $"{path}: {what} is empty");
+                    foreach (var r in c.Buttons.Where(r => r.Role != 0)) Check(r.Button != null, $"button {(ButtonRole)r.Role}");
+                    foreach (var r in c.Texts.Where(r => r.Role != 0)) Check(r.TMP != null && !r.Localize, $"text {(TextRole)r.Role} (or Localize is on)");
+                    foreach (var r in c.Images.Where(r => r.Role != 0)) Check(r.Image != null, $"image {(ImageRole)r.Role}");
+                    foreach (var r in c.Toggles.Where(r => r.Role != 0)) Check(r.Toggle != null, $"toggle {(ToggleRole)r.Role}");
+                    foreach (var r in c.Objects.Where(r => r.Role != 0)) Check(r.Object != null, $"object {(ObjectRole)r.Role}");
+                    foreach (var s in c.States) Check(s.Role != 0 && s.Description.Count > 0 && s.Description.All(d => !d.IsEmpty), $"state {(StateRole)s.Role}");
+                }
+            }
+            Assert.IsEmpty(views, "views without a prefab under " + UiPrefabs);
         }
 
         [Test]

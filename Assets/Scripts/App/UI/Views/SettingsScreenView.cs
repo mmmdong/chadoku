@@ -1,33 +1,37 @@
+using System;
 using System.Linq;
+using Cysharp.Threading.Tasks;
 using R3;
-using TMPro;
+using StatefulUI.Runtime.Core;
+using UIFramework;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Nyangjari.App
 {
     public sealed class SettingsScreenView : MonoBehaviour, ISettingsScreenView
     {
-        static readonly Color LangOn = new Color(1f, 0.78f, 0.35f, 1f);
         static readonly string[] Codes = { "ko", "en", "ja" };
+        static readonly ButtonRole[] LanguageButtons = { ButtonRole.LangKo, ButtonRole.LangEn, ButtonRole.LangJa };
+        static readonly StateRole[] LanguageStates = { StateRole.LanguageKo, StateRole.LanguageEn, StateRole.LanguageJa }; // the chosen one is orange
+        static readonly ToggleRole[] Toggles =
+            { ToggleRole.AutoX, ToggleRole.Colorblind, ToggleRole.Haptics, ToggleRole.Notifications, ToggleRole.Sound }; // SettingToggle order
 
-        [SerializeField] Button backButton;
-        [SerializeField] Button[] languageButtons = new Button[3]; // ko, en, ja
-        [SerializeField] Toggle[] toggles = new Toggle[5];         // SettingToggle order
-        [SerializeField] TMP_Text versionText;
+        [SerializeField] StatefulComponent stateful;
 
-        public Observable<Unit> BackClicked => backButton.OnClickAsObservable();
-        public Observable<string> LanguageClicked => Observable.Merge(languageButtons.Select((b, i) => b.OnClickAsObservable().Select(_ => Codes[i])));
+        public Observable<Unit> BackClicked => stateful.OnClickAsObservable(ButtonRole.Back);
+        public Observable<string> LanguageClicked =>
+            Observable.Merge(LanguageButtons.Select((role, i) => stateful.OnClickAsObservable(role).Select(_ => Codes[i])));
         public Observable<(SettingToggle, bool)> ToggleChanged =>
-            Observable.Merge(toggles.Select((t, i) => t.onValueChanged.AsObservable().Select(on => ((SettingToggle)i, on))));
+            Observable.Merge(Toggles.Select((role, i) => stateful.OnToggleAsObservable(role).Select(on => ((SettingToggle)i, on))));
 
         public void SetLanguage(string code)
         {
-            for (var i = 0; i < languageButtons.Length; i++) languageButtons[i].image.color = Codes[i] == code ? LangOn : Color.white;
+            var i = Array.IndexOf(Codes, code);
+            if (i >= 0) stateful.SetStateAsync(LanguageStates[i]).Forget();
         }
 
-        public void SetToggle(SettingToggle toggle, bool on) => toggles[(int)toggle].SetIsOnWithoutNotify(on);
+        public void SetToggle(SettingToggle toggle, bool on) => stateful.GetToggleByRole(Toggles[(int)toggle]).SetIsOnWithoutNotify(on);
 
-        public void SetVersion(string version) => versionText.text = version;
+        public void SetVersion(string version) => stateful.SetTextByRole(TextRole.Version, version);
     }
 }
