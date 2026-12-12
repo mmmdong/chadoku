@@ -1249,16 +1249,31 @@ namespace Nyangjari.Tests
             ((Component)TopView()).GetComponentsInChildren<UnityEngine.Localization.Components.LocalizeStringEvent>()
             .Any(e => e.StringReference.TableEntryReference.Key == key && e.gameObject.activeInHierarchy);
 
+        float RuleCardsAlpha => ((Component)TopView()).transform.Find("Middle/RuleCards").GetComponent<CanvasGroup>().alpha;
+        bool DimOn => ((Component)TopView()).transform.Find("Tutorial/Dim/Top").gameObject.activeInHierarchy;
+        bool ToolsOn => ((Component)TopView()).transform.Find("Tools").gameObject.activeInHierarchy;
+
+        // After a step: the praise (dim lifted), then the next step starts by itself.
+        async UniTask NextStep(int done)
+        {
+            await WaitFor(() => Shows($"tut{done}_good") && !DimOn, $"praise {done}, dim lifted");
+            Assert.IsFalse(ToolsOn, "no item UI before the item step");
+            await WaitFor(() => Shows($"tut{done + 1}_rule"), $"step {done + 1} on its own");
+        }
+
         // Plays the lesson board as shown: step cells only, then the remaining cats. Ends on the "규칙을 다 배웠어요" card.
         async UniTask SolveTutorial()
         {
-            await WaitFor(() => TopView() is IPuzzleScreenView && Shows("tut_s1"), "step 1");
+            await WaitFor(() => TopView() is IPuzzleScreenView && Shows("tut1_rule") && Shows("tut1_do"), "step 1: rule on top, what to do below");
             await Seconds(.3f); // the slide-in moves the board under the pointer
+            Assert.AreEqual(0f, RuleCardsAlpha, "the bubbles tell the rules: no rule cards");
+            Assert.IsFalse(ToolsOn, "no item UI before the item step");
+            Assert.IsTrue(DimOn, "dark except the step's cells");
             var board = PuzzleBoard.Board;
             await DoubleTapCell(5).ToUniTask();
             Assert.AreEqual(Mark.Empty, board.Marks[5], "only the step's cells react");
             await DoubleTapCell(Tutorial.FirstCat).ToUniTask();
-            await WaitFor(() => Shows("tut_s2"), "step 2");
+            await NextStep(1);
             await DoubleTapCell(Tutorial.LineCells[0]).ToUniTask(); // a quick double tap on an X step: the X stays, no cat, no red X
             Assert.AreEqual(Mark.X, board.Marks[Tutorial.LineCells[0]]);
             await Seconds(.35f);
@@ -1267,9 +1282,13 @@ namespace Nyangjari.Tests
                 await TapCell(c).ToUniTask();
                 await Seconds(.35f); // no double tap
             }
-            await WaitFor(() => Shows("tut_s3"), "step 3");
+            await NextStep(2);
             await DragCells(Tutorial.TouchCells).ToUniTask();
-            await WaitFor(() => Shows("tut_s4"), "step 4: the board is free");
+            await NextStep(3);
+            Assert.IsFalse(DimOn, "step 4: no dim");
+            Assert.IsTrue(ToolsOn, "step 4 brings the tools in");
+            Assert.IsFalse(((Component)TopView()).transform.Find("Tools").GetComponentsInChildren<Transform>().Any(t => t.name == "Badge" || t.name == "Play"),
+                "no hint counts or ▶ in the lesson");
             foreach (var c in board.Level.solution.Where(c => board.Marks[c] != Mark.Cat).ToArray()) await DoubleTapCell(c).ToUniTask();
             await WaitFor(() => TopView() is IMessagePopupView && HasKey("tut_done_title"), "done card");
         }
@@ -1288,7 +1307,9 @@ namespace Nyangjari.Tests
             await WaitFor(() => Navigator.PopupCount == 0 && game.Play.Mode == GameMode.Main, "level 1 in place");
             Assert.AreEqual(1, game.Play.Index);
             Assert.AreEqual(2, Navigator.ScreenCount, "Lobby + Puzzle");
-            Assert.IsFalse(Shows("tut_s4"), "no lesson banner on a real level");
+            Assert.IsFalse(Shows("tut4_rule"), "no lesson bubble on a real level");
+            Assert.AreEqual(1f, RuleCardsAlpha, "the rule cards are back");
+            Assert.IsTrue(ToolsOn);
 
             // Relaunch: no tutorial any more.
             await Boot(keepSave: true).ToUniTask();

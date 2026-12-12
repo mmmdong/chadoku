@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Coffee.UIExtensions;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
@@ -8,6 +9,7 @@ using StatefulUI.Runtime.Core;
 using StatefulUISupport.Scripts.Components;
 using UIFramework;
 using UnityEngine;
+using UnityEngine.Localization.Components;
 using UnityEngine.UI;
 
 namespace Nyangjari.App
@@ -30,6 +32,14 @@ namespace Nyangjari.App
         [SerializeField] Color ruleBrokenColor = new Color(1f, .62f, .58f);
         // Tutorial (inactive, last children of the screen root): the paw, its pivot on the touching toe, and the press ripple.
         [SerializeField] RectTransform paw, ring;
+        // Tutorial overlay (inactive outside the lesson): the dim = four rects around the board (dimEdges) plus a shade on every board
+        // cell that is not lit (shade = template, parented to the cell so it always fits), the top speech bubble (mascot + rule) laid
+        // over the rule cards, and the bottom bubble (what to do) over the tools.
+        [SerializeField] GameObject tutorial;
+        [SerializeField] RectTransform[] dimEdges; // top, bottom, left, right
+        [SerializeField] Image shade, bubbleIcon;
+        [SerializeField] RectTransform topBubble, bottomBubble;
+        [SerializeField] LocalizeStringEvent topText, bottomText;
 
         readonly List<Image> regionIcons = new List<Image>();
         readonly List<GameObject> floats = new List<GameObject>(); // "완성!" labels still in the air
@@ -149,19 +159,117 @@ namespace Nyangjari.App
 
         public void ShowToast(Sprite icon, string key, params object[] args) => toast.Show(icon, key, args);
 
-        public void SetTutorialStep(int step, int total, Rule rule)
+        // The rule cards and the region row: the lesson's top bubble tells the rules instead.
+        Transform RuleRow => stateful.GetImage(ImageRole.RuleLine).Image.transform.parent;
+        Transform RegionRow => stateful.GetImage(ImageRole.RegionIcon).Image.transform.parent;
+
+        // The tool row (undo + the three hints).
+        GameObject Tools => stateful.GetButton(ButtonRole.Undo).Button.transform.parent.gameObject;
+
+        public void ShowTools(bool on) => Tools.SetActive(on);
+
+        public void SetTutorialMode(bool on)
         {
-            stateful.Label(TextRole.SizeLabel).SetKey("tut_step", step, total); // 연습 {0}/{1}
-            for (var i = 0; i < RuleCards.Length; i++)
+            tutorial.SetActive(on);
+            ShowTools(!on); // the lesson brings the tools in with its hint step
+            foreach (var row in new[] { RuleRow, RegionRow })
             {
-                var card = stateful.GetImage(RuleCards[i]).Image.transform;
-                var group = card.TryGetComponent<CanvasGroup>(out var g) ? g : card.gameObject.AddComponent<CanvasGroup>(); // not ??: Unity's fake null
-                var lit = rule == Rule.None || (int)rule == i;
-                group.alpha = lit ? 1f : .35f;
-                card.DOKill();
-                card.localScale = Vector3.one;
-                if (lit && rule != Rule.None && !IdleMotion.Still)
-                    card.DOScale(1.06f, .5f).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo).SetUpdate(true).SetLink(card.gameObject);
+                var group = row.TryGetComponent<CanvasGroup>(out var g) ? g : row.gameObject.AddComponent<CanvasGroup>(); // not ??: Unity's fake null
+                group.alpha = on ? 0f : 1f; // hidden, not inactive: the board keeps its place in the layout
+            }
+            Spotlight(null); // also takes the shades off the cells, which the next level reuses
+            if (on) Say(null, null, null);
+        }
+
+        public void SetTutorialStep(int step, int total) => stateful.Label(TextRole.SizeLabel).SetKey("tut_step", step, total); // 연습 {0}/{1}
+
+        public void Say(Sprite icon, string topKey, string bottomKey)
+        {
+            Show(topBubble, topKey, topText);
+            Show(bottomBubble, bottomKey, bottomText);
+            if (icon != null) bubbleIcon.sprite = icon;
+            Fit();
+        }
+
+        void Show(RectTransform bubble, string key, LocalizeStringEvent text)
+        {
+            bubble.gameObject.SetActive(key != null);
+            if (key == null) return;
+            text.SetKey(key);
+            bubble.DOKill(true);
+            bubble.localScale = Vector3.one;
+            if (!IdleMotion.Still) bubble.DOPunchScale(Vector3.one * .06f, .35f, 6).SetUpdate(true).SetLink(bubble.gameObject);
+        }
+
+        readonly List<Image> shades = new List<Image>(); // index = cell
+
+        public void Spotlight(IReadOnlyList<int> cells)
+        {
+            foreach (var edge in dimEdges) edge.gameObject.SetActive(cells != null);
+            var count = cells == null ? 0 : board.Board.Grid.Cells;
+            while (shades.Count < count)
+            {
+                var s = Instantiate(shade, board.Fill(shades.Count).rectTransform, false);
+                var rt = s.rectTransform;
+                rt.anchorMin = Vector2.zero;
+                rt.anchorMax = Vector2.one;
+                rt.offsetMin = rt.offsetMax = Vector2.zero;
+                shades.Add(s);
+            }
+            for (var i = 0; i < shades.Count; i++)
+                shades[i].gameObject.SetActive(i < count && !cells.Contains(i));
+            Fit();
+        }
+
+        // Re-fitted every frame while the lesson shows: the layout under it can change (safe area, rotation, the captures' two sizes).
+        void LateUpdate()
+        {
+            if (tutorial.activeSelf) Fit();
+        }
+
+        // The dim's four rects around the cells (the board frame is dimmed too), and the top bubble from the rule cards' top edge down
+        // to just above the board frame (2400 has a shelf above).
+        void Fit()
+        {
+            var screen = ((RectTransform)tutorial.transform).rect;
+            var topLeft = Local(board.Fill(0).rectTransform, 1);
+            var bottomRight = Local(board.Fill(board.Board.Grid.Cells - 1).rectTransform, 3);
+            if (dimEdges[0].gameObject.activeSelf)
+            {
+                Place(dimEdges[0], screen.xMin, topLeft.y, screen.xMax, screen.yMax);
+                Place(dimEdges[1], screen.xMin, screen.yMin, screen.xMax, bottomRight.y);
+                Place(dimEdges[2], screen.xMin, bottomRight.y, topLeft.x, topLeft.y);
+                Place(dimEdges[3], bottomRight.x, bottomRight.y, screen.xMax, topLeft.y);
+            }
+            if (!topBubble.gameObject.activeSelf) return;
+            var top = Local((RectTransform)RuleRow, 1).y;
+            var bottom = topLeft.y + 40f;
+            topBubble.localPosition = new Vector3(0f, (top + bottom) / 2f);
+            topBubble.sizeDelta = new Vector2(topBubble.sizeDelta.x, top - bottom);
+        }
+
+        static void Place(RectTransform rt, float xMin, float yMin, float xMax, float yMax)
+        {
+            rt.localPosition = new Vector3((xMin + xMax) / 2f, (yMin + yMax) / 2f);
+            rt.sizeDelta = new Vector2(xMax - xMin, yMax - yMin);
+        }
+
+        // A corner of target in the tutorial root's space: 0 bottom-left, 1 top-left, 2 top-right, 3 bottom-right (GetWorldCorners order).
+        Vector3 Local(RectTransform target, int corner)
+        {
+            target.GetWorldCorners(corners);
+            return tutorial.transform.InverseTransformPoint(corners[corner]);
+        }
+
+        readonly Vector3[] corners = new Vector3[4];
+
+        public void HideHintBadges()
+        {
+            foreach (var role in HintButtons)
+            {
+                var button = stateful.GetButton(role).Button.transform;
+                button.Find("Badge").gameObject.SetActive(false);
+                button.Find("Play").gameObject.SetActive(false);
             }
         }
 

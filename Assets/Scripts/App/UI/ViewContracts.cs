@@ -56,9 +56,19 @@ namespace Nyangjari.App
         void ClearFloats();
         /// <summary>Shakes and red-tints the rule card a wrong cat broke.</summary>
         void ShakeRule(Nyangjari.Core.Rule rule);
-        /// <summary>Tutorial: "연습 {step}/{total}" in place of the size line; <paramref name="rule"/>'s card pulses and the others fade
-        /// (None = every card plain).</summary>
-        void SetTutorialStep(int step, int total, Nyangjari.Core.Rule rule);
+        /// <summary>The lesson overlay on (rule cards and region row hidden; dim, bubbles and OK reset) or off (back to a normal level).</summary>
+        void SetTutorialMode(bool on);
+        /// <summary>Tutorial: "연습 {step}/{total}" in place of the size line.</summary>
+        void SetTutorialStep(int step, int total);
+        /// <summary>Tutorial bubbles: the mascot (<paramref name="icon"/>, null keeps it) and the rule on top, what to do at the bottom over the
+        /// tools; a null key hides that bubble.</summary>
+        void Say(Sprite icon, string topKey, string bottomKey);
+        /// <summary>Tutorial: darkens the screen except these board cells; null takes the dim away.</summary>
+        void Spotlight(IReadOnlyList<int> cells);
+        /// <summary>Tutorial: the tool buttons without their count badges and orange ▶ (the lesson's hints are free).</summary>
+        void HideHintBadges();
+        /// <summary>The tool row; the tutorial hides it (SetTutorialMode) until its hint step.</summary>
+        void ShowTools(bool on);
         /// <summary>Tutorial: the paw shows <paramref name="gesture"/> on <paramref name="cells"/> (drag = along them), looping; null hides it.</summary>
         void Point(IReadOnlyList<int> cells, PawGesture gesture);
         /// <summary>Idle nudge: wiggles that tool button.</summary>

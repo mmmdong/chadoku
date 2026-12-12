@@ -8,11 +8,11 @@ puzzle_level,레벨 {0},Level {0},レベル{0}
 puzzle_hard,어려움,Hard,ハード
 puzzle_size,{0}×{0} · 고양이 {1}마리,{0}×{0} · {1} cats,{0}×{0} · ネコ{1}匹
 puzzle_size_k2,{0}×{0} · 고양이 {2}마리씩,{0}×{0} · {2} cats each,{0}×{0} · ネコ{2}匹ずつ
-rule_line,가로·세로줄마다 1마리,1 cat per row and column,たて・よこの列ごとに1匹
-rule_line_k2,가로·세로줄마다 2마리,2 cats per row and column,たて・よこの列ごとに2匹
-rule_region,색 구역마다 1마리,1 cat per colour region,色のエリアごとに1匹
-rule_region_k2,색 구역마다 2마리,2 cats per colour region,色のエリアごとに2匹
-rule_touch,대각선으로도 닿으면 안 돼요,"Cats never touch, not even diagonally",ななめでも となり合わない
+rule_line,한 줄에 한 마리씩,One cat in every line,1れつに 1ぴきずつ
+rule_line_k2,한 줄에 두 마리씩,Two cats in every line,1れつに 2ひきずつ
+rule_region,같은 색 방에 한 마리씩,One cat in every color room,おなじ いろの へやに 1ぴき
+rule_region_k2,같은 색 방에 두 마리씩,Two cats in every color room,おなじ いろの へやに 2ひき
+rule_touch,고양이끼리 붙으면 안 돼요,"Cats can't touch, not even corners",ネコどうし くっつかない
 fx_clear,완성!,Clear!,クリア!
 toast_half,절반 왔어요!,Halfway there!,あと半分!
 toast_wrong,여기는 고양이 자리가 아니에요,This isn't a cat spot,ここはネコの場所じゃないよ
@@ -52,19 +52,19 @@ msg_think_title,생각 힌트,Think Hint,考えるヒント
 msg_think_body,다음에 풀 수 있는 단계와 그 이유를 알려줘요.,See the next logical step and why it works.,次に解ける手順とその理由を教えます。
 msg_thinknone_title,논리 단계가 없어요,No Logical Step,論理的な手順がありません
 msg_thinknone_body,지금은 논리로 이어갈 수 있는 단계가 없어요. 힌트는 사용되지 않았어요.,There is no logical step to follow right now. No hint was used.,今は論理で進められる手順がありません。ヒントは消費されていません。
-think_T1,{0} 고양이 바로 옆이나 같은 줄·구역에는 다른 고양이가 올 수 없어요.,"No other cat can go next to the cat in {0}, or in its row, column or region.",{0}のネコのとなりや 同じ行・列・エリアには ほかのネコは置けません。
-think_T2,{0}에 자리가 하나만 남았어요. 거기에 고양이가 있어요!,Only one spot is left in {0}. The cat must go there!,{0}に空きが1つだけです。そこにネコがいます!
-think_T3,{0}의 후보가 모두 {1}에 있어요. {1}의 나머지 칸은 비어 있어요.,All spots of {0} are in {1}. The rest of {1} is empty.,{0}の候補はすべて{1}にあります。{1}のほかのマスは空きです。
-think_T4,여기에 고양이를 두면 {0}에 놓을 자리가 없어져요.,A cat here would leave {0} with no room.,ここにネコを置くと {0}に置く場所がなくなります。
-think_T5,{0}의 후보가 모두 {1}에 있어요. {1}의 다른 칸은 비어요.,All spots of {0} are in {1}. The rest of {1} is empty.,{0}の候補はすべて{1}にあります。{1}のほかのマスは空きです。
-think_T6,여기에 고양이를 두면 {0}에서 모순이 생겨요. 그러니 여기는 비어 있어요.,A cat here leads to a contradiction in {0}. So this cell is empty.,ここにネコを置くと {0}で矛盾します。だからここは空きです。
-unit_row,{0}번째 가로줄,row {0},{0}行目
-unit_rows,{0}번째 가로줄,rows {0},{0}行目
-unit_col,{0}번째 세로줄,column {0},{0}列目
-unit_cols,{0}번째 세로줄,columns {0},{0}列目
-unit_region,{0} 구역,the {0} region,{0}のエリア
-unit_regions,{0} 구역,the {0} regions,{0}のエリア
-unit_sep,·," & ",・
+think_T1,"{0} 고양이의 옆 칸, 같은 줄, 같은 방에는 다른 고양이가 올 수 없어요.","No other cat can go next to the cat in {0}, or in its lines or its room.",{0}の ネコの となりと、おなじ れつ・へやには ほかの ネコは おけないよ。
+think_T2,{0}에 빈자리가 딱 하나 남았어요. 고양이는 바로 거기 있어요!,{0} has just one empty spot left. The cat is there!,{0}に あいている マスが 1つだけ! ネコは そこに いるよ。
+think_T3,{0}의 고양이는 꼭 {1} 안에 있어요. 그래서 {1}의 다른 칸은 비어 있어요.,The cat of {0} must be in {1}. So the rest of {1} is empty.,{0}の ネコは かならず {1}の なか。だから {1}の ほかの マスは からっぽ。
+think_T4,여기에 고양이를 놓으면 {0}에 고양이가 들어갈 자리가 없어져요.,A cat here would leave no spot for the cat of {0}.,ここに ネコを おくと、{0}に ネコの ばしょが なくなっちゃう。
+think_T5,{0}의 고양이는 꼭 {1} 안에 있어요. 그래서 {1}의 다른 칸은 비어 있어요.,The cats of {0} must be in {1}. So the rest of {1} is empty.,{0}の ネコは かならず {1}の なか。だから {1}の ほかの マスは からっぽ。
+think_T6,여기에 고양이를 놓으면 {0}에서 규칙이 깨져요. 그래서 여기는 비어 있어요.,A cat here would break a rule in {0}. So this spot is empty.,ここに ネコを おくと {0}で ルールが こわれちゃう。だから ここは からっぽ。
+unit_row,위에서 {0}번째 줄,row {0} from the top,うえから {0}ばんめの れつ
+unit_rows,위에서 {0}번째 줄,rows {0} from the top,うえから {0}ばんめの れつ
+unit_col,왼쪽에서 {0}번째 줄,column {0} from the left,ひだりから {0}ばんめの れつ
+unit_cols,왼쪽에서 {0}번째 줄,columns {0} from the left,ひだりから {0}ばんめの れつ
+unit_region,{0} 방,the {0} room,{0}の へや
+unit_regions,{0} 방,the {0} rooms,{0}の へや
+unit_sep,·, & ,・
 color_n0,파랑,blue,青
 color_n1,살구,peach,ピーチ
 color_n2,민트,mint,ミント
@@ -213,10 +213,10 @@ event_done_title,이벤트 완주!,Event Complete!,イベント クリア!
 event_done_cat,한정 고양이를 얻었어요! {0},A limited cat joined you: {0}!,限定ネコ「{0}」が仲間になりました!
 event_done_coins,이미 가진 고양이라서 {0}코인을 받았어요!,You already own the cat. Here are {0} coins!,すでに持っているネコなので{0}コインをもらいました!
 twocat_title,두 마리 모드 {0}/{1},Two Cats {0}/{1},2匹モード {0}/{1}
-twocat_rules,"줄·열·구역마다 고양이 2마리
-서로 닿으면 안 돼요","Two cats in every row, column and region,
-and they must not touch","行・列・エリアごとにネコ2匹
-たがいに触れてはいけません"
+twocat_rules,"한 줄에, 같은 색 방에 고양이 두 마리씩
+고양이끼리 붙으면 안 돼요","Two cats in every line and every color room,
+and cats never touch","1れつと おなじ いろの へやに ネコ 2ひき
+ネコどうし くっつかない"
 tile_number,{0},{0},{0}
 settings_title,설정,Settings,設定
 settings_language,언어,Language,言語
@@ -227,13 +227,18 @@ settings_notifications,알림,Notifications,通知
 settings_sound,소리,Sound,サウンド
 puzzle_tutorial,규칙 배우기,How to Play,あそびかた
 tut_step,연습 {0}/{1},Practice {0}/{1},れんしゅう {0}/{1}
-tut_s1,혼자인 칸을 두 번 탭해서 고양이를 놓아요,Double-tap the lone square to place a cat,ひとりぼっちのマスを2回タップしてネコを置こう
-tut_s2,같은 줄엔 1마리뿐! 탭해서 X로 표시해요,One cat per line! Tap to mark these X,同じ列には1匹だけ!タップでXをつけよう
-tut_s3,옆 칸엔 못 와요! 쓸어서 한 번에 X 표시,No cats next to it! Swipe to mark X,となりには来られない!なぞってXをつけよう
-tut_s4,이제 남은 고양이 3마리를 직접 찾아봐요!,Now find the other 3 cats yourself!,残りのネコ3匹を自分で見つけよう!
-tut_good,잘했어요!,Well done!,よくできました!
-tut_done_title,규칙을 다 배웠어요!,You've Got the Rules!,ルールはバッチリ!
-tut_done_body,"줄마다, 색 구역마다 고양이 1마리. 서로 닿지 않게! 이제 진짜 퍼즐을 풀어 봐요.","One cat per row, column and colour region, never touching. Now try a real puzzle!",行・列・色のエリアごとにネコ1匹、くっつけないで!さあ本番のパズルに挑戦しよう。
+tut1_rule,같은 색 방에는 고양이가 <color=#E8692E><nobr>딱 한 마리</nobr></color>만 살아요.,Each color room has <color=#E8692E><nobr>just one</nobr></color> cat.,おなじ いろの へやには ネコが <color=#E8692E><nobr>1ぴきだけ</nobr></color> すむよ。
+tut1_do,반짝이는 칸을 <color=#E8692E><nobr>톡톡 두 번</nobr></color> 눌러 주세요!,Tap the shiny square <color=#E8692E><nobr>two times</nobr></color>!,ひかっている マスを <color=#E8692E><nobr>2かい</nobr></color> タップしてね!
+tut1_good,잘했어요! 이 방은 한 칸뿐이라 고양이 자리가 바로 여기예요.,"Great! This room has only one square, so the cat lives here.",すごい! この へやは 1マスだけ。だから ネコは ここだね。
+tut2_rule,"<color=#E8692E><nobr>옆으로 한 줄</nobr></color>, <color=#E8692E><nobr>위아래로 한 줄</nobr></color>에도 고양이는 딱 한 마리예요.","Every line, <color=#E8692E><nobr>side to side</nobr></color> and <color=#E8692E><nobr>up and down</nobr></color>, has just one cat.",<color=#E8692E><nobr>よこの れつ</nobr></color>にも <color=#E8692E><nobr>たての れつ</nobr></color>にも ネコは 1ぴきだけ。
+tut2_do,빈 칸을 <color=#E8692E><nobr>한 번씩</nobr></color> 눌러서 X를 그려요.,Tap each empty square <color=#E8692E><nobr>once</nobr></color> to draw an X.,あいている マスを <color=#E8692E><nobr>1かい</nobr></color> タップして Xを かこう。
+tut2_good,잘했어요! X는 '여기엔 고양이가 없어요' 표시예요.,Great! An X means 'no cat here'.,すごい! Xは「ここに ネコは いないよ」の しるし。
+tut3_rule,고양이끼리는 <color=#E8692E><nobr>딱 붙으면</nobr></color> 안 돼요. <color=#E8692E><nobr>모서리</nobr></color>가 닿아도 안 돼요!,Cats can't <color=#E8692E><nobr>touch</nobr></color>. Not even at the <color=#E8692E><nobr>corners</nobr></color>!,ネコどうしは <color=#E8692E><nobr>くっついちゃ</nobr></color> ダメ。<color=#E8692E><nobr>かど</nobr></color>が ふれても ダメ!
+tut3_do,고양이 옆 칸들을 손가락으로 <color=#E8692E><nobr>쭉 그어</nobr></color> 주세요.,<color=#E8692E><nobr>Swipe</nobr></color> your finger over the squares next to the cat.,ネコの となりの マスを ゆびで <color=#E8692E><nobr>すーっと なぞってね</nobr></color>。
+tut3_good,잘했어요! 이제 규칙 세 가지를 다 알았어요.,Great! Now you know all three rules.,すごい! これで ルールを 3つ ぜんぶ おぼえたね。
+tut4_rule,이제 혼자 해 봐요! 남은 고양이 <color=#E8692E><nobr>세 마리</nobr></color>를 찾아 주세요. 모르겠으면 <color=#E8692E><nobr>전구</nobr></color>를 눌러요.,Now try it yourself! Find the other <color=#E8692E><nobr>3 cats</nobr></color>. Stuck? Tap the <color=#E8692E><nobr>light bulb</nobr></color>.,こんどは ひとりで! のこりの ネコ <color=#E8692E><nobr>3びき</nobr></color>を みつけてね。こまったら <color=#E8692E><nobr>でんきゅう</nobr></color>を タップ。
+tut_done_title,규칙을 다 배웠어요!,You Know the Rules!,ルールを おぼえたね!
+tut_done_body,"한 줄에 한 마리, 같은 색 방에 한 마리. 고양이끼리는 붙으면 안 돼요. 이제 진짜 퍼즐을 풀어 봐요!","One cat in every line and every color room, and cats never touch. Now try a real puzzle!",1れつに 1ぴき、おなじ いろの へやに 1ぴき。ネコどうしは くっつかない! さあ ほんばんの パズルだよ。
 settings_tutorial,규칙 다시 배우기,Replay Tutorial,あそびかたをもう一度
 notif_daily_title,오늘의 데일리 퍼즐,Today's Daily Puzzle,今日のデイリーパズル
 notif_daily_body,새 데일리 퍼즐이 기다리고 있어요. 냥이들이 보고 싶대요!,A new daily puzzle is waiting. The cats miss you!,新しいデイリーパズルが待っています。ネコたちが会いたがっています!

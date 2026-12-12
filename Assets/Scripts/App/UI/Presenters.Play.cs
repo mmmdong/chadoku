@@ -18,8 +18,6 @@ namespace Nyangjari.App
         readonly IRewardGate gate;
         Board board;
         bool hard;
-        // Tutorial: the step's instruction banner key; null otherwise. A Think reason replaces it until the next move.
-        string banner;
         bool guided; // tutorial steps 1-3: tools and undo are off, only the step's cells react
         double lastInput; // realtime of the last board move or tool tap: the idle nudge counts from it
         int playDate; // the day the level was loaded: an event level started before the weekly rollover still credits its own week
@@ -84,23 +82,29 @@ namespace Nyangjari.App
             SaveStore.Save(game.Save);
         }
 
-        // The lesson (Tutorial.Level): each step lights its rule card, shows the paw on its cells, lets only those react and waits
-        // until they hold the step's mark. Then the board is the player's; solving it ends in ClearAsync.
+        // The lesson (Tutorial.Level), for players from 5 years old. Each step: the mascot tells the rule (top bubble), the bottom bubble
+        // says what to do, the screen goes dark except the cells the rule is about, the paw shows the move on the cells to touch and only
+        // those react. Done: the dim lifts, the mascot praises and says why, and after PraiseSeconds the next step starts by itself.
+        // Then the board is the player's; solving it ends in ClearAsync.
+        const float PraiseSeconds = 2.5f;
+
         async UniTaskVoid TutorialAsync()
         {
+            var cat = Tutorial.FirstCat;
             var steps = new[]
             {
-                (Rule.Region, "tut_s1", PawGesture.DoubleTap, new[] { Tutorial.FirstCat }, Mark.Cat),
-                (Rule.Line, "tut_s2", PawGesture.Tap, Tutorial.LineCells, Mark.X),
-                (Rule.Touch, "tut_s3", PawGesture.Drag, Tutorial.TouchCells, Mark.X),
+                (key: "tut1", lit: new[] { cat }, gesture: PawGesture.DoubleTap, cells: new[] { cat }, goal: Mark.Cat),
+                ("tut2", Tutorial.LineCells.Append(cat).ToArray(), PawGesture.Tap, Tutorial.LineCells, Mark.X),
+                ("tut3", board.Grid.Neighbours(cat).Append(cat).ToArray(), PawGesture.Drag, Tutorial.TouchCells, Mark.X),
             };
             guided = true;
             await UniTask.Yield(Ct); // the board is laid out
             for (var i = 0; i < steps.Length; i++)
             {
-                var (rule, key, gesture, cells, goal) = steps[i];
-                view.SetTutorialStep(i + 1, steps.Length + 1, rule);
-                view.SetThinkBanner(banner = key);
+                var (key, lit, gesture, cells, goal) = steps[i];
+                view.SetTutorialStep(i + 1, steps.Length + 1);
+                view.Say(game.Config.mascotThink, key + "_rule", key + "_do");
+                view.Spotlight(lit);
                 view.Board.Only = cells;
                 view.Board.TapsOnly = goal == Mark.X;
                 for (int[] left; (left = cells.Where(c => board.Marks[c] != goal).ToArray()).Length > 0;)
@@ -111,18 +115,20 @@ namespace Nyangjari.App
                 }
                 view.Point(null, gesture);
                 view.Board.ClearHighlight();
-                view.Board.Only = Array.Empty<int>(); // nothing reacts during the praise (a double tap would take the first cat back)
-                // Praise where the eyes are (the banner; a toast would cover the next rule card), with a wave over the step's cells.
-                view.SetThinkBanner(banner = "tut_good");
+                view.Board.Only = Array.Empty<int>(); // nothing reacts while the praise is read (a double tap would take the first cat back)
+                view.Spotlight(null);
                 view.Board.Wave(cells, cells[0]);
-                await UniTask.Delay(TimeSpan.FromSeconds(.8), DelayType.Realtime, cancellationToken: Ct);
+                view.Say(game.Config.mascotCheer, key + "_good", null);
+                await UniTask.Delay(TimeSpan.FromSeconds(PraiseSeconds), DelayType.Realtime, cancellationToken: Ct);
             }
             view.Board.Only = null;
             view.Board.TapsOnly = false;
-            view.SetTutorialStep(steps.Length + 1, steps.Length + 1, Rule.None);
-            view.SetThinkBanner(banner = "tut_s4");
+            view.SetTutorialStep(steps.Length + 1, steps.Length + 1);
+            view.Say(game.Config.mascotThink, "tut4_rule", null);
+            view.ShowTools(true); // the item step: the tools appear (hints are free here) and the think hint wiggles
             board.AutoX = game.Save.autoX;
             guided = false;
+            view.Nudge(HintKind.Think);
         }
 
         // T6 only where the level allows it: two-cat levels and main level 151+.
@@ -130,6 +136,11 @@ namespace Nyangjari.App
 
         void RefreshHints()
         {
+            if (InTutorial)
+            {
+                view.HideHintBadges(); // the lesson's hints are free: no counts, no ▶
+                return;
+            }
             var save = game.Save;
             view.SetHintBadges(FreeHints.Remaining(save, Meta.ToInt(Game.Clock()), game.Config.tuning) + save.xHintStock, save.catHintStock, save.thinkHintStock);
         }
@@ -217,7 +228,6 @@ namespace Nyangjari.App
             // The lesson can't be lost and starts with hand-placed X's: no hearts to run out of, auto-X only once it lets go.
             board = new Board(level, InTutorial ? 99 : game.Config.tuning.maxHearts) { AutoX = !InTutorial && game.Save.autoX };
             hard = level.tier == 2; // the main sawtooth's ×10 slots (G1); other packs are all tier 0
-            banner = null;
             var resume = InTutorial ? null : Resumes.Find(game.Save, level.id);
             if (resume != null && !board.Restore(resume.marks, resume.hearts, resume.mistakes))
             {
@@ -234,6 +244,7 @@ namespace Nyangjari.App
             var (titleKey, titleArgs) = PlayTitle(play);
             view.SetLevel(titleKey, titleArgs, hard);
             view.SetSize(level.size, level.k);
+            view.SetTutorialMode(InTutorial);
             RefreshHints();
             RefreshHud();
             lastInput = Time.realtimeSinceStartupAsDouble;
@@ -282,7 +293,7 @@ namespace Nyangjari.App
             var cat = config.catSprites[Math.Max(0, game.Save.selectedSkin)];
             view.Board.Render(board, palette, config.icons.xMark, cat);
             view.SetRegions(palette.Take(board.Grid.Units.Length - 2 * board.Grid.N).ToArray(), cat);
-            view.SetThinkBanner(banner);
+            view.SetThinkBanner(null);
             started = Time.realtimeSinceStartupAsDouble;
             halfToast = board.Marks.Count(m => m == Mark.Cat) * 2 >= board.Grid.N * board.Grid.K; // a resumed board may be past it
             hintsUsed = 0;
@@ -293,7 +304,7 @@ namespace Nyangjari.App
         {
             view.Board.RefreshCells(r.Changed);
             view.Board.ClearHighlight(); // a Think hint lasts until the next move
-            view.SetThinkBanner(banner);
+            view.SetThinkBanner(null);
             var save = game.Save;
             var config = game.Config;
             if (r.HeartLost)
@@ -417,7 +428,7 @@ namespace Nyangjari.App
             var firstRun = !game.Save.tutorialDone;
             game.Save.tutorialDone = true;
             game.Commit();
-            view.SetThinkBanner(banner = null);
+            view.Say(null, null, null);
             var celebration = view.Board.Celebrate(game.Config.clearDelay);
             await UniTask.WaitWhile(() => celebration.IsActive(), cancellationToken: Ct);
             view.ClearFloats();

@@ -173,25 +173,26 @@ namespace Nyangjari.Tests
                     Container.Resolve<Game>().Save.colorblind = false;
                     while (Navigator.ScreenCount > 1) yield return Navigator.PopAsync().ToCoroutine();
 
-                    // The lesson board, one shot per step (the paw rests on its first cell under IdleMotion.Still).
+                    // The lesson board: each step dark except its cells (paw resting on the first under IdleMotion.Still), one praise; steps move on by themselves.
                     var game = Container.Resolve<Game>();
                     game.Play = new PlayRequest(GameMode.Tutorial, 1);
                     yield return Navigator.PushAsync<IPuzzleScreenView>().ToCoroutine();
                     yield return new WaitForSecondsRealtime(.4f);
                     yield return Snap(cam, root, lang, "Tutorial1");
                     yield return DoubleTapCell(Tutorial.FirstCat);
-                    yield return new WaitForSecondsRealtime(1.2f);
-                    yield return Snap(cam, root, lang, "Tutorial2");
+                    yield return Snap(cam, root, lang, "TutorialGood", .3f);
+                    yield return new WaitForSecondsRealtime(3f); // the praise, then step 2
+                    yield return Snap(cam, root, lang, "Tutorial2", .1f);
                     foreach (var c in Tutorial.LineCells)
                     {
                         yield return TapCell(c);
                         yield return new WaitForSecondsRealtime(.35f);
                     }
-                    yield return new WaitForSecondsRealtime(1.2f);
-                    yield return Snap(cam, root, lang, "Tutorial3");
+                    yield return new WaitForSecondsRealtime(3f);
+                    yield return Snap(cam, root, lang, "Tutorial3", .1f);
                     yield return DragCells(Tutorial.TouchCells);
-                    yield return new WaitForSecondsRealtime(1.2f);
-                    yield return Snap(cam, root, lang, "Tutorial4");
+                    yield return new WaitForSecondsRealtime(3f);
+                    yield return Snap(cam, root, lang, "Tutorial4", .1f);
                     while (Navigator.ScreenCount > 1) yield return Navigator.PopAsync().ToCoroutine();
 
                     // In-game feedback (auto-X on): the half-way toast with "완성!" units and full region icons, then a cat breaking
@@ -241,6 +242,7 @@ namespace Nyangjari.Tests
                 var rt = new RenderTexture(size.x, size.y, 24);
                 cam.targetTexture = rt;
                 yield return null; // canvas and safe area re-layout at the new size
+                yield return null; // children of re-laid-out parents (the tutorial's stencil holes on the cells) rebuild a frame later
                 yield return new WaitForEndOfFrame();
                 if (overflows != null) FindOverflows($"{name} {lang} {size.x}x{size.y}");
                 else WritePng(rt, Path.Combine(root, $"{size.x}x{size.y}", lang, name + ".png"));

@@ -163,28 +163,28 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39048689700873
-    m_Localized: No other cat can go next to the cat in {0}, or in its row, column
-      or region.
+    m_Localized: No other cat can go next to the cat in {0}, or in its lines or its
+      room.
     m_Metadata:
       m_Items: []
   - m_Id: 39048689700874
-    m_Localized: Only one spot is left in {0}. The cat must go there!
+    m_Localized: '{0} has just one empty spot left. The cat is there!'
     m_Metadata:
       m_Items: []
   - m_Id: 39048689700875
-    m_Localized: All spots of {0} are in {1}. The rest of {1} is empty.
+    m_Localized: The cat of {0} must be in {1}. So the rest of {1} is empty.
     m_Metadata:
       m_Items: []
   - m_Id: 39048689700876
-    m_Localized: A cat here would leave {0} with no room.
+    m_Localized: A cat here would leave no spot for the cat of {0}.
     m_Metadata:
       m_Items: []
   - m_Id: 39048689700877
-    m_Localized: All spots of {0} are in {1}. The rest of {1} is empty.
+    m_Localized: The cats of {0} must be in {1}. So the rest of {1} is empty.
     m_Metadata:
       m_Items: []
   - m_Id: 39048689700878
-    m_Localized: A cat here leads to a contradiction in {0}. So this cell is empty.
+    m_Localized: A cat here would break a rule in {0}. So this spot is empty.
     m_Metadata:
       m_Items: []
   - m_Id: 48332831936512
@@ -680,10 +680,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 55543633235997
-    m_Localized: 'Two cats in every row, column and region,
+    m_Localized: 'Two cats in every line and every color room,
 
-      and they must
-      not touch'
+      and cats never
+      touch'
     m_Metadata:
       m_Items: []
   - m_Id: 55543633235998
@@ -735,23 +735,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 181963667755008
-    m_Localized: 1 cat per row and column
+    m_Localized: One cat in every line
     m_Metadata:
       m_Items: []
   - m_Id: 181963697115136
-    m_Localized: 2 cats per row and column
+    m_Localized: Two cats in every line
     m_Metadata:
       m_Items: []
   - m_Id: 181963697115137
-    m_Localized: 1 cat per colour region
+    m_Localized: One cat in every color room
     m_Metadata:
       m_Items: []
   - m_Id: 181963697115138
-    m_Localized: 2 cats per colour region
+    m_Localized: Two cats in every color room
     m_Metadata:
       m_Items: []
   - m_Id: 181963697115139
-    m_Localized: Cats never touch, not even diagonally
+    m_Localized: Cats can't touch, not even corners
     m_Metadata:
       m_Items: []
   - m_Id: 181963697115140
@@ -803,27 +803,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 188255425744904
-    m_Localized: row {0}
+    m_Localized: row {0} from the top
     m_Metadata:
       m_Items: []
   - m_Id: 188255425744905
-    m_Localized: rows {0}
+    m_Localized: rows {0} from the top
     m_Metadata:
       m_Items: []
   - m_Id: 188255425744906
-    m_Localized: column {0}
+    m_Localized: column {0} from the left
     m_Metadata:
       m_Items: []
   - m_Id: 188255425744907
-    m_Localized: columns {0}
+    m_Localized: columns {0} from the left
     m_Metadata:
       m_Items: []
   - m_Id: 188255425744908
-    m_Localized: the {0} region
+    m_Localized: the {0} room
     m_Metadata:
       m_Items: []
   - m_Id: 188255425744909
-    m_Localized: the {0} regions
+    m_Localized: the {0} rooms
     m_Metadata:
       m_Items: []
   - m_Id: 188255425744910
@@ -934,33 +934,13 @@ MonoBehaviour:
     m_Localized: Practice {0}/{1}
     m_Metadata:
       m_Items: []
-  - m_Id: 915733563789313
-    m_Localized: Double-tap the lone square to place a cat
-    m_Metadata:
-      m_Items: []
-  - m_Id: 915733563789314
-    m_Localized: One cat per line! Tap to mark these X
-    m_Metadata:
-      m_Items: []
-  - m_Id: 915733563789315
-    m_Localized: No cats next to it! Swipe to mark X
-    m_Metadata:
-      m_Items: []
-  - m_Id: 915733563789316
-    m_Localized: Now find the other 3 cats yourself!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 915733563789317
-    m_Localized: Well done!
-    m_Metadata:
-      m_Items: []
   - m_Id: 915733563789318
-    m_Localized: You've Got the Rules!
+    m_Localized: You Know the Rules!
     m_Metadata:
       m_Items: []
   - m_Id: 915733563789319
-    m_Localized: One cat per row, column and colour region, never touching. Now try
-      a real puzzle!
+    m_Localized: One cat in every line and every color room, and cats never touch.
+      Now try a real puzzle!
     m_Metadata:
       m_Items: []
   - m_Id: 915733563789320
@@ -969,6 +949,52 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 916140025401344
     m_Localized: Who's this?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 933953477758976
+    m_Localized: Each color room has <color=#E8692E><nobr>just one</nobr></color>
+      cat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 933953515507712
+    m_Localized: Tap the shiny square <color=#E8692E><nobr>two times</nobr></color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 933953515507713
+    m_Localized: Great! This room has only one square, so the cat lives here.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 933953515507714
+    m_Localized: Every line, <color=#E8692E><nobr>side to side</nobr></color> and
+      <color=#E8692E><nobr>up and down</nobr></color>, has just one cat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 933953515507715
+    m_Localized: Tap each empty square <color=#E8692E><nobr>once</nobr></color> to
+      draw an X.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 933953515507716
+    m_Localized: Great! An X means 'no cat here'.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 933953515507717
+    m_Localized: Cats can't <color=#E8692E><nobr>touch</nobr></color>. Not even at
+      the <color=#E8692E><nobr>corners</nobr></color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 933953515507718
+    m_Localized: <color=#E8692E><nobr>Swipe</nobr></color> your finger over the squares
+      next to the cat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 933953515507719
+    m_Localized: Great! Now you know all three rules.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 933953515507720
+    m_Localized: Now try it yourself! Find the other <color=#E8692E><nobr>3 cats</nobr></color>.
+      Stuck? Tap the <color=#E8692E><nobr>light bulb</nobr></color>.
     m_Metadata:
       m_Items: []
   references:
