@@ -91,6 +91,10 @@ MonoBehaviour:
     m_Key: tool_undo
     m_Metadata:
       m_Items: []
+  - m_Id: 954697154777088
+    m_Key: tool_clearx
+    m_Metadata:
+      m_Items: []
   - m_Id: 30091875143685
     m_Key: tool_xhint
     m_Metadata:

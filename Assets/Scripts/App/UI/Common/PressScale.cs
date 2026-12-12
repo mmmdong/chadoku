@@ -18,6 +18,7 @@ namespace Nyangjari.App
         Selectable button;
         Tween tween;
         bool pressed;
+        bool armed; // interactable when pressed: the click still sounds when the click itself disables the button (X 다 지우기)
 
         void Awake() => button = GetComponent<Selectable>();
 
@@ -32,7 +33,8 @@ namespace Nyangjari.App
 
         public void OnPointerDown(PointerEventData e)
         {
-            if (button != null && !button.IsInteractable()) return;
+            armed = button == null || button.IsInteractable();
+            if (!armed) return;
             pressed = true;
             tween?.Kill();
             tween = transform.DOScale(.92f, .08f).SetEase(Ease.OutQuad).SetUpdate(true).SetLink(gameObject);
@@ -48,7 +50,7 @@ namespace Nyangjari.App
 
         public void OnPointerClick(PointerEventData e)
         {
-            if (button == null || button.IsInteractable()) Sfx.Click();
+            if (armed) Sfx.Click(); // Button runs first (component order): its click may already have disabled it
         }
 
         void Pulse()

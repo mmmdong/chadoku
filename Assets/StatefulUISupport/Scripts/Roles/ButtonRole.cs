@@ -51,4 +51,5 @@ public enum ButtonRole
     Item2 = 44,
     Day = 45,
     Tutorial = 46,
+    ClearX = 47,
 }

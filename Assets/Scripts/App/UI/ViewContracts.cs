@@ -33,6 +33,7 @@ namespace Nyangjari.App
     {
         Observable<Unit> BackClicked { get; }
         Observable<Unit> UndoClicked { get; }
+        Observable<Unit> ClearXClicked { get; }
         Observable<Unit> XHintClicked { get; }
         Observable<Unit> CatHintClicked { get; }
         Observable<Unit> ThinkClicked { get; }
@@ -42,7 +43,9 @@ namespace Nyangjari.App
         /// <summary>Also words the rule cards for <paramref name="k"/> cats per unit.</summary>
         void SetSize(int size, int k);
         void SetHearts(int hearts);
-        /// <summary>Count badges of the X, cat and think tool buttons; 0 shows the orange ▶ instead.</summary>
+        /// <summary>"X 다 지우기" is pressable only while the board shows an X.</summary>
+        void SetClearX(bool any);
+        /// <summary>Count badges of the X, cat and think tool buttons; 0 shows the orange ad icon instead.</summary>
         void SetHintBadges(int x, int cat, int think);
         /// <summary>Shows the localized one-line Think reason (<paramref name="key"/> = "think_T&lt;n&gt;", <paramref name="args"/> its unit names); null hides it.</summary>
         void SetThinkBanner(string key, params object[] args);
@@ -65,7 +68,7 @@ namespace Nyangjari.App
         void Say(Sprite icon, string topKey, string bottomKey);
         /// <summary>Tutorial: darkens the screen except these board cells; null takes the dim away.</summary>
         void Spotlight(IReadOnlyList<int> cells);
-        /// <summary>Tutorial: the tool buttons without their count badges and orange ▶ (the lesson's hints are free).</summary>
+        /// <summary>Tutorial: the tool buttons without their count badges and orange ad icon (the lesson's hints are free).</summary>
         void HideHintBadges();
         /// <summary>The tool row; the tutorial hides it (SetTutorialMode) until its hint step.</summary>
         void ShowTools(bool on);

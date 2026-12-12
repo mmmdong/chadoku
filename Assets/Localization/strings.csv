@@ -18,6 +18,7 @@ toast_half,절반 왔어요!,Halfway there!,あと半分!
 toast_wrong,여기는 고양이 자리가 아니에요,This isn't a cat spot,ここはネコの場所じゃないよ
 toast_streak,{0}연승!,{0} wins in a row!,{0}連勝!
 tool_undo,되돌리기,Undo,戻す
+tool_clearx,X 다 지우기,Clear X,X全部消す
 tool_xhint,X 힌트,X Hint,Xヒント
 tool_cat,고양이,Cat,ネコ
 tool_think,생각 힌트,Think,考える
@@ -194,7 +195,7 @@ result_back_event,이벤트로,Back to Event,イベントへ
 result_back_twocat,목록으로,Back to List,リストへ
 daily_title,데일리 퍼즐,Daily Puzzle,デイリーパズル
 daily_month,{0}년 {1}월,{1}/{0},{0}年{1}月
-daily_hint,지난 날은 ▶로 다시 도전해요,Tap ▶ to play a past day,過ぎた日は ▶ で挑戦できます
+daily_hint,지난 날은 광고를 보고 다시 도전해요,Watch an ad to play a past day,過ぎた日は広告を見て挑戦できます
 weekday_0,일,Sun,日
 weekday_1,월,Mon,月
 weekday_2,화,Tue,火

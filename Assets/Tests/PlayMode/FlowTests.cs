@@ -540,6 +540,33 @@ namespace Nyangjari.Tests
         }
 
         [UnityTest]
+        public IEnumerator ClearX_OnlyWithAnX_TakesThemAllOff() => UniTask.ToCoroutine(async () =>
+        {
+            await Boot().ToUniTask();
+            await OpenPuzzle().ToUniTask();
+            var board = PuzzleBoard.Board;
+            Assert.IsFalse(ButtonOf("ClearXButton").interactable, "no X on a fresh board");
+            await TapCell(3).ToUniTask();
+            await TapCell(4).ToUniTask();
+            Assert.IsTrue(ButtonOf("ClearXButton").interactable);
+            // A real tap: the Button clears (and disables itself) before PressScale hears the click, which must still sound.
+            var press = ButtonOf("ClearXButton").GetComponent<PressScale>();
+            Sfx.LastPlayed = null;
+            press.OnPointerDown(new PointerEventData(EventSystem.current));
+            press.OnPointerUp(new PointerEventData(EventSystem.current));
+            await Click("ClearXButton").ToUniTask();
+            press.OnPointerClick(new PointerEventData(EventSystem.current));
+            Assert.AreEqual("sfx_click", Sfx.LastPlayed, "the clearing tap clicks");
+            Assert.IsFalse(board.Marks.Contains(Mark.X));
+            Assert.IsFalse(PuzzleBoard.MarkImage(3).enabled);
+            Assert.IsFalse(ButtonOf("ClearXButton").interactable, "nothing left to clear");
+            await Click("UndoButton").ToUniTask();
+            Assert.AreEqual(Mark.X, board.Marks[3], "undo brings them back");
+            Assert.AreEqual(Mark.X, board.Marks[4]);
+            Assert.IsTrue(ButtonOf("ClearXButton").interactable);
+        });
+
+        [UnityTest]
         public IEnumerator XHint_FreeThenStockThenGate()
         {
             var save = new SaveData { xHintStock = 1 };

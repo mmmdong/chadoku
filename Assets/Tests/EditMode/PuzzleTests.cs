@@ -303,6 +303,26 @@ namespace Nyangjari.Tests
         }
 
         [Test]
+        public void ClearX_TakesEveryXOff_KeepsCatsAndRedX_UndoPutsThemBack()
+        {
+            var b = new Board(L5());
+            Assert.IsEmpty(b.ClearX().Changed, "no X: nothing happens");
+            Assert.AreEqual(0, b.UndoCount, "and nothing to undo");
+            b.Tap(1);
+            b.DragX(new[] { 5, 6 });
+            b.DoubleTap(0); // a cat
+            b.DoubleTap(2); // a red X
+            CollectionAssert.AreEquivalent(new[] { 1, 5, 6 }, b.ClearX().Changed);
+            Assert.IsFalse(b.Marks.Contains(Mark.X));
+            Assert.AreEqual(Mark.Cat, b.Marks[0]);
+            Assert.AreEqual(Mark.WrongX, b.Marks[2]);
+            b.Tap(7); // an X placed after the clear
+            b.Undo();
+            CollectionAssert.AreEquivalent(new[] { 1, 5, 6 }, b.Undo().Changed, "one batch brings them all back");
+            Assert.AreEqual(Mark.X, b.Marks[5]);
+        }
+
+        [Test]
         public void Completed_UnitWithKCatsAndNoEmptyCell()
         {
             var b = new Board(L5());

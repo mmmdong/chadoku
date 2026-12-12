@@ -604,7 +604,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 55543633235978
-    m_Localized: "Tap \u25B6 to play a past day"
+    m_Localized: Watch an ad to play a past day
     m_Metadata:
       m_Items: []
   - m_Id: 55543633235979
@@ -995,6 +995,10 @@ MonoBehaviour:
   - m_Id: 933953515507720
     m_Localized: Now try it yourself! Find the other <color=#E8692E><nobr>3 cats</nobr></color>.
       Stuck? Tap the <color=#E8692E><nobr>light bulb</nobr></color>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 954697154777088
+    m_Localized: Clear X
     m_Metadata:
       m_Items: []
   references:

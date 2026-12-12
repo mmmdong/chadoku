@@ -18,7 +18,7 @@ namespace Nyangjari.App
     {
         static readonly ImageRole[] Hearts = { ImageRole.Heart0, ImageRole.Heart1, ImageRole.Heart2 };
         static readonly ImageRole[] RuleCards = { ImageRole.RuleLine, ImageRole.RuleRegion, ImageRole.RuleTouch }; // Rule order
-        // X, cat, think tool buttons (HintKind order): the count, and the state that shows its badge, or the orange ▶ at 0.
+        // X, cat, think tool buttons (HintKind order): the count, and the state that shows its badge, or the orange ad icon at 0.
         static readonly TextRole[] HintCounts = { TextRole.XHintCount, TextRole.CatHintCount, TextRole.ThinkCount };
         static readonly StateRole[] HintStocked = { StateRole.XHintStocked, StateRole.CatHintStocked, StateRole.ThinkStocked };
         static readonly StateRole[] HintEmpty = { StateRole.XHintEmpty, StateRole.CatHintEmpty, StateRole.ThinkEmpty };
@@ -48,6 +48,7 @@ namespace Nyangjari.App
 
         public Observable<Unit> BackClicked => stateful.OnClickAsObservable(ButtonRole.Back);
         public Observable<Unit> UndoClicked => stateful.OnClickAsObservable(ButtonRole.Undo);
+        public Observable<Unit> ClearXClicked => stateful.OnClickAsObservable(ButtonRole.ClearX);
         public Observable<Unit> XHintClicked => stateful.OnClickAsObservable(ButtonRole.XHint);
         public Observable<Unit> CatHintClicked => stateful.OnClickAsObservable(ButtonRole.CatHint);
         public Observable<Unit> ThinkClicked => stateful.OnClickAsObservable(ButtonRole.Think);
@@ -70,6 +71,15 @@ namespace Nyangjari.App
         public void SetHearts(int count)
         {
             for (var i = 0; i < Hearts.Length; i++) stateful.SetImageByRole(Hearts[i], i < count ? heartFull : heartEmpty);
+        }
+
+        public void SetClearX(bool any)
+        {
+            var button = stateful.GetButton(ButtonRole.ClearX).Button;
+            button.interactable = any;
+            var alpha = any ? 1f : .45f; // faded whole: the disabled tint turned the white card into a dark hole
+            button.GetComponent<CanvasGroup>().alpha = alpha;
+            ScreenFadeIn.FadeOutlines(button, alpha); // the outline copies under the card would show through it
         }
 
         public void SetHintBadges(int x, int cat, int think)
@@ -163,7 +173,7 @@ namespace Nyangjari.App
         Transform RuleRow => stateful.GetImage(ImageRole.RuleLine).Image.transform.parent;
         Transform RegionRow => stateful.GetImage(ImageRole.RegionIcon).Image.transform.parent;
 
-        // The tool row (undo + the three hints).
+        // The tool row (undo, clear X + the three hints).
         GameObject Tools => stateful.GetButton(ButtonRole.Undo).Button.transform.parent.gameObject;
 
         public void ShowTools(bool on) => Tools.SetActive(on);

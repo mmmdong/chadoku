@@ -340,13 +340,6 @@ MonoBehaviour:
     Text: {fileID: 0}
     TMP: {fileID: 4256363654852697370}
     Localize: 1
-  - Comment: 
-    Role: 0
-    Identificator: BoxPopup_IconDyn_06
-    IsTextMeshPro: 1
-    Text: {fileID: 0}
-    TMP: {fileID: 9047778058660900152}
-    Localize: 1
   Animators: []
   Containers: []
   Sliders: []
@@ -9379,14 +9372,3 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8815847395239629117, guid: 434e5a4be5e6fab428b4565d8a60d2af, type: 3}
   m_PrefabInstance: {fileID: 2730581508333316413}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &9047778058660900152 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6373951778340946949, guid: 434e5a4be5e6fab428b4565d8a60d2af, type: 3}
-  m_PrefabInstance: {fileID: 2730581508333316413}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI

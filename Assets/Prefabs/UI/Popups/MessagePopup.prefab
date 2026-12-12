@@ -734,13 +734,6 @@ MonoBehaviour:
     Text: {fileID: 0}
     TMP: {fileID: 5777530233701482171}
     Localize: 1
-  - Comment: 
-    Role: 0
-    Identificator: MessagePopup_IconDyn_05
-    IsTextMeshPro: 1
-    Text: {fileID: 0}
-    TMP: {fileID: 1633794183669321369}
-    Localize: 1
   Animators: []
   Containers: []
   Sliders: []
@@ -1785,17 +1778,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 434e5a4be5e6fab428b4565d8a60d2af, type: 3}
---- !u!114 &1633794183669321369 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6373951778340946949, guid: 434e5a4be5e6fab428b4565d8a60d2af, type: 3}
-  m_PrefabInstance: {fileID: 5681489358672022172}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!224 &3783193042543008673 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8815847395239629117, guid: 434e5a4be5e6fab428b4565d8a60d2af, type: 3}

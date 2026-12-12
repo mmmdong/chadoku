@@ -42,10 +42,14 @@ namespace Nyangjari.App
             {
                 if (board.Status == BoardStatus.Playing && !guided) OnMove(board.Undo());
             });
+            OnClick(view.ClearXClicked, _ =>
+            {
+                if (board.Status == BoardStatus.Playing && !guided) OnMove(board.ClearX());
+            });
             OnClick(view.XHintClicked, _ => XHintAsync().Forget());
             OnClick(view.CatHintClicked, _ => CatHintAsync().Forget());
             OnClick(view.ThinkClicked, _ => ThinkAsync().Forget());
-            Disposables.Add(Observable.Merge(view.UndoClicked, view.XHintClicked, view.CatHintClicked, view.ThinkClicked)
+            Disposables.Add(Observable.Merge(view.UndoClicked, view.ClearXClicked, view.XHintClicked, view.CatHintClicked, view.ThinkClicked)
                 .Subscribe(_ => lastInput = Time.realtimeSinceStartupAsDouble)); // board moves count in OnMove
             Disposables.Add(Observable.Interval(TimeSpan.FromSeconds(1)).Subscribe(_ => NudgeIfIdle()));
         }
@@ -138,7 +142,7 @@ namespace Nyangjari.App
         {
             if (InTutorial)
             {
-                view.HideHintBadges(); // the lesson's hints are free: no counts, no ▶
+                view.HideHintBadges(); // the lesson's hints are free: no counts, no ad icon
                 return;
             }
             var save = game.Save;
@@ -477,6 +481,7 @@ namespace Nyangjari.App
         void RefreshHud()
         {
             view.SetHearts(board.Hearts);
+            view.SetClearX(board.Marks.Contains(Mark.X));
             var g = board.Grid;
             for (var region = 0; region < g.Units.Length - 2 * g.N; region++)
                 view.SetRegionFull(region, g.Units[2 * g.N + region].Count(c => board.Marks[c] == Mark.Cat) == g.K);

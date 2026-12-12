@@ -22,7 +22,7 @@ namespace Nyangjari.Core
     /// Tap toggles X on Empty/X; on a Cat or red X a single tap does nothing (a cat is removed by double tap).
     /// DoubleTap first reverts the X the preceding Tap put on that same cell (leaving no undo entry), then toggles the cat.
     /// A cat on a non-solution cell becomes a persistent red <see cref="Mark.WrongX"/> and costs a heart.
-    /// Undo pops X batches only (tap, drag, auto-X, hint-X via <see cref="DragX"/>); cats and mistakes are never undone.
+    /// Undo pops X batches only (tap, drag, auto-X, hint-X via <see cref="DragX"/>, <see cref="ClearX"/>); cats and mistakes are never undone.
     /// </summary>
     public sealed class Board
     {
@@ -110,6 +110,15 @@ namespace Nyangjari.Core
             lastTap = null;
             if (Status == BoardStatus.Playing) Apply(r, cells, Mark.Empty, Mark.X);
             return Done(r);
+        }
+
+        /// <summary>Takes every X off in one undo batch (undo puts them back). Cats and red X's stay.</summary>
+        public MoveResult ClearX()
+        {
+            var r = new MoveResult();
+            lastTap = null;
+            if (Status == BoardStatus.Playing) Apply(r, Enumerable.Range(0, marks.Length), Mark.X, Mark.Empty);
+            return r;
         }
 
         public MoveResult Undo()
