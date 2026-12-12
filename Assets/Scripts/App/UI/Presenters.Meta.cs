@@ -118,6 +118,11 @@ namespace Nyangjari.App
             view.SetLanguage(LocalizationSettings.SelectedLocale.Identifier.Code);
             view.SetVersion(Application.version);
             OnClick(view.BackClicked, _ => navigator.PopAsync(Ct).Forget());
+            OnClick(view.TutorialClicked, _ =>
+            {
+                game.Play = new PlayRequest(GameMode.Tutorial, 1);
+                navigator.PushAsync<IPuzzleScreenView>(Ct).Forget();
+            });
             Disposables.Add(view.LanguageClicked.Subscribe(code =>
             {
                 LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale(code);
@@ -133,6 +138,7 @@ namespace Nyangjari.App
                     case SettingToggle.Notifications: save.notifications = t.Item2; break;
                     default: save.sound = t.Item2; break;
                 }
+                if (t.Item1 == SettingToggle.Sound) Sfx.Music(game.Config.bgm, t.Item2);
                 if (t.Item1 == SettingToggle.Notifications)
                 {
                     LocalNotifications.RequestPermission(t.Item2);

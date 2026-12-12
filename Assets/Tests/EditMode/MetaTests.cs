@@ -455,5 +455,20 @@ namespace Nyangjari.Tests
             Meta.AddCat(s, 9);
             CollectionAssert.AreEqual(new[] { 1, 22, 9 }, Meta.RoomCats(s));
         }
+    
+        [Test]
+        public void Resumes_OnePerLevel_OldestDroppedPastMax()
+        {
+            var s = new SaveData();
+            for (var i = 0; i <= Resumes.Max; i++) Resumes.Put(s, new Resume { level = "m" + i, marks = "0" });
+            Assert.AreEqual(Resumes.Max, s.resumes.Count);
+            Assert.IsNull(Resumes.Find(s, "m0"), "the oldest went");
+            Resumes.Put(s, new Resume { level = "m2", marks = "1" });
+            Assert.AreEqual(Resumes.Max, s.resumes.Count, "replaced, not added");
+            Assert.AreEqual("1", Resumes.Find(s, "m2").marks);
+            Resumes.Drop(s, "m2");
+            Assert.IsNull(Resumes.Find(s, "m2"));
+            Assert.IsNull(Resumes.Find(s, null));
+        }
     }
 }

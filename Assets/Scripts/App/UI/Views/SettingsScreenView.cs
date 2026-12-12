@@ -19,6 +19,7 @@ namespace Nyangjari.App
         [SerializeField] StatefulComponent stateful;
 
         public Observable<Unit> BackClicked => stateful.OnClickAsObservable(ButtonRole.Back);
+        public Observable<Unit> TutorialClicked => stateful.OnClickAsObservable(ButtonRole.Tutorial);
         public Observable<string> LanguageClicked =>
             Observable.Merge(LanguageButtons.Select((role, i) => stateful.OnClickAsObservable(role).Select(_ => Codes[i])));
         public Observable<(SettingToggle, bool)> ToggleChanged =>

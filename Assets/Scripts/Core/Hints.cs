@@ -57,6 +57,16 @@ namespace Nyangjari.Core
         /// Eliminated, Placed), or null when stuck. T6 only where the level allows it (main ≥ 151 or two-cat): the caller decides.</summary>
         public static Step Think(Board board, bool allowT6) => TechniqueSolver.NextStep(State(board), allowT6);
 
+        /// <summary>The tool an idle player is nudged towards: X, then Think, then Cat — the first one in stock (<paramref name="xLeft"/> =
+        /// today's free + stocked X hints) that would do something now. Null when none would (never points at a paid popup).</summary>
+        public static HintKind? Nudge(Board board, bool allowT6, int xLeft, int thinkStock, int catStock)
+        {
+            if (xLeft > 0 && XHint(board, allowT6, out _).Count > 0) return HintKind.X;
+            if (thinkStock > 0 && Think(board, allowT6) != null) return HintKind.Think;
+            if (catStock > 0 && CatHint(board) >= 0) return HintKind.Cat;
+            return null;
+        }
+
         static readonly string[] UnitKeys = { "unit_row", "unit_col", "unit_region" };
 
         /// <summary>

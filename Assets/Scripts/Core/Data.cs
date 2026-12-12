@@ -48,6 +48,19 @@ namespace Nyangjari.Core
         public int unlockDailyLevel = 15;
         public int unlockEventLevel = 30;
         public int unlockTwoCatLevel = 300;
+
+        /// <summary>Seconds without a board move or tool tap before the puzzle wiggles a usable hint button (repeats while idle).</summary>
+        public float idleNudgeSeconds = 30f;
+    }
+
+    /// <summary>A level left mid-way, resumed when the same level id opens again (<see cref="Resumes"/>).</summary>
+    [Serializable]
+    public sealed class Resume
+    {
+        public string level;
+        /// <summary>One digit per cell: (int)<see cref="Mark"/>.</summary>
+        public string marks;
+        public int hearts, mistakes, seconds, hints;
     }
 
     /// <summary>Everything persisted by SaveStore. JsonUtility-friendly: public fields, lists/arrays only, every date is int yyyymmdd.
@@ -107,5 +120,8 @@ namespace Nyangjari.Core
 
         /// <summary>Unopened boxes (one earned per boxEveryLevels main levels).</summary>
         public int boxesPending;
+
+        /// <summary>Levels left mid-way, oldest first (<see cref="Resumes.Max"/> at most).</summary>
+        public List<Resume> resumes = new List<Resume>();
     }
 }

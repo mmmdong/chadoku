@@ -49,7 +49,9 @@ namespace Nyangjari.App
         public TextAsset mainPack, dailyPack, eventsPack, twoCatPack;
 
         /// <summary>Synthesized by the Nyangjari/Audio/Synthesize SFX menu (Assets/Audio/sfx_*.wav).</summary>
-        public AudioClip sfxPlace, sfxX, sfxWrong, sfxClear, sfxBox;
+        public AudioClip sfxPlace, sfxX, sfxWrong, sfxClear, sfxBox, sfxClick;
+        /// <summary>Looping music (<see cref="Sfx.Music"/>); null = silent.</summary>
+        public AudioClip bgm;
 
         public static CatRarity RarityOf(int catIndex) => Meta.RarityOf(catIndex);
     }

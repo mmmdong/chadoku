@@ -863,10 +863,13 @@ namespace Nyangjari.Tests
                 .FirstOrDefault(b => b.transform.Find("Icon").GetComponent<Image>().sprite == sprites[cat]);
             yield return Until(() => TileOf(7) != null, "tile of cat 7");
             Assert.AreEqual(30, game.Config.catSprites.Length);
-            Assert.IsTrue(TileOf(5).transform.Find("Unknown_Dyn").gameObject.activeSelf, "unowned cats show a silhouette");
+            // Unowned cats share the cream silhouette, so they are found by their "?" instead of their own picture.
+            var locked = screen.GetComponentsInChildren<TileItemView>().Select(v => v.GetComponent<Button>())
+                .First(b => b.transform.Find("Unknown_Dyn").gameObject.activeSelf);
+            Assert.AreEqual("cat_unknown", locked.transform.Find("Icon").GetComponent<Image>().sprite.name, "unowned cats show a silhouette");
             Assert.IsFalse(TileOf(7).transform.Find("Unknown_Dyn").gameObject.activeSelf);
 
-            TileOf(5).onClick.Invoke();
+            locked.onClick.Invoke();
             yield return null;
             Assert.AreEqual(-1, game.Save.selectedSkin, "an unowned cat cannot be picked");
             TileOf(7).onClick.Invoke();
@@ -1242,60 +1245,159 @@ namespace Nyangjari.Tests
 
         T Named<T>(string name) where T : Component => ((Component)TopView()).GetComponentsInChildren<T>().Single(c => c.name == name);
 
-        [UnityTest]
-        public IEnumerator FirstRun_TutorialL1toL3_ThenLobby()
+        bool Shows(string key) =>
+            ((Component)TopView()).GetComponentsInChildren<UnityEngine.Localization.Components.LocalizeStringEvent>()
+            .Any(e => e.StringReference.TableEntryReference.Key == key && e.gameObject.activeInHierarchy);
+
+        // Plays the lesson board as shown: step cells only, then the remaining cats. Ends on the "규칙을 다 배웠어요" card.
+        async UniTask SolveTutorial()
         {
-            yield return Boot(firstRun: true);
+            await WaitFor(() => TopView() is IPuzzleScreenView && Shows("tut_s1"), "step 1");
+            await Seconds(.3f); // the slide-in moves the board under the pointer
+            var board = PuzzleBoard.Board;
+            await DoubleTapCell(5).ToUniTask();
+            Assert.AreEqual(Mark.Empty, board.Marks[5], "only the step's cells react");
+            await DoubleTapCell(Tutorial.FirstCat).ToUniTask();
+            await WaitFor(() => Shows("tut_s2"), "step 2");
+            await DoubleTapCell(Tutorial.LineCells[0]).ToUniTask(); // a quick double tap on an X step: the X stays, no cat, no red X
+            Assert.AreEqual(Mark.X, board.Marks[Tutorial.LineCells[0]]);
+            await Seconds(.35f);
+            foreach (var c in Tutorial.LineCells.Skip(1))
+            {
+                await TapCell(c).ToUniTask();
+                await Seconds(.35f); // no double tap
+            }
+            await WaitFor(() => Shows("tut_s3"), "step 3");
+            await DragCells(Tutorial.TouchCells).ToUniTask();
+            await WaitFor(() => Shows("tut_s4"), "step 4: the board is free");
+            foreach (var c in board.Level.solution.Where(c => board.Marks[c] != Mark.Cat).ToArray()) await DoubleTapCell(c).ToUniTask();
+            await WaitFor(() => TopView() is IMessagePopupView && HasKey("tut_done_title"), "done card");
+        }
+
+        [UnityTest]
+        public IEnumerator FirstRun_GuidedTutorial_ThenLevel1() => UniTask.ToCoroutine(async () =>
+        {
+            await Boot(firstRun: true).ToUniTask();
             var game = Container.Resolve<Game>();
             Assert.IsFalse(game.Save.tutorialDone);
-            for (var n = 1; n <= 3; n++)
-            {
-                // The rule card opens over the Puzzle on its own; the Puzzle's banner restates the rule.
-                yield return Until(() => TopView() is IMessagePopupView && HasKey($"tut{n}_body"), $"rule card {n}");
-                Assert.AreEqual(n, game.Play.Index);
-                Assert.IsTrue(HasKey($"tut{n}_title"));
-                Assert.AreEqual(2, Navigator.ScreenCount, "Lobby + Puzzle (Next reuses the Puzzle)");
-                yield return Click("CancelButton");
-                yield return Until(() => TopView() is IPuzzleScreenView, "card closed");
-                Assert.IsTrue(((Component)TopView()).GetComponentsInChildren<UnityEngine.Localization.Components.LocalizeStringEvent>()
-                    .Any(e => e.StringReference.TableEntryReference.Key == $"tut_banner_{n}" && e.gameObject.activeInHierarchy), $"banner {n}");
-                yield return PlaceCats();
-                yield return Until(() => TopView() is IResultPopupView, $"Result {n}");
-                if (n < 3)
-                {
-                    Assert.IsFalse(game.Save.tutorialDone);
-                    yield return Click("NextButton");
-                    yield return Until(() => Navigator.PopupCount == 0 || TopView() is IMessagePopupView, "Next");
-                }
-            }
-            Assert.IsTrue(game.Save.tutorialDone, "committed on the L3 clear");
+            await SolveTutorial();
+            Assert.IsTrue(game.Save.tutorialDone);
             Assert.IsTrue(SaveStore.Load().tutorialDone);
-            Assert.AreEqual(4, game.Save.nextLevel);
-            Assert.IsFalse(((Component)TopView()).GetComponentsInChildren<Button>().Any(b => b.name == "NextButton"), "no Next after the last tutorial level");
-            yield return Click("LobbyButton");
-            yield return Until(() => TopView() is ILobbyScreenView, "Lobby");
-            Assert.AreEqual(1, Navigator.ScreenCount);
+            Assert.AreEqual(1, game.Save.nextLevel, "the lesson is no level");
+            await Click("CancelButton").ToUniTask();
+            await WaitFor(() => Navigator.PopupCount == 0 && game.Play.Mode == GameMode.Main, "level 1 in place");
+            Assert.AreEqual(1, game.Play.Index);
+            Assert.AreEqual(2, Navigator.ScreenCount, "Lobby + Puzzle");
+            Assert.IsFalse(Shows("tut_s4"), "no lesson banner on a real level");
 
             // Relaunch: no tutorial any more.
-            yield return Boot(keepSave: true);
-            yield return new WaitForSecondsRealtime(0.5f);
+            await Boot(keepSave: true).ToUniTask();
+            await Seconds(.5f);
             Assert.IsInstanceOf<ILobbyScreenView>(TopView());
-            Assert.AreEqual(1, Navigator.ScreenCount);
-        }
+        });
 
         [UnityTest]
-        public IEnumerator FirstRun_BackingOut_MarksTutorialDone()
+        public IEnumerator FirstRun_BackingOut_MarksTutorialDone() => UniTask.ToCoroutine(async () =>
         {
-            yield return Boot(firstRun: true);
+            await Boot(firstRun: true).ToUniTask();
             var game = Container.Resolve<Game>();
-            yield return Until(() => TopView() is IMessagePopupView, "rule card 1");
-            yield return Navigator.BackAsync().ToCoroutine(); // closes the card
-            yield return Click("BackButton");
-            yield return Until(() => game.Save.tutorialDone, "tutorialDone on the Lobby");
+            await WaitFor(() => TopView() is IPuzzleScreenView, "lesson board");
+            await Click("BackButton").ToUniTask();
+            await WaitFor(() => game.Save.tutorialDone, "tutorialDone on the Lobby");
             Assert.IsInstanceOf<ILobbyScreenView>(TopView());
             Assert.IsTrue(SaveStore.Load().tutorialDone);
-            Assert.AreEqual(1, game.Save.nextLevel);
-        }
+        });
+
+        [UnityTest]
+        public IEnumerator Settings_ReplayTutorial_ReturnsToSettings() => UniTask.ToCoroutine(async () =>
+        {
+            await Boot().ToUniTask();
+            await Click("SettingsButton").ToUniTask();
+            await WaitFor(() => TopView() is ISettingsScreenView, "Settings");
+            await Click("TutorialButton").ToUniTask();
+            await SolveTutorial();
+            await Click("CancelButton").ToUniTask();
+            await WaitFor(() => TopView() is ISettingsScreenView, "back on Settings");
+        });
+
+        [UnityTest]
+        public IEnumerator Puzzle_ResumesWhereLeft_AcrossRelaunch_UntilCleared() => UniTask.ToCoroutine(async () =>
+        {
+            await Boot().ToUniTask();
+            await OpenPuzzle().ToUniTask();
+            var board = PuzzleBoard.Board;
+            var wrong = Enumerable.Range(0, board.Grid.Cells).Except(board.Level.solution).First(c => !board.Grid.Neighbours(board.Level.solution[0]).Contains(c) && c != board.Level.solution[0]);
+            await DoubleTapCell(board.Level.solution[0]).ToUniTask();
+            await DoubleTapCell(wrong).ToUniTask(); // a mistake: red X, 2 hearts
+            var marks = board.MarksText;
+            await Click("BackButton").ToUniTask();
+            await WaitFor(() => TopView() is ILobbyScreenView, "Lobby");
+
+            await Boot(keepSave: true).ToUniTask(); // relaunch
+            await OpenPuzzle().ToUniTask();
+            var resumed = PuzzleBoard.Board;
+            Assert.AreEqual(marks, resumed.MarksText);
+            Assert.AreEqual(2, resumed.Hearts);
+            Assert.AreEqual(1, resumed.Mistakes);
+
+            foreach (var c in resumed.Level.solution.Where(c => resumed.Marks[c] != Mark.Cat).ToArray()) await DoubleTapCell(c).ToUniTask();
+            await WaitFor(() => TopView() is IResultPopupView, "Result");
+            Assert.IsNull(Resumes.Find(Container.Resolve<Game>().Save, resumed.Level.id), "a cleared level starts fresh");
+            Assert.IsEmpty(SaveStore.Load().resumes);
+        });
+
+        [UnityTest]
+        public IEnumerator Puzzle_ResumedWithNoHearts_ReopensFailPopup() => UniTask.ToCoroutine(async () =>
+        {
+            var save = new SaveData();
+            save.resumes.Add(new Resume { level = "m0001", marks = new string('0', 25), hearts = 0, mistakes = 3, seconds = 40 });
+            await Boot(save).ToUniTask();
+            await OpenPuzzle().ToUniTask();
+            await WaitFor(() => TopView() is IFailPopupView, "the fail popup it was left on");
+            await Click("RestartButton").ToUniTask();
+            await WaitFor(() => TopView() is IPuzzleScreenView, "fresh board");
+            Assert.AreEqual(3, PuzzleBoard.Board.Hearts);
+            Assert.AreEqual(3, Resumes.Find(SaveStore.Load(), "m0001").hearts, "re-saved, so leaving now won't reopen the popup");
+        });
+
+        [UnityTest]
+        public IEnumerator Puzzle_IdleWigglesAStockedHint() => UniTask.ToCoroutine(async () =>
+        {
+            await Boot(new SaveData { autoX = false }).ToUniTask(); // the cat's lines stay empty: the X hint has work
+            var tuning = Container.Resolve<Game>().Config.tuning;
+            var idle = tuning.idleNudgeSeconds;
+            tuning.idleNudgeSeconds = 1.5f; // the config asset: restored below
+            try
+            {
+                await OpenPuzzle().ToUniTask();
+                await DoubleTapCell(PuzzleBoard.Board.Level.solution[0]).ToUniTask();
+                var x = ((Component)TopView()).GetComponentsInChildren<Button>().Single(b => b.name == "XHintButton").transform;
+                await Seconds(.5f);
+                bool Tilted() => Mathf.Abs(Mathf.DeltaAngle(0f, x.localEulerAngles.z)) > .5f;
+                Assert.IsFalse(Tilted(), "not idle yet");
+                await WaitFor(Tilted, "the X hint wiggles", 4f);
+            }
+            finally { tuning.idleNudgeSeconds = idle; }
+        });
+
+        [UnityTest]
+        public IEnumerator Buttons_ClickSound_FollowsTheSoundSetting() => UniTask.ToCoroutine(async () =>
+        {
+            await Boot().ToUniTask();
+            // PressScale alone (the Button would also navigate): a press is silent, the click sounds.
+            var press = ((Component)TopView()).GetComponentsInChildren<PressScale>().Single(p => p.name == "SettingsButton");
+            Sfx.LastPlayed = null;
+            press.OnPointerDown(new PointerEventData(EventSystem.current));
+            press.OnPointerUp(new PointerEventData(EventSystem.current));
+            Assert.IsNull(Sfx.LastPlayed, "a press alone (a scroll starting on it) is silent");
+            press.OnPointerClick(new PointerEventData(EventSystem.current));
+            Assert.AreEqual("sfx_click", Sfx.LastPlayed);
+            Sfx.LastPlayed = null;
+            Container.Resolve<Game>().Save.sound = false;
+            press.OnPointerClick(new PointerEventData(EventSystem.current));
+            Assert.IsNull(Sfx.LastPlayed, "muted");
+            await Seconds(.1f);
+        });
 
         [UnityTest]
         public IEnumerator Settings_TogglesPersistAcrossReload()

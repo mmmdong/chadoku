@@ -52,7 +52,7 @@ namespace Nyangjari.App
             savePath = SaveStore.Path;
         }
 
-        // Every mutation already commits; this covers the OS killing a paused app. Mid-level progress is not saved (G9).
+        // Every mutation already commits; this covers the OS killing a paused app. Mid-level boards save on every move (Resumes).
         string savePath;
 
         void OnApplicationPause(bool paused)
@@ -96,6 +96,7 @@ namespace Nyangjari.App
             await LocalizationSettings.InitializationOperation.ToUniTask().TimeoutWithoutException(TimeSpan.FromSeconds(10), DelayType.Realtime);
             var today = Meta.ToInt(Game.Clock());
             var save = game.Save;
+            Sfx.Init(game.Config, save);
             var bonus = Streak.OnLogin(save, today, game.Config.tuning);
             WeeklyEvent.Sync(save, today);
             game.Commit();
@@ -105,9 +106,9 @@ namespace Nyangjari.App
                 await navigator.ShowPopupAsync<IMessagePopupView, MessageArgs, MessageChoice>(
                     new MessageArgs { TitleKey = "streak_title", BodyKey = "streak_body", Args = new object[] { save.streakDays, game.Config.tuning.streakBonusCoins } });
             if (save.tutorialDone) return;
-            // First run: main level 1 right away (the Puzzle presenter shows the rule cards for levels 1-3 and finishes the
-            // tutorial after level 3). Backing out instead counts as done the first time the Lobby shows again.
-            game.Play = new PlayRequest(GameMode.Main, 1);
+            // First run: the guided lesson board right away (solving it marks the tutorial done and goes on to main level 1).
+            // Backing out instead counts as done the first time the Lobby shows again.
+            game.Play = new PlayRequest(GameMode.Tutorial, 1);
             await navigator.PushAsync<IPuzzleScreenView>(cts.Token);
             await UniTask.WaitUntil(() => navigator.ScreenCount == 1, cancellationToken: cts.Token);
             if (!save.tutorialDone)

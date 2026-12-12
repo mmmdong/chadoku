@@ -56,8 +56,17 @@ namespace Nyangjari.App
         void ClearFloats();
         /// <summary>Shakes and red-tints the rule card a wrong cat broke.</summary>
         void ShakeRule(Nyangjari.Core.Rule rule);
+        /// <summary>Tutorial: "연습 {step}/{total}" in place of the size line; <paramref name="rule"/>'s card pulses and the others fade
+        /// (None = every card plain).</summary>
+        void SetTutorialStep(int step, int total, Nyangjari.Core.Rule rule);
+        /// <summary>Tutorial: the paw shows <paramref name="gesture"/> on <paramref name="cells"/> (drag = along them), looping; null hides it.</summary>
+        void Point(IReadOnlyList<int> cells, PawGesture gesture);
+        /// <summary>Idle nudge: wiggles that tool button.</summary>
+        void Nudge(Nyangjari.Core.HintKind kind);
         void ShowToast(Sprite icon, string key, params object[] args);
     }
+
+    public enum PawGesture { Tap, DoubleTap, Drag }
 
     /// <summary>Result popup arg: one cleared level.</summary>
     public sealed class ClearResult
@@ -136,6 +145,8 @@ namespace Nyangjari.App
         Observable<Unit> BackClicked { get; }
         Observable<string> LanguageClicked { get; }
         Observable<(SettingToggle, bool)> ToggleChanged { get; }
+        /// <summary>"규칙 다시 배우기": replays the tutorial.</summary>
+        Observable<Unit> TutorialClicked { get; }
         /// <summary>Highlights the current language button.</summary>
         void SetLanguage(string code);
         /// <summary>Sets a toggle without raising <c>ToggleChanged</c>.</summary>
@@ -175,7 +186,7 @@ namespace Nyangjari.App
         /// <summary>Card colour (rarity).</summary>
         public Color Tint = Color.white;
         public bool Selected;
-        /// <summary>Dark silhouette with "?", no texts.</summary>
+        /// <summary>Not found yet: cream silhouette with "?", "누구일까요?" and the rarity.</summary>
         public bool Locked;
     }
 

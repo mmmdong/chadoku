@@ -8,9 +8,10 @@ namespace Nyangjari.App
     /// <summary>
     /// Button feel, next to a Button: a press squashes it to 0.92, the release springs it back (OutBack). A non-interactable button
     /// does not move. Optional <see cref="pulse"/>: a gentle breathing scale while untouched (the Lobby start button).
+    /// A click (not a drag that started on it) plays the click sound (<see cref="Sfx.Click"/>).
     /// Clicks from code (<c>onClick.Invoke</c>) send no pointer events and never move it. Disabled = back at scale 1.
     /// </summary>
-    public sealed class PressScale : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
+    public sealed class PressScale : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerClickHandler
     {
         [SerializeField] float pulse; // > 0: loops scale 1 → 1 + pulse while not pressed
 
@@ -43,6 +44,11 @@ namespace Nyangjari.App
             pressed = false;
             tween?.Kill();
             tween = transform.DOScale(1f, .3f).SetEase(Ease.OutBack).SetUpdate(true).SetLink(gameObject).OnComplete(Pulse);
+        }
+
+        public void OnPointerClick(PointerEventData e)
+        {
+            if (button == null || button.IsInteractable()) Sfx.Click();
         }
 
         void Pulse()

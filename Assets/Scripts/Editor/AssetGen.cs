@@ -92,7 +92,7 @@ namespace Nyangjari.EditorTools
 
         // ---------------------------------------------------------------- sfx
         const int SampleRate = 44100;
-        static readonly string[] SfxNames = { "place", "x", "wrong", "clear", "box" };
+        static readonly string[] SfxNames = { "place", "x", "wrong", "clear", "box", "click" };
 
         /// <summary>Sine + ADSR WAVs (16-bit mono 44.1 kHz, -3 dB peak) at Assets/Audio/sfx_*.wav, assigned to the GameConfig clip slots. Regenerating is fine.</summary>
         [MenuItem("Nyangjari/Audio/Synthesize SFX")]
@@ -140,6 +140,10 @@ namespace Nyangjari.EditorTools
                         Note(buf, start, .11f, 150f, 140f, .6f, .005f, .02f, .8f, .03f);
                         Note(buf, start, .11f, 157f, 147f, .6f, .005f, .02f, .8f, .03f);
                     }
+                    break;
+                case "click": // soft bubble pop for buttons, 70 ms
+                    buf = new float[SampleRate * 7 / 100];
+                    Note(buf, 0f, .07f, 700f, 1300f, 1f, .002f, .02f, .3f, .04f);
                     break;
                 case "clear": // C-E-G-C arpeggio, 900 ms
                     buf = new float[SampleRate * 9 / 10];

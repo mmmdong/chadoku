@@ -183,5 +183,16 @@ namespace Nyangjari.Tests
             Assert.AreEqual(expected.Highlight, st.Highlight);
             Assert.AreEqual(expected.Units, st.Units);
         }
+    
+        [Test]
+        public void Nudge_PrefersX_ThenThink_ThenCat_OnlyWhenStocked()
+        {
+            var b = new Board(PuzzleTests.L5());
+            b.DoubleTap(0); // a cat: its row, column, region and neighbours are provable X's
+            Assert.AreEqual(HintKind.X, Hints.Nudge(b, false, 1, 1, 1));
+            Assert.AreEqual(HintKind.Think, Hints.Nudge(b, false, 0, 1, 1), "no X hint left");
+            Assert.AreEqual(HintKind.Cat, Hints.Nudge(b, false, 0, 0, 1));
+            Assert.IsNull(Hints.Nudge(b, false, 0, 0, 0), "never points at a paid popup");
+        }
     }
 }

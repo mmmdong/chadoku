@@ -351,6 +351,7 @@ GameObject:
   - component: {fileID: 139764988538677074}
   - component: {fileID: 5615616548609591586}
   - component: {fileID: 254205817793884429}
+  - component: {fileID: 8792285737992984103}
   m_Layer: 5
   m_Name: BackButton
   m_TagString: Untagged
@@ -459,6 +460,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8792285737992984103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4915905921105760810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e952b310f71a07842b83c32664fb9197, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
+  pulse: 0
 --- !u!1 &5699096492752085005
 GameObject:
   m_ObjectHideFlags: 0
@@ -724,6 +738,13 @@ MonoBehaviour:
     Text: {fileID: 0}
     TMP: {fileID: 7520131266679199538}
     Localize: 0
+  - Comment: 
+    Role: 0
+    Identificator: CollectionScreen_IconDyn_02
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 3376944971391592208}
+    Localize: 1
   Animators: []
   Containers: []
   Sliders: []
@@ -862,6 +883,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8815847395239629117, guid: 434e5a4be5e6fab428b4565d8a60d2af, type: 3}
   m_PrefabInstance: {fileID: 8550509199261246229}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3376944971391592208 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6373951778340946949, guid: 434e5a4be5e6fab428b4565d8a60d2af, type: 3}
+  m_PrefabInstance: {fileID: 8550509199261246229}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!114 &7520131266679199538 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2230791836930536487, guid: 434e5a4be5e6fab428b4565d8a60d2af, type: 3}

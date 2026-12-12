@@ -173,16 +173,25 @@ namespace Nyangjari.Tests
                     Container.Resolve<Game>().Save.colorblind = false;
                     while (Navigator.ScreenCount > 1) yield return Navigator.PopAsync().ToCoroutine();
 
-                    // First-run level 1: the rule card, then the Puzzle with the rule banner.
+                    // The lesson board, one shot per step (the paw rests on its first cell under IdleMotion.Still).
                     var game = Container.Resolve<Game>();
-                    game.Save.tutorialDone = false;
-                    game.Play = new PlayRequest(GameMode.Main, 1);
+                    game.Play = new PlayRequest(GameMode.Tutorial, 1);
                     yield return Navigator.PushAsync<IPuzzleScreenView>().ToCoroutine();
-                    yield return Until(() => TopView() is IMessagePopupView, "tutorial card");
-                    yield return Snap(cam, root, lang, "TutorialCard");
-                    yield return Navigator.BackAsync().ToCoroutine();
-                    yield return Snap(cam, root, lang, "PuzzleTutorial");
-                    game.Save.tutorialDone = true;
+                    yield return new WaitForSecondsRealtime(.4f);
+                    yield return Snap(cam, root, lang, "Tutorial1");
+                    yield return DoubleTapCell(Tutorial.FirstCat);
+                    yield return new WaitForSecondsRealtime(1.2f);
+                    yield return Snap(cam, root, lang, "Tutorial2");
+                    foreach (var c in Tutorial.LineCells)
+                    {
+                        yield return TapCell(c);
+                        yield return new WaitForSecondsRealtime(.35f);
+                    }
+                    yield return new WaitForSecondsRealtime(1.2f);
+                    yield return Snap(cam, root, lang, "Tutorial3");
+                    yield return DragCells(Tutorial.TouchCells);
+                    yield return new WaitForSecondsRealtime(1.2f);
+                    yield return Snap(cam, root, lang, "Tutorial4");
                     while (Navigator.ScreenCount > 1) yield return Navigator.PopAsync().ToCoroutine();
 
                     // In-game feedback (auto-X on): the half-way toast with "완성!" units and full region icons, then a cat breaking
@@ -197,6 +206,7 @@ namespace Nyangjari.Tests
                     yield return DoubleTapCell(Enumerable.Range(cat - cat % board.Grid.N, board.Grid.N).First(c => c != cat));
                     yield return Snap(cam, root, lang, "PuzzleMistake", .2f);
                     while (Navigator.ScreenCount > 1) yield return Navigator.PopAsync().ToCoroutine();
+                    game.Save.resumes.Clear(); // a fresh board, not the one just left
                     yield return Navigator.PushAsync<IPuzzleScreenView>().ToCoroutine();
                     yield return PlaceWrongCats(1);
                     yield return Snap(cam, root, lang, "PuzzleWrongToast");

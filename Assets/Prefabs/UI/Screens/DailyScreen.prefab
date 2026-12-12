@@ -724,6 +724,7 @@ GameObject:
   - component: {fileID: 7543506939922151096}
   - component: {fileID: 5636523768199624760}
   - component: {fileID: 8967086844713443833}
+  - component: {fileID: 3717092404940932717}
   m_Layer: 5
   m_Name: PrevButton
   m_TagString: Untagged
@@ -832,6 +833,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3717092404940932717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3530380623830445336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e952b310f71a07842b83c32664fb9197, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
+  pulse: 0
 --- !u!1 &4530835940410067066
 GameObject:
   m_ObjectHideFlags: 0
@@ -1200,6 +1214,7 @@ GameObject:
   - component: {fileID: 139764988538677074}
   - component: {fileID: 5615616548609591586}
   - component: {fileID: 254205817793884429}
+  - component: {fileID: 138145685294737356}
   m_Layer: 5
   m_Name: BackButton
   m_TagString: Untagged
@@ -1308,6 +1323,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &138145685294737356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4915905921105760810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e952b310f71a07842b83c32664fb9197, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
+  pulse: 0
 --- !u!1 &5200621460531344623
 GameObject:
   m_ObjectHideFlags: 0
@@ -1320,6 +1348,7 @@ GameObject:
   - component: {fileID: 6584861720039571031}
   - component: {fileID: 7341413357452761473}
   - component: {fileID: 1326616516867581613}
+  - component: {fileID: 9125934943564811749}
   m_Layer: 5
   m_Name: NextButton
   m_TagString: Untagged
@@ -1428,6 +1457,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &9125934943564811749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5200621460531344623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e952b310f71a07842b83c32664fb9197, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
+  pulse: 0
 --- !u!1 &5601333793903093974
 GameObject:
   m_ObjectHideFlags: 0
@@ -2444,6 +2486,69 @@ MonoBehaviour:
     Text: {fileID: 0}
     TMP: {fileID: 2912613331301286788}
     Localize: 0
+  - Comment: 
+    Role: 0
+    Identificator: DailyScreen_Title_01
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 6984889889385355109}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: DailyScreen_Weekday0_02
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 4129823716756555963}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: DailyScreen_Weekday1_03
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 3790820248954335253}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: DailyScreen_Weekday2_04
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 2530418980243566080}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: DailyScreen_Weekday3_05
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 3906208699901191262}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: DailyScreen_Weekday4_06
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 7959607821303074920}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: DailyScreen_Weekday5_07
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 5974577648276043551}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: DailyScreen_Weekday6_08
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 2524976336022642807}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: DailyScreen_Hint_09
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 6399266930898936261}
+    Localize: 1
   Animators: []
   Containers: []
   Sliders: []

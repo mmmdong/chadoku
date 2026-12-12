@@ -31,10 +31,15 @@ MonoBehaviour:
     reviveCost: 150
     xHintPackSize: 3
     xHintPackCost: 90
+    catHintPackSize: 3
+    catHintPackCost: 250
+    thinkHintPackSize: 3
+    thinkHintPackCost: 150
     furniturePrices: 50000000c80000009001000050000000c80000009001000050000000c80000009001000064000000fa000000f401000064000000fa000000f40100003200000078000000fa0000003200000078000000fa0000003200000078000000fa000000
     unlockDailyLevel: 15
     unlockEventLevel: 30
     unlockTwoCatLevel: 300
+    idleNudgeSeconds: 30
   clearDelay: 1.5
   catSprites:
   - {fileID: 21300000, guid: 54325f31a9f768046bfb495173413db1, type: 3}
@@ -147,3 +152,5 @@ MonoBehaviour:
   sfxWrong: {fileID: 8300000, guid: 5b5e776a0cfe99743b8ef5d0ed4bd3c4, type: 3}
   sfxClear: {fileID: 8300000, guid: c09303ae3399299459d1e429e2b057b5, type: 3}
   sfxBox: {fileID: 8300000, guid: fae78b1e21309f445b7e6f96ad420a78, type: 3}
+  sfxClick: {fileID: 8300000, guid: e080cd84a2ba9ff4b9b6fe7f99c34681, type: 3}
+  bgm: {fileID: 0}

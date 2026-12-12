@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using DG.Tweening;
 using Nyangjari.Core;
 using R3;
@@ -62,18 +63,32 @@ namespace Nyangjari.App
         {
             canvas = GetComponentInParent<Canvas>().rootCanvas;
             WorldCamera = canvas.worldCamera;
-            gesture.Tap += c => moved.OnNext(Board.Tap(c));
-            gesture.DoubleTap += c => moved.OnNext(Board.DoubleTap(c));
+            gesture.Tap += c =>
+            {
+                if (Accepts(c)) moved.OnNext(Board.Tap(c));
+            };
+            gesture.DoubleTap += c =>
+            {
+                if (Accepts(c) && !TapsOnly) moved.OnNext(Board.DoubleTap(c));
+            };
             gesture.DragPreview += ShowPreview;
             gesture.DragCancel += ClearPreview;
             gesture.DragCommit += cells =>
             {
-                var r = Board.DragX(cells);
+                var r = Board.DragX(cells.Where(Accepts));
                 ClearPreview();
                 moved.OnNext(r);
             };
             gesture.Zoom += (f, x, y) => Zoom(f, new Vector2(x, y));
         }
+
+        /// <summary>Tutorial: only these cells react to taps and drags; null = every cell.</summary>
+        public ICollection<int> Only { get; set; }
+
+        /// <summary>Tutorial X steps: a double tap is ignored (its first tap's X stays), so no cat or red X lands on a lesson cell.</summary>
+        public bool TapsOnly { get; set; }
+
+        bool Accepts(int cell) => Only == null || Only.Contains(cell);
 
         public Image Fill(int cell) => fills[cell];
         public Image MarkImage(int cell) => marks[cell];

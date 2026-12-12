@@ -150,6 +150,7 @@ GameObject:
   - component: {fileID: 259922067999015827}
   - component: {fileID: 2592982693329522913}
   - component: {fileID: 8099205737491163034}
+  - component: {fileID: 8471288257341536811}
   m_Layer: 0
   m_Name: SoundToggle
   m_TagString: Untagged
@@ -279,6 +280,19 @@ MonoBehaviour:
   m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
   m_EffectDistance: {x: 4, y: -4}
   m_UseGraphicAlpha: 1
+--- !u!114 &8471288257341536811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 94889724791444366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e952b310f71a07842b83c32664fb9197, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
+  pulse: 0
 --- !u!1 &295601602125134345
 GameObject:
   m_ObjectHideFlags: 0
@@ -292,6 +306,7 @@ GameObject:
   - component: {fileID: 2838534244547520345}
   - component: {fileID: 773887508249635860}
   - component: {fileID: 2501884758788357744}
+  - component: {fileID: 1839717634298999770}
   m_Layer: 0
   m_Name: AutoXToggle
   m_TagString: Untagged
@@ -421,6 +436,19 @@ MonoBehaviour:
   m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
   m_EffectDistance: {x: 4, y: -4}
   m_UseGraphicAlpha: 1
+--- !u!114 &1839717634298999770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 295601602125134345}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e952b310f71a07842b83c32664fb9197, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
+  pulse: 0
 --- !u!1 &408160850931641916
 GameObject:
   m_ObjectHideFlags: 0
@@ -751,6 +779,7 @@ GameObject:
   - component: {fileID: 7674811688408943279}
   - component: {fileID: 5525018463828055912}
   - component: {fileID: 33599374527289827}
+  - component: {fileID: 287964382767646767}
   m_Layer: 0
   m_Name: NotificationsToggle
   m_TagString: Untagged
@@ -880,6 +909,19 @@ MonoBehaviour:
   m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
   m_EffectDistance: {x: 4, y: -4}
   m_UseGraphicAlpha: 1
+--- !u!114 &287964382767646767
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1305186703866656625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e952b310f71a07842b83c32664fb9197, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
+  pulse: 0
 --- !u!1 &1391952639710370181
 GameObject:
   m_ObjectHideFlags: 0
@@ -893,6 +935,7 @@ GameObject:
   - component: {fileID: 328371819198245580}
   - component: {fileID: 1680682852532001640}
   - component: {fileID: 252065053679507648}
+  - component: {fileID: 448848713020132553}
   m_Layer: 5
   m_Name: LangJa
   m_TagString: Untagged
@@ -1017,6 +1060,19 @@ MonoBehaviour:
   m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
   m_EffectDistance: {x: 4, y: -4}
   m_UseGraphicAlpha: 1
+--- !u!114 &448848713020132553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1391952639710370181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e952b310f71a07842b83c32664fb9197, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
+  pulse: 0
 --- !u!1 &1403825880146093587
 GameObject:
   m_ObjectHideFlags: 0
@@ -1553,6 +1609,7 @@ GameObject:
   - component: {fileID: 9460006722719195}
   - component: {fileID: 1440584099579968639}
   - component: {fileID: 4925466227725360564}
+  - component: {fileID: 2702065859806129551}
   m_Layer: 5
   m_Name: LangEn
   m_TagString: Untagged
@@ -1677,6 +1734,19 @@ MonoBehaviour:
   m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
   m_EffectDistance: {x: 4, y: -4}
   m_UseGraphicAlpha: 1
+--- !u!114 &2702065859806129551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1728874490774044306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e952b310f71a07842b83c32664fb9197, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
+  pulse: 0
 --- !u!1 &2344744650436327951
 GameObject:
   m_ObjectHideFlags: 0
@@ -2018,6 +2088,7 @@ GameObject:
   - component: {fileID: 8121026384094668438}
   - component: {fileID: 980854085139418314}
   - component: {fileID: 5218623191566617063}
+  - component: {fileID: 4326913747466176748}
   m_Layer: 0
   m_Name: ColorblindToggle
   m_TagString: Untagged
@@ -2147,6 +2218,19 @@ MonoBehaviour:
   m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
   m_EffectDistance: {x: 4, y: -4}
   m_UseGraphicAlpha: 1
+--- !u!114 &4326913747466176748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2941581549351621407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e952b310f71a07842b83c32664fb9197, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
+  pulse: 0
 --- !u!1 &3263636669190069533
 GameObject:
   m_ObjectHideFlags: 0
@@ -2325,6 +2409,184 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!1 &3522189707054872077
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2670817320737911344}
+  - component: {fileID: 7239320165023388488}
+  - component: {fileID: 219436358187757783}
+  - component: {fileID: 6477898664927942180}
+  m_Layer: 0
+  m_Name: Label
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2670817320737911344
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3522189707054872077}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8518845579704294737}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &7239320165023388488
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3522189707054872077}
+  m_CullTransparentMesh: 1
+--- !u!114 &219436358187757783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3522189707054872077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "\uADDC\uCE59 \uB2E4\uC2DC \uBC30\uC6B0\uAE30"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 09c99c4e7b460b946bfafe0ba8a4be0f, type: 2}
+  m_sharedMaterial: {fileID: 2826737659975473361, guid: 09c99c4e7b460b946bfafe0ba8a4be0f, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 0.29, g: 0.2, b: 0.15, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: 0
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 52
+  m_fontSizeBase: 52
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &6477898664927942180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3522189707054872077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: settings_tutorial
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 219436358187757783}
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 1
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &4811672590538233174
 GameObject:
   m_ObjectHideFlags: 0
@@ -2474,6 +2736,7 @@ GameObject:
   - component: {fileID: 139764988538677074}
   - component: {fileID: 5615616548609591586}
   - component: {fileID: 254205817793884429}
+  - component: {fileID: 5906725876375736333}
   m_Layer: 5
   m_Name: BackButton
   m_TagString: Untagged
@@ -2582,6 +2845,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5906725876375736333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4915905921105760810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e952b310f71a07842b83c32664fb9197, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
+  pulse: 0
 --- !u!1 &5073719527243215425
 GameObject:
   m_ObjectHideFlags: 0
@@ -2807,6 +3083,7 @@ GameObject:
   - component: {fileID: 8098507453298932233}
   - component: {fileID: 2970510001291093718}
   - component: {fileID: 6291006898738110670}
+  - component: {fileID: 9021768395261217233}
   m_Layer: 0
   m_Name: HapticsToggle
   m_TagString: Untagged
@@ -2936,6 +3213,19 @@ MonoBehaviour:
   m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
   m_EffectDistance: {x: 4, y: -4}
   m_UseGraphicAlpha: 1
+--- !u!114 &9021768395261217233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6108349600851418053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e952b310f71a07842b83c32664fb9197, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
+  pulse: 0
 --- !u!1 &6168701454766580490
 GameObject:
   m_ObjectHideFlags: 0
@@ -2949,6 +3239,7 @@ GameObject:
   - component: {fileID: 4774951027790696515}
   - component: {fileID: 5879564630846874087}
   - component: {fileID: 6640823187459437751}
+  - component: {fileID: 5062815622991090940}
   m_Layer: 5
   m_Name: LangKo
   m_TagString: Untagged
@@ -3073,6 +3364,19 @@ MonoBehaviour:
   m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
   m_EffectDistance: {x: 4, y: -4}
   m_UseGraphicAlpha: 1
+--- !u!114 &5062815622991090940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6168701454766580490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e952b310f71a07842b83c32664fb9197, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
+  pulse: 0
 --- !u!1 &6398829089353902179
 GameObject:
   m_ObjectHideFlags: 0
@@ -3251,6 +3555,157 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!1 &6659551695433820380
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8518845579704294737}
+  - component: {fileID: 366290604725609259}
+  - component: {fileID: 9051085140598417356}
+  - component: {fileID: 2490299896250470158}
+  - component: {fileID: 2217316117874112593}
+  - component: {fileID: 8301130862436872496}
+  m_Layer: 5
+  m_Name: TutorialButton
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &8518845579704294737
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6659551695433820380}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2670817320737911344}
+  m_Father: {fileID: 341438846738297153}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0, y: -1220}
+  m_SizeDelta: {x: 960, y: 130}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!222 &366290604725609259
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6659551695433820380}
+  m_CullTransparentMesh: 1
+--- !u!114 &9051085140598417356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6659551695433820380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: -10, z: 0, w: -10}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: d2b99db1b7846a8418813afc9e5bfcd9, type: 3}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2490299896250470158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6659551695433820380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 9051085140598417356}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &2217316117874112593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6659551695433820380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.22745098, b: 0.16470589, a: 1}
+  m_EffectDistance: {x: 4, y: -4}
+  m_UseGraphicAlpha: 1
+--- !u!114 &8301130862436872496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6659551695433820380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e952b310f71a07842b83c32664fb9197, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
+  pulse: 0
 --- !u!1 &7009179419363315837
 GameObject:
   m_ObjectHideFlags: 0
@@ -3999,7 +4454,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -1260}
+  m_AnchoredPosition: {x: 0, y: -1390}
   m_SizeDelta: {x: 960, y: 70}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &6154173280409980335
@@ -4324,6 +4779,7 @@ RectTransform:
   - {fileID: 8654439766097859201}
   - {fileID: 2080746541869697805}
   - {fileID: 8271224481068582737}
+  - {fileID: 8518845579704294737}
   - {fileID: 694180004032178956}
   - {fileID: 5867541008174916154}
   - {fileID: 7041239051901357165}
@@ -4402,6 +4858,9 @@ MonoBehaviour:
   - Comment: 
     Role: 33
     Button: {fileID: 1680682852532001640}
+  - Comment: 
+    Role: 46
+    Button: {fileID: 2490299896250470158}
   Texts:
   - Comment: 
     Role: 33
@@ -4410,6 +4869,83 @@ MonoBehaviour:
     Text: {fileID: 0}
     TMP: {fileID: 1259767603944112862}
     Localize: 0
+  - Comment: 
+    Role: 0
+    Identificator: SettingsScreen_Title_01
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 6984889889385355109}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: SettingsScreen_LangLabel_02
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 6547262941072071076}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: SettingsScreen_LabelDyn_03
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 2104447658736758814}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: SettingsScreen_LabelDyn_04
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 6868530961222872454}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: SettingsScreen_LabelDyn_05
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 6628994335234755217}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: SettingsScreen_Label_06
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 6963925076101500527}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: SettingsScreen_Label_07
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 4214728436313129900}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: SettingsScreen_Label_08
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 801149156717401678}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: SettingsScreen_Label_09
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 8108952192570076918}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: SettingsScreen_Label_10
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 8528263006033039486}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: SettingsScreen_Label_11
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 219436358187757783}
+    Localize: 1
   Animators: []
   Containers: []
   Sliders: []

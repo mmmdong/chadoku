@@ -59,6 +59,7 @@ namespace Nyangjari.Tests
             notifications = false,
             sound = false,
             boxesPending = 3,
+            resumes = { new Resume { level = "m0042", marks = "0120", hearts = 2, mistakes = 1, seconds = 95, hints = 1 } },
         };
 
         [Test]
@@ -68,13 +69,18 @@ namespace Nyangjari.Tests
             SaveStore.Save(a);
             var b = SaveStore.Load();
             var fields = typeof(SaveData).GetFields(BindingFlags.Public | BindingFlags.Instance);
-            Assert.AreEqual(30, fields.Length, "new SaveData field: add it to Filled() so the round trip covers it");
+            Assert.AreEqual(31, fields.Length, "new SaveData field: add it to Filled() so the round trip covers it");
             foreach (var f in fields)
             {
                 var x = f.GetValue(a);
                 var y = f.GetValue(b);
                 var fresh = f.GetValue(new SaveData());
-                if (x is System.Collections.IEnumerable xs && !(x is string))
+                if (x is System.Collections.Generic.List<Resume> rs) // classes: compare by content
+                {
+                    CollectionAssert.AreEqual(rs.Select(JsonUtility.ToJson), ((System.Collections.Generic.List<Resume>)y).Select(JsonUtility.ToJson), f.Name);
+                    CollectionAssert.IsNotEmpty(rs, f.Name + " must be non-default in Filled()");
+                }
+                else if (x is System.Collections.IEnumerable xs && !(x is string))
                 {
                     CollectionAssert.AreEqual(xs, (System.Collections.IEnumerable)y, f.Name);
                     CollectionAssert.AreNotEqual((System.Collections.IEnumerable)fresh, xs, f.Name + " must be non-default in Filled()");

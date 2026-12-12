@@ -109,6 +109,7 @@ rarity_rare,희귀,Rare,レア
 rarity_limited,한정,Limited,げんてい
 collection_title,컬렉션 {0}/{1},Collection {0}/{1},コレクション {0}/{1}
 collection_openbox,상자 열기 ({0}),Open Box ({0}),箱を開ける ({0})
+collection_unknown,누구일까요?,Who's this?,だれかな?
 cat_00,치즈,Cheese,チーズ
 cat_01,콩이,Bean,マメ
 cat_02,나비,Butterfly,ちょうちょ
@@ -224,18 +225,16 @@ settings_colorblind,색약 모드,Colour-blind mode,色覚サポート
 settings_haptics,진동,Haptics,振動
 settings_notifications,알림,Notifications,通知
 settings_sound,소리,Sound,サウンド
-tut1_title,규칙 1 · 줄,Rule 1: Lines,ルール1 · 行と列
-tut1_body,"가로줄마다, 세로줄마다 고양이 1마리!
-칸을 한 번 누르면 X, 빠르게 두 번 누르면 고양이가 놓여요.","One cat in every row and every column!
-Tap a square once for an X, double tap to place a cat.","横の行ごと、縦の列ごとにネコは1匹!
-マスを1回タップでX、すばやく2回タップでネコを置けます。"
-tut2_title,규칙 2 · 색 구역,Rule 2: Colour regions,ルール2 · 色のエリア
-tut2_body,색 구역마다 고양이 1마리!,One cat in every colour region!,色のエリアごとにネコは1匹!
-tut3_title,규칙 3 · 대각선,Rule 3: Diagonals,ルール3 · ななめ
-tut3_body,고양이끼리는 대각선으로도 닿으면 안 돼요.,"Cats can't touch, not even diagonally.",ネコどうしはななめでも ふれてはいけません。
-tut_banner_1,"줄마다 고양이 1마리 · 한 번 탭 = X, 두 번 탭 = 고양이","One cat per line · tap = X, double tap = cat",行・列ごとにネコ1匹 · 1回タップ=X、2回タップ=ネコ
-tut_banner_2,색 구역마다 고양이 1마리,One cat per colour region,色のエリアごとにネコ1匹
-tut_banner_3,고양이끼리 대각선으로도 닿으면 안 돼요,"Cats can't touch, even diagonally",ネコどうしはななめでもふれちゃダメ
+puzzle_tutorial,규칙 배우기,How to Play,あそびかた
+tut_step,연습 {0}/{1},Practice {0}/{1},れんしゅう {0}/{1}
+tut_s1,혼자인 칸을 두 번 탭해서 고양이를 놓아요,Double-tap the lone square to place a cat,ひとりぼっちのマスを2回タップしてネコを置こう
+tut_s2,같은 줄엔 1마리뿐! 탭해서 X로 표시해요,One cat per line! Tap to mark these X,同じ列には1匹だけ!タップでXをつけよう
+tut_s3,옆 칸엔 못 와요! 쓸어서 한 번에 X 표시,No cats next to it! Swipe to mark X,となりには来られない!なぞってXをつけよう
+tut_s4,이제 남은 고양이 3마리를 직접 찾아봐요!,Now find the other 3 cats yourself!,残りのネコ3匹を自分で見つけよう!
+tut_good,잘했어요!,Well done!,よくできました!
+tut_done_title,규칙을 다 배웠어요!,You've Got the Rules!,ルールはバッチリ!
+tut_done_body,"줄마다, 색 구역마다 고양이 1마리. 서로 닿지 않게! 이제 진짜 퍼즐을 풀어 봐요.","One cat per row, column and colour region, never touching. Now try a real puzzle!",行・列・色のエリアごとにネコ1匹、くっつけないで!さあ本番のパズルに挑戦しよう。
+settings_tutorial,규칙 다시 배우기,Replay Tutorial,あそびかたをもう一度
 notif_daily_title,오늘의 데일리 퍼즐,Today's Daily Puzzle,今日のデイリーパズル
 notif_daily_body,새 데일리 퍼즐이 기다리고 있어요. 냥이들이 보고 싶대요!,A new daily puzzle is waiting. The cats miss you!,新しいデイリーパズルが待っています。ネコたちが会いたがっています!
 notif_streak_title,연속 접속이 끊기기 전에!,Keep your streak alive!,連続ログインが途切れる前に!

@@ -44,7 +44,8 @@ namespace Nyangjari.App
         }
     }
 
-    public enum GameMode { Main, Daily, Event, TwoCat }
+    /// <summary>Tutorial = the first-run lesson board (<see cref="Nyangjari.Core.Tutorial"/>), also replayed from Settings.</summary>
+    public enum GameMode { Main, Daily, Event, TwoCat, Tutorial }
 
     /// <summary>Which puzzle the Puzzle screen plays.</summary>
     public sealed class PlayRequest

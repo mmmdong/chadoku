@@ -455,6 +455,10 @@ MonoBehaviour:
     m_Key: collection_openbox
     m_Metadata:
       m_Items: []
+  - m_Id: 916140025401344
+    m_Key: collection_unknown
+    m_Metadata:
+      m_Items: []
   - m_Id: 50400661557257
     m_Key: cat_00
     m_Metadata:
@@ -903,40 +907,44 @@ MonoBehaviour:
     m_Key: settings_sound
     m_Metadata:
       m_Items: []
-  - m_Id: 59264916213766
-    m_Key: tut1_title
+  - m_Id: 915733526040576
+    m_Key: puzzle_tutorial
     m_Metadata:
       m_Items: []
-  - m_Id: 59264916213767
-    m_Key: tut1_body
+  - m_Id: 915733563789312
+    m_Key: tut_step
     m_Metadata:
       m_Items: []
-  - m_Id: 59264916213768
-    m_Key: tut2_title
+  - m_Id: 915733563789313
+    m_Key: tut_s1
     m_Metadata:
       m_Items: []
-  - m_Id: 59264916213769
-    m_Key: tut2_body
+  - m_Id: 915733563789314
+    m_Key: tut_s2
     m_Metadata:
       m_Items: []
-  - m_Id: 59264916213770
-    m_Key: tut3_title
+  - m_Id: 915733563789315
+    m_Key: tut_s3
     m_Metadata:
       m_Items: []
-  - m_Id: 59264916213771
-    m_Key: tut3_body
+  - m_Id: 915733563789316
+    m_Key: tut_s4
     m_Metadata:
       m_Items: []
-  - m_Id: 59264916213772
-    m_Key: tut_banner_1
+  - m_Id: 915733563789317
+    m_Key: tut_good
     m_Metadata:
       m_Items: []
-  - m_Id: 59264916213773
-    m_Key: tut_banner_2
+  - m_Id: 915733563789318
+    m_Key: tut_done_title
     m_Metadata:
       m_Items: []
-  - m_Id: 59264916213774
-    m_Key: tut_banner_3
+  - m_Id: 915733563789319
+    m_Key: tut_done_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 915733563789320
+    m_Key: settings_tutorial
     m_Metadata:
       m_Items: []
   - m_Id: 61548706353152

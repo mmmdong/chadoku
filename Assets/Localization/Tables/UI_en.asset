@@ -718,45 +718,6 @@ MonoBehaviour:
     m_Localized: Sound
     m_Metadata:
       m_Items: []
-  - m_Id: 59264916213766
-    m_Localized: 'Rule 1: Lines'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 59264916213767
-    m_Localized: 'One cat in every row and every column!
-
-      Tap a square once
-      for an X, double tap to place a cat.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 59264916213768
-    m_Localized: 'Rule 2: Colour regions'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 59264916213769
-    m_Localized: One cat in every colour region!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 59264916213770
-    m_Localized: 'Rule 3: Diagonals'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 59264916213771
-    m_Localized: Cats can't touch, not even diagonally.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 59264916213772
-    m_Localized: "One cat per line \xB7 tap = X, double tap = cat"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 59264916213773
-    m_Localized: One cat per colour region
-    m_Metadata:
-      m_Items: []
-  - m_Id: 59264916213774
-    m_Localized: Cats can't touch, even diagonally
-    m_Metadata:
-      m_Items: []
   - m_Id: 61548706353152
     m_Localized: Today's Daily Puzzle
     m_Metadata:
@@ -963,6 +924,51 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 188255425744934
     m_Localized: Think Hint +{0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 915733526040576
+    m_Localized: How to Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 915733563789312
+    m_Localized: Practice {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 915733563789313
+    m_Localized: Double-tap the lone square to place a cat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 915733563789314
+    m_Localized: One cat per line! Tap to mark these X
+    m_Metadata:
+      m_Items: []
+  - m_Id: 915733563789315
+    m_Localized: No cats next to it! Swipe to mark X
+    m_Metadata:
+      m_Items: []
+  - m_Id: 915733563789316
+    m_Localized: Now find the other 3 cats yourself!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 915733563789317
+    m_Localized: Well done!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 915733563789318
+    m_Localized: You've Got the Rules!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 915733563789319
+    m_Localized: One cat per row, column and colour region, never touching. Now try
+      a real puzzle!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 915733563789320
+    m_Localized: Replay Tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916140025401344
+    m_Localized: Who's this?
     m_Metadata:
       m_Items: []
   references:

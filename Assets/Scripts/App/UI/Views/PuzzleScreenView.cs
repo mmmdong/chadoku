@@ -20,6 +20,7 @@ namespace Nyangjari.App
         static readonly TextRole[] HintCounts = { TextRole.XHintCount, TextRole.CatHintCount, TextRole.ThinkCount };
         static readonly StateRole[] HintStocked = { StateRole.XHintStocked, StateRole.CatHintStocked, StateRole.ThinkStocked };
         static readonly StateRole[] HintEmpty = { StateRole.XHintEmpty, StateRole.CatHintEmpty, StateRole.ThinkEmpty };
+        static readonly ButtonRole[] HintButtons = { ButtonRole.XHint, ButtonRole.CatHint, ButtonRole.Think };
 
         [SerializeField] StatefulComponent stateful;
         [SerializeField] BoardView board;
@@ -27,6 +28,8 @@ namespace Nyangjari.App
         [SerializeField] Sprite catHead;
         [SerializeField] Toast toast;
         [SerializeField] Color ruleBrokenColor = new Color(1f, .62f, .58f);
+        // Tutorial (inactive, last children of the screen root): the paw, its pivot on the touching toe, and the press ripple.
+        [SerializeField] RectTransform paw, ring;
 
         readonly List<Image> regionIcons = new List<Image>();
         readonly List<GameObject> floats = new List<GameObject>(); // "완성!" labels still in the air
@@ -145,5 +148,86 @@ namespace Nyangjari.App
         }
 
         public void ShowToast(Sprite icon, string key, params object[] args) => toast.Show(icon, key, args);
+
+        public void SetTutorialStep(int step, int total, Rule rule)
+        {
+            stateful.Label(TextRole.SizeLabel).SetKey("tut_step", step, total); // 연습 {0}/{1}
+            for (var i = 0; i < RuleCards.Length; i++)
+            {
+                var card = stateful.GetImage(RuleCards[i]).Image.transform;
+                var group = card.TryGetComponent<CanvasGroup>(out var g) ? g : card.gameObject.AddComponent<CanvasGroup>(); // not ??: Unity's fake null
+                var lit = rule == Rule.None || (int)rule == i;
+                group.alpha = lit ? 1f : .35f;
+                card.DOKill();
+                card.localScale = Vector3.one;
+                if (lit && rule != Rule.None && !IdleMotion.Still)
+                    card.DOScale(1.06f, .5f).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo).SetUpdate(true).SetLink(card.gameObject);
+            }
+        }
+
+        Sequence pawLoop;
+
+        public void Point(IReadOnlyList<int> cells, PawGesture gesture)
+        {
+            pawLoop?.Kill();
+            paw.gameObject.SetActive(cells != null);
+            ring.gameObject.SetActive(false);
+            if (cells == null) return;
+            // Screen-root local positions: they hold while the whole screen slides in.
+            var at = new Vector3[cells.Count];
+            for (var i = 0; i < at.Length; i++) at[i] = paw.parent.InverseTransformPoint(board.CellCentre(cells[i]));
+            var group = paw.GetComponent<CanvasGroup>();
+            paw.localPosition = at[0] + Vector3.down * 60f;
+            paw.localScale = Vector3.one;
+            group.alpha = 0f;
+            pawLoop = DOTween.Sequence().SetUpdate(true).SetLink(paw.gameObject).SetLoops(-1)
+                .Append(paw.DOLocalMove(at[0], .35f).SetEase(Ease.OutQuad))
+                .Join(group.DOFade(1f, .25f));
+            if (gesture == PawGesture.Drag)
+            {
+                Press(at[0]);
+                for (var i = 1; i < at.Length; i++) pawLoop.Append(paw.DOLocalMove(at[i], .3f).SetEase(Ease.InOutSine));
+                pawLoop.Append(paw.DOScale(1f, .1f));
+            }
+            else
+            {
+                Press(at[0]);
+                pawLoop.Append(paw.DOScale(1f, .1f));
+                if (gesture == PawGesture.DoubleTap)
+                {
+                    Press(at[0]);
+                    pawLoop.Append(paw.DOScale(1f, .1f));
+                }
+            }
+            pawLoop.AppendInterval(.5f).Append(group.DOFade(0f, .2f)).AppendInterval(.3f);
+            if (IdleMotion.Still) pawLoop.Goto(.4f); // captures: the paw resting on the first cell
+
+            // A press: the paw squashes while a ripple ring spreads from the touch point.
+            void Press(Vector3 point)
+            {
+                pawLoop.Append(paw.DOScale(.85f, .1f)).AppendCallback(() =>
+                {
+                    ring.localPosition = point;
+                    ring.localScale = Vector3.one * .3f;
+                    ring.gameObject.SetActive(true);
+                    var image = ring.GetComponent<Image>();
+                    image.DOKill();
+                    ring.DOKill(); // a double tap's second ring restarts the first
+                    image.color = Color.white;
+                    image.DOFade(0f, .45f).SetUpdate(true).SetLink(ring.gameObject);
+                    ring.DOScale(1.2f, .45f).SetEase(Ease.OutQuad).SetUpdate(true).SetLink(ring.gameObject);
+                });
+            }
+        }
+
+        public void Nudge(HintKind kind)
+        {
+            var t = stateful.GetButton(HintButtons[(int)kind]).Button.transform;
+            t.DOKill(true);
+            DOTween.Sequence().SetTarget(t).SetUpdate(true).SetLink(t.gameObject)
+                .Append(t.DOPunchRotation(new Vector3(0f, 0f, 14f), .6f, 8, .6f)).Join(t.DOPunchScale(Vector3.one * .12f, .6f, 6, .6f))
+                .AppendInterval(.15f)
+                .Append(t.DOPunchRotation(new Vector3(0f, 0f, 14f), .6f, 8, .6f)).Join(t.DOPunchScale(Vector3.one * .12f, .6f, 6, .6f));
+        }
     }
 }

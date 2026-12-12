@@ -832,6 +832,7 @@ GameObject:
   - component: {fileID: 139764988538677074}
   - component: {fileID: 5615616548609591586}
   - component: {fileID: 254205817793884429}
+  - component: {fileID: 1569256132355585207}
   m_Layer: 5
   m_Name: BackButton
   m_TagString: Untagged
@@ -940,6 +941,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1569256132355585207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4915905921105760810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e952b310f71a07842b83c32664fb9197, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
+  pulse: 0
 --- !u!1 &5699096492752085005
 GameObject:
   m_ObjectHideFlags: 0

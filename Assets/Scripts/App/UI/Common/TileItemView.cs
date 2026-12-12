@@ -9,22 +9,20 @@ namespace Nyangjari.App
     /// <summary>Item prefab root (next to ListItem and a Button): one <see cref="TileData"/> card. Bind uses only serialized references.</summary>
     public sealed class TileItemView : MonoBehaviour, IListItemView<TileData>
     {
-        static readonly Color Silhouette = new Color(0.16f, 0.15f, 0.2f, 1f);
-
         [SerializeField] Image card, icon;
         [SerializeField] GameObject selected, unknown, priceRow;
         [SerializeField] LocalizeStringEvent label, status;
         [SerializeField] TMP_Text price;
+        [SerializeField] Sprite unknownCat; // a locked cat: the shared pose as a cream silhouette
 
         public void Bind(TileData tile)
         {
-            card.color = tile.Locked ? new Color(0.88f, 0.89f, 0.92f, 1f) : tile.Tint;
-            icon.sprite = tile.Icon;
-            icon.color = tile.Locked ? Silhouette : Color.white;
+            card.color = tile.Locked ? Color.Lerp(tile.Tint, Color.white, .4f) : tile.Tint; // a paler rarity colour hints what hides there
+            icon.sprite = tile.Locked ? unknownCat : tile.Icon;
             selected.SetActive(tile.Selected);
             unknown.SetActive(tile.Locked);
-            Set(label, tile.Locked ? null : tile.LabelKey, tile.LabelArgs);
-            Set(status, tile.Locked ? null : tile.StatusKey);
+            Set(label, tile.Locked ? "collection_unknown" : tile.LabelKey, tile.LabelArgs);
+            Set(status, tile.StatusKey);
             priceRow.SetActive(tile.Price > 0);
             price.text = tile.Price.ToString("N0");
         }

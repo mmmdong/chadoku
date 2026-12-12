@@ -128,6 +128,28 @@ namespace Nyangjari.Core
             Status = BoardStatus.Playing;
         }
 
+        /// <summary>The marks as one digit per cell, for <see cref="Restore"/>.</summary>
+        public string MarksText => string.Concat(marks.Select(m => (char)('0' + (int)m)));
+
+        /// <summary>Resumes a saved attempt (<see cref="MarksText"/>); 0 hearts resumes as Failed. Undo history starts empty.
+        /// False (board left fresh) when the text doesn't fit this level: wrong length or digit, a cat off the solution, a red X on it.</summary>
+        public bool Restore(string text, int hearts, int mistakes)
+        {
+            Restart();
+            if (text == null || text.Length != marks.Length) return false;
+            for (var i = 0; i < text.Length; i++)
+            {
+                var m = (Mark)(text[i] - '0');
+                var answer = Array.IndexOf(Level.solution, i) >= 0;
+                if (m < Mark.Empty || m > Mark.WrongX || m == Mark.Cat && !answer || m == Mark.WrongX && answer) return false;
+            }
+            for (var i = 0; i < marks.Length; i++) marks[i] = (Mark)(text[i] - '0');
+            Hearts = Math.Min(hearts, MaxHearts);
+            Mistakes = mistakes;
+            Status = Hearts <= 0 ? BoardStatus.Failed : BoardStatus.Playing;
+            return true;
+        }
+
         public void Restart()
         {
             Array.Clear(marks, 0, marks.Length);

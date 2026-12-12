@@ -43,24 +43,58 @@ namespace Nyangjari.App
         }
     }
 
-    /// <summary>One-shot sound effects (no BGM). Callers pass <c>save.sound</c>; <see cref="LastPlayed"/> is the last clip name played (tests).</summary>
+    /// <summary>One-shot sound effects, the button click and the looping music. <see cref="Play"/> callers pass <c>save.sound</c>;
+    /// <see cref="LastPlayed"/> is the last clip name played (tests).</summary>
     public static class Sfx
     {
         public static string LastPlayed;
-        static AudioSource source;
+        static AudioSource source, music;
+        static AudioClip click;
+        static SaveData settings;
+
+        /// <summary>Boot: the click clip, the save whose <c>sound</c> setting gates <see cref="Click"/>, and starts the music.</summary>
+        public static void Init(GameConfigAsset config, SaveData save)
+        {
+            click = config.sfxClick;
+            settings = save;
+            Music(config.bgm, save.sound);
+        }
+
+        /// <summary>A button press (<see cref="PressScale"/>).</summary>
+        public static void Click() => Play(click, settings != null && settings.sound);
 
         public static void Play(AudioClip clip, bool on)
         {
             if (!on || clip == null) return;
             LastPlayed = clip.name;
-            if (source == null)
-            {
-                var go = new GameObject("Sfx");
-                UnityEngine.Object.DontDestroyOnLoad(go);
-                source = go.AddComponent<AudioSource>();
-                source.playOnAwake = false;
-            }
+            if (source == null) source = NewSource();
             source.PlayOneShot(clip);
+        }
+
+        /// <summary>Loops <paramref name="clip"/> while <paramref name="on"/>, else stops; called again when the sound setting changes.</summary>
+        public static void Music(AudioClip clip, bool on)
+        {
+            if (music == null)
+            {
+                music = NewSource();
+                music.loop = true;
+                music.volume = .5f; // under the effects
+            }
+            if (!on || clip == null) music.Stop();
+            else if (!music.isPlaying || music.clip != clip)
+            {
+                music.clip = clip;
+                music.Play();
+            }
+        }
+
+        static AudioSource NewSource()
+        {
+            var go = GameObject.Find("Sfx") ?? new GameObject("Sfx");
+            UnityEngine.Object.DontDestroyOnLoad(go);
+            var s = go.AddComponent<AudioSource>();
+            s.playOnAwake = false;
+            return s;
         }
     }
 

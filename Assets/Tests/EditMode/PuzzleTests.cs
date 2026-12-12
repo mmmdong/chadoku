@@ -372,5 +372,46 @@ namespace Nyangjari.Tests
             Assert.AreEqual(BoardStatus.Solved, b2.Status);
             Assert.AreEqual(16, Cats(b2).Length);
         }
+    
+        [Test]
+        public void Tutorial_HasOneAnswer_ReachedByLogic()
+        {
+            var l = Tutorial.Level();
+            Assert.AreEqual(1, Uniqueness.Count(l.Grid));
+            Assert.AreEqual(l.solution, TechniqueSolver.SolveLogically(l.Grid, false).State.Cats.ToArray());
+            // The scripted steps really are the rules: the first cat is forced, the line and touch cells are blocked by it.
+            Assert.AreEqual(1, l.Grid.Units[2 * l.Grid.N + l.Grid.Region[Tutorial.FirstCat]].Length, "a one-cell region");
+            Assert.IsTrue(Tutorial.LineCells.All(c => l.Grid.Row(c) == 0 || l.Grid.Col(c) == l.Grid.Col(Tutorial.FirstCat)));
+            Assert.IsTrue(Tutorial.TouchCells.All(c => l.Grid.Neighbours(Tutorial.FirstCat).Contains(c)));
+            Assert.IsFalse(Tutorial.LineCells.Concat(Tutorial.TouchCells).Intersect(l.solution).Any());
+        }
+
+        [Test]
+        public void Restore_RoundTripsMarksHeartsAndMistakes()
+        {
+            var b = new Board(L5());
+            b.Tap(1);
+            b.DoubleTap(0);
+            b.DoubleTap(2); // wrong: red X, heart lost
+            var copy = new Board(L5());
+            Assert.IsTrue(copy.Restore(b.MarksText, b.Hearts, b.Mistakes));
+            CollectionAssert.AreEqual(b.Marks, copy.Marks);
+            Assert.AreEqual(2, copy.Hearts);
+            Assert.AreEqual(1, copy.Mistakes);
+            Assert.AreEqual(BoardStatus.Playing, copy.Status);
+            Assert.IsTrue(copy.DoubleTap(7).Changed.Contains(7), "play goes on");
+
+            Assert.IsTrue(copy.Restore(b.MarksText, 0, 3));
+            Assert.AreEqual(BoardStatus.Failed, copy.Status, "left on the fail popup");
+            Assert.IsFalse(copy.Restore("012", 3, 0), "another level's marks");
+            var catOff = new string('0', 25).ToCharArray();
+            catOff[1] = '2'; // a cat on a non-solution cell: another puzzle under the same id
+            Assert.IsFalse(copy.Restore(new string(catOff), 3, 0));
+            var redOn = new string('0', 25).ToCharArray();
+            redOn[7] = '3'; // a red X on a solution cell
+            Assert.IsFalse(copy.Restore(new string(redOn), 3, 0));
+            Assert.IsTrue(copy.Marks.All(m => m == Mark.Empty));
+            Assert.AreEqual(BoardStatus.Playing, copy.Status);
+        }
     }
 }

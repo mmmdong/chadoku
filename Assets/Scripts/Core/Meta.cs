@@ -275,6 +275,43 @@ namespace Nyangjari.Core
         }
     }
 
+    /// <summary>
+    /// First-run lesson board, 4×4 with one answer (cats 2, 4, 11, 13):
+    /// <code>
+    /// A A B C    B = the lone cell 2: its cat is forced (region rule)
+    /// A A C C    then row 0 and column 2 are X (line rule), its neighbours 5 and 7 too (touch rule),
+    /// D D D C    which leaves row 1 one cell (4), row 2 one (11), row 3 one (13).
+    /// D D C C
+    /// </code>
+    /// </summary>
+    public static class Tutorial
+    {
+        public const string Id = "tutorial";
+        public const int FirstCat = 2;
+        public static readonly int[] LineCells = { 0, 1, 3, 6, 10, 14 };
+        /// <summary>The drag path: 5 and 7 touch the first cat; 6 between them is already X.</summary>
+        public static readonly int[] TouchCells = { 5, 6, 7 };
+
+        public static Level Level() => new Level { id = Id, size = 4, regions = "AABCAACCDDDCDDCC", solution = new[] { 2, 4, 11, 13 } };
+    }
+
+    /// <summary>Levels left mid-way (by level id), newest last; the oldest is dropped past <see cref="Max"/>.</summary>
+    public static class Resumes
+    {
+        public const int Max = 4;
+
+        public static Resume Find(SaveData s, string level) => string.IsNullOrEmpty(level) ? null : s.resumes.Find(r => r.level == level);
+
+        public static void Put(SaveData s, Resume r)
+        {
+            Drop(s, r.level);
+            s.resumes.Add(r);
+            if (s.resumes.Count > Max) s.resumes.RemoveAt(0);
+        }
+
+        public static void Drop(SaveData s, string level) => s.resumes.RemoveAll(r => r.level == level);
+    }
+
     /// <summary>The Result popup's title for a cleared board.</summary>
     public enum ClearGrade { Perfect, Clean, Good, Done }
 

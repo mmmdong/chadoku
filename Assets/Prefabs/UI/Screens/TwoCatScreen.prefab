@@ -455,6 +455,7 @@ GameObject:
   - component: {fileID: 139764988538677074}
   - component: {fileID: 5615616548609591586}
   - component: {fileID: 254205817793884429}
+  - component: {fileID: 2009675398636357274}
   m_Layer: 5
   m_Name: BackButton
   m_TagString: Untagged
@@ -563,6 +564,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2009675398636357274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4915905921105760810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e952b310f71a07842b83c32664fb9197, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
+  pulse: 0
 --- !u!1 &5699096492752085005
 GameObject:
   m_ObjectHideFlags: 0
@@ -819,6 +833,13 @@ MonoBehaviour:
     Text: {fileID: 0}
     TMP: {fileID: 6984889889385355109}
     Localize: 0
+  - Comment: 
+    Role: 0
+    Identificator: TwoCatScreen_Rules_01
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 6113079291683395267}
+    Localize: 1
   Animators: []
   Containers: []
   Sliders: []

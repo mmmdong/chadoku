@@ -2079,6 +2079,7 @@ GameObject:
   - component: {fileID: 139764988538677074}
   - component: {fileID: 5615616548609591586}
   - component: {fileID: 254205817793884429}
+  - component: {fileID: 5501292680756658593}
   m_Layer: 5
   m_Name: BackButton
   m_TagString: Untagged
@@ -2187,6 +2188,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5501292680756658593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4915905921105760810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e952b310f71a07842b83c32664fb9197, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.PressScale
+  pulse: 0
 --- !u!1 &5427814115099638932
 GameObject:
   m_ObjectHideFlags: 0
@@ -3931,6 +3945,27 @@ MonoBehaviour:
     Text: {fileID: 0}
     TMP: {fileID: 2313628939314596439}
     Localize: 0
+  - Comment: 
+    Role: 0
+    Identificator: ShopScreen_Title_10
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 6984889889385355109}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: ShopScreen_Label_11
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 1630982678134830446}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: ShopScreen_Label_12
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 4202996214955581794}
+    Localize: 1
   Animators: []
   Containers: []
   Sliders: []
@@ -5577,6 +5612,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4817608604254321330, guid: 3358c05d4e6dc8a4f9983d361b9da16b, type: 3}
   m_PrefabInstance: {fileID: 4906151011298959623}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1630982678134830446 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5959472059442484329, guid: 3358c05d4e6dc8a4f9983d361b9da16b, type: 3}
+  m_PrefabInstance: {fileID: 4906151011298959623}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!114 &5319346328058942771 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 991982778031453236, guid: 3358c05d4e6dc8a4f9983d361b9da16b, type: 3}
@@ -5717,6 +5763,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4817608604254321330, guid: 3358c05d4e6dc8a4f9983d361b9da16b, type: 3}
   m_PrefabInstance: {fileID: 7557117730819831051}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4202996214955581794 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5959472059442484329, guid: 3358c05d4e6dc8a4f9983d361b9da16b, type: 3}
+  m_PrefabInstance: {fileID: 7557117730819831051}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!114 &7288088213955854655 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 991982778031453236, guid: 3358c05d4e6dc8a4f9983d361b9da16b, type: 3}
