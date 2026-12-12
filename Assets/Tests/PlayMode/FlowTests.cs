@@ -1632,5 +1632,15 @@ namespace Nyangjari.Tests
                 yield return null;
             }
         }
+
+        // UniTask counterparts for the UniTask-style tests (no coroutines in new tests).
+        protected static UniTask Seconds(float s) => UniTask.Delay(TimeSpan.FromSeconds(s), DelayType.Realtime);
+
+        protected static async UniTask WaitFor(Func<bool> condition, string what, float timeout = 10f)
+        {
+            using var cts = new System.Threading.CancellationTokenSource(); // a timeout also stops the polling
+            try { await UniTask.WaitUntil(condition, cancellationToken: cts.Token).Timeout(TimeSpan.FromSeconds(timeout), DelayType.Realtime, taskCancellationTokenSource: cts); }
+            catch (TimeoutException) { Assert.Fail($"Timed out waiting for {what}"); }
+        }
     }
 }

@@ -19,7 +19,9 @@
         "StatefulUI.Runtime",
         "StatefulUISupport",
         "UIFramework.StatefulUI",
-        "Coffee.UIParticle"
+        "Coffee.UIParticle",
+        "spine-unity",
+        "spine-csharp"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

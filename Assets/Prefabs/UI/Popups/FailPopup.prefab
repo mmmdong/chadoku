@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5885532861844848317}
   - component: {fileID: 790804379220654656}
   - component: {fileID: 2440747419646817583}
+  - component: {fileID: 1854748118583977601}
   m_Layer: 0
   m_Name: Mascot
   m_TagString: Untagged
@@ -31,7 +32,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4195292155262018452}
   m_Father: {fileID: 960934354685702450}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
@@ -110,10 +112,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.IdleMotion
   intro: 0
-  breathe: 1
+  breathe: 0
   accent: 3
   every: 3
   strength: 1
+--- !u!114 &1854748118583977601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 645215505322216644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1864ecf2671372d4abadd0de2970a80f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nyangjari.App::Nyangjari.App.SpineCat
+  skeleton: {fileID: 2085379414352080142}
+  cheer: 0
 --- !u!1 &1451019628011102652
 GameObject:
   m_ObjectHideFlags: 0
@@ -292,6 +308,115 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!1 &2729312069117264036
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4195292155262018452}
+  - component: {fileID: 8471536688368775501}
+  - component: {fileID: 2085379414352080142}
+  m_Layer: 0
+  m_Name: Spine
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &4195292155262018452
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2729312069117264036}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2584788360622242358}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &8471536688368775501
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2729312069117264036}
+  m_CullTransparentMesh: 0
+--- !u!114 &2085379414352080142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2729312069117264036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d85b887af7e6c3f45a2e2d2920d641bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: spine-unity::Spine.Unity.SkeletonGraphic
+  m_Material: {fileID: 2100000, guid: 9c6ec24bca5fc42489fe47358fef0d4a, type: 2}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  skeletonDataAsset: {fileID: 11400000, guid: b23bdd0295b552a41816b8a64af75fa4, type: 2}
+  additiveMaterial: {fileID: 0}
+  multiplyMaterial: {fileID: 0}
+  screenMaterial: {fileID: 0}
+  forceAdditiveMaterial: 0
+  m_SkeletonColor: {r: 1, g: 1, b: 1, a: 1}
+  initialSkinName: cat_00
+  initialFlipX: 0
+  initialFlipY: 0
+  startingAnimation: idle
+  startingLoop: 1
+  timeScale: 1
+  freeze: 0
+  layoutScaleMode: 0
+  referenceSize: {x: 1, y: 1}
+  pivotOffset: {x: 0, y: 0}
+  referenceScale: 1
+  layoutScale: 1
+  rectTransformSize: {x: 0, y: 0}
+  editReferenceRect: 0
+  updateWhenInvisible: 3
+  allowMultipleCanvasRenderers: 0
+  canvasRenderers: []
+  separatorSlotNames: []
+  enableSeparatorSlots: 0
+  separatorParts: []
+  updateSeparatorPartLocation: 1
+  updateSeparatorPartScale: 0
+  disableMeshAssignmentOnOverride: 1
+  physicsPositionInheritanceFactor: {x: 1, y: 1}
+  physicsRotationInheritanceFactor: 1
+  physicsMovementRelativeTo: {fileID: 0}
+  meshGenerator:
+    settings:
+      useClipping: 1
+      zSpacing: 0
+      tintBlack: 0
+      canvasGroupCompatible: 0
+      pmaVertexColors: 0
+      addNormals: 0
+      calculateTangents: 0
+      immutableTriangles: 0
+  updateTiming: 1
+  unscaledTime: 1
 --- !u!1 &3569282462408346103
 GameObject:
   m_ObjectHideFlags: 0
@@ -1364,6 +1489,41 @@ MonoBehaviour:
     Text: {fileID: 0}
     TMP: {fileID: 8379094512323286446}
     Localize: 0
+  - Comment: 
+    Role: 0
+    Identificator: FailPopup_Title_02
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 2112546605471048278}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: FailPopup_Label_03
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 5777530233701482171}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: FailPopup_IconDyn_04
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 1633794183669321369}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: FailPopup_ReviveHint_05
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 3828595182572844279}
+    Localize: 1
+  - Comment: 
+    Role: 0
+    Identificator: FailPopup_Label_06
+    IsTextMeshPro: 1
+    Text: {fileID: 0}
+    TMP: {fileID: 2993180018940356042}
+    Localize: 1
   Animators: []
   Containers: []
   Sliders: []
@@ -2369,11 +2529,33 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 434e5a4be5e6fab428b4565d8a60d2af, type: 3}
+--- !u!114 &1633794183669321369 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6373951778340946949, guid: 434e5a4be5e6fab428b4565d8a60d2af, type: 3}
+  m_PrefabInstance: {fileID: 5681489358672022172}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!224 &3783193042543008673 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8815847395239629117, guid: 434e5a4be5e6fab428b4565d8a60d2af, type: 3}
   m_PrefabInstance: {fileID: 5681489358672022172}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5777530233701482171 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2230791836930536487, guid: 434e5a4be5e6fab428b4565d8a60d2af, type: 3}
+  m_PrefabInstance: {fileID: 5681489358672022172}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!114 &6313543128284486079 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1821286577017426723, guid: 434e5a4be5e6fab428b4565d8a60d2af, type: 3}

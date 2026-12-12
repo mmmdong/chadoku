@@ -23,15 +23,6 @@ namespace Nyangjari.Tests
         T Named<T>(string name) where T : Component => Top.GetComponentsInChildren<T>(true).Single(c => c.name == name);
         ParticleSystem Burst(string name) => Named<Transform>(name).GetComponentInChildren<ParticleSystem>(true);
 
-        static UniTask Seconds(float s) => UniTask.Delay(TimeSpan.FromSeconds(s), DelayType.Realtime);
-
-        static async UniTask WaitFor(Func<bool> condition, string what, float timeout = 10f)
-        {
-            using var cts = new System.Threading.CancellationTokenSource(); // a timeout also stops the polling
-            try { await UniTask.WaitUntil(condition, cancellationToken: cts.Token).Timeout(TimeSpan.FromSeconds(timeout), DelayType.Realtime, taskCancellationTokenSource: cts); }
-            catch (TimeoutException) { Assert.Fail($"Timed out waiting for {what}"); }
-        }
-
         static List<RaycastResult> HitsAt(Component target)
         {
             var rt = (RectTransform)target.transform;

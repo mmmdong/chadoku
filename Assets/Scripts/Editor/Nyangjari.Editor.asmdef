@@ -9,7 +9,9 @@
         "Unity.Addressables",
         "Unity.Addressables.Editor",
         "Unity.ResourceManager",
-        "Unity.TextMeshPro"
+        "Unity.TextMeshPro",
+        "spine-unity",
+        "spine-csharp"
     ],
     "includePlatforms": [
         "Editor"
